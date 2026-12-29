@@ -1,0 +1,792 @@
+{
+ "slug": "magpie-rec",
+ "nome": "Magpie.rec",
+ "base": "Magpie",
+ "sufixo": ".rec",
+ "slogan": "Listen. Suggest. Leave room.",
+ "slogan_par": {
+  "pt": "Escute. Sugira. Abra espaço.",
+  "en": "Listen. Suggest. Leave room."
+ },
+ "versao_css": 1,
+ "widget": {
+  "tipo": "terminal",
+  "titulo": {
+   "pt": "",
+   "en": ""
+  },
+  "linhas": []
+ },
+ "situacao": {
+  "pt": "Próxima leva da Code Fauna, ainda sem número",
+  "en": "Next batch of Code Fauna, no number yet"
+ },
+ "esquema": "light",
+ "cores": {
+  "fundo": "#f3e9d6"
+ },
+ "nivel": "Intermediário",
+ "fontes": {
+  "google": "family=Unbounded:wght@700;800&family=Archivo:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700"
+ },
+ "capa_txt": "Um jogo para aprender recomendação: Apriori, filtragem colaborativa, SVD e ALS.",
+ "seo": {
+  "titulo": {
+   "pt": "Curso de sistemas de recomendação grátis em jogo: filtragem colaborativa, Apriori, SVD e ALS · Magpie.rec",
+   "en": "Free recommender systems course as a game: collaborative filtering, Apriori, SVD and ALS · Magpie.rec"
+  },
+  "desc": {
+   "pt": "Ementa de um jogo grátis para aprender sistemas de recomendação em Python: Apriori, filtragem colaborativa, KNN, SVD, ALS, BPR, duas torres (two-tower), NDCG e bandits. Em desenho, em português e inglês.",
+   "en": "Syllabus of a free game to learn recommender systems in Python: Apriori, collaborative filtering, KNN, SVD, ALS, BPR, two-tower models, NDCG and bandits. In design, in Portuguese and English."
+  },
+  "ensina": [
+   "sistemas de recomendação",
+   "recommender systems",
+   "regras de associação e Apriori",
+   "filtragem por conteúdo",
+   "filtragem colaborativa",
+   "KNN",
+   "fatoração de matrizes",
+   "SVD",
+   "ALS",
+   "BPR",
+   "modelo de duas torres (two-tower)",
+   "SASRec",
+   "NDCG, precision@k e recall@k",
+   "Thompson Sampling",
+   "Surprise e implicit"
+  ]
+ },
+ "hero": {
+  "botao": {
+   "pt": "Ver a ementa",
+   "en": "See the syllabus"
+  },
+  "kicker": {
+   "pt": "Sistemas de recomendação",
+   "en": "Recommender systems"
+  },
+  "lead": {
+   "pt": "A loja de discos Lado B sugere sempre os mesmos sucessos. Com a pega Magpie, você constrói o “você também pode gostar”: do Apriori à filtragem colaborativa, ao SVD e aos modelos de duas torres.",
+   "en": "The Side B record store always suggests the same hits. With Magpie, you build the “you may also like”: from Apriori to collaborative filtering, SVD and two-tower models."
+  }
+ },
+ "sobre": {
+  "texto": {
+   "pt": "Magpie.rec é um jogo para aprender sistemas de recomendação em Python: Apriori, filtragem colaborativa, KNN, SVD, ALS, BPR e modelos de duas torres. São eles que escolhem o próximo vídeo, a próxima música e a vitrine de uma loja.",
+   "en": "Magpie.rec is a game to learn recommender systems in Python: Apriori, collaborative filtering, KNN, SVD, ALS, BPR and two-tower models. They are what picks the next video, the next song and a store’s front window."
+  },
+  "publico": {
+   "pt": "Pessoas de dados, produto, comércio, mídia e back-end, estudantes de computação e quem quer entender por que aparece o que aparece na própria tela. Pede Python básico, médias e tabelas.",
+   "en": "People in data, product, retail, media and back-end, computing students and anyone who wants to know why their screen shows what it shows. It asks for basic Python, averages and tables."
+  },
+  "lugar": {
+   "pt": "Trilha sugerida: Inteligência artificial. Combina com Raccoon.ml, que ajuda do mundo 6 em diante, e com Ant.api, que ensina a pôr um serviço no ar.",
+   "en": "Suggested track: Artificial intelligence. It pairs with Raccoon.ml, which helps from world 6 on, and with Ant.api, which teaches how to put a service online."
+  }
+ },
+ "jornada": {
+  "titulo": {
+   "pt": "Doze discos na prateleira",
+   "en": "Twelve records on the shelf"
+  },
+  "texto": {
+   "pt": "Cada disco traz uma forma de recomendar e o que ela deixa de fora. O que a loja mostra hoje vira o dado de amanhã.",
+   "en": "Each record brings one way to recommend and what it leaves out. What the store shows today becomes tomorrow’s data."
+  },
+  "toque": {
+   "pt": "Toque num disco",
+   "en": "Tap a record"
+  }
+ },
+ "ciclo": [
+  {
+   "nome": {
+    "pt": "Conhecer",
+    "en": "Meet"
+   },
+   "desc": {
+    "pt": "O freguês e o objetivo da vitrine.",
+    "en": "The customer and the goal of the window."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Prever",
+    "en": "Predict"
+   },
+   "desc": {
+    "pt": "O que o método vai sugerir.",
+    "en": "What the method will suggest."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Construir",
+    "en": "Build"
+   },
+   "desc": {
+    "pt": "Ou ajustar o recomendador.",
+    "en": "Or adjust the recommender."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Avaliar",
+    "en": "Evaluate"
+   },
+   "desc": {
+    "pt": "Com o passado e com uma semana simulada.",
+    "en": "With the past and with a simulated week."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Conferir",
+    "en": "Check"
+   },
+   "desc": {
+    "pt": "Quem ficou de fora, e decidir.",
+    "en": "Who was left out, and decide."
+   }
+  }
+ ],
+ "missao_demo": {
+  "titulo": {
+   "pt": "Quem compra café também leva pão",
+   "en": "People who buy coffee also take bread"
+  },
+  "cena": {
+   "pt": "O armazém ao lado pede ajuda. Em 1.000 compras, o sistema achou: “82% de quem leva café também leva pão. Vamos sugerir pão!”. O filtro de papel aparece junto do café em só 48% das vezes.",
+   "en": "The grocery store next door asks for help. In 1,000 purchases, the system found: “82% of people who take coffee also take bread. Let’s suggest bread!” Paper filters show up with coffee only 48% of the time."
+  },
+  "acao": {
+   "pt": "Você compara com quem compra qualquer coisa, calcula o lift de cada produto e escolhe a sugestão que ajuda de verdade.",
+   "en": "You compare with people who buy anything at all, work out each product’s lift and choose the suggestion that really helps."
+  },
+  "criterio": {
+   "pt": "Você explica por que a maior porcentagem não era a melhor sugestão e usa a chance de base na comparação.",
+   "en": "You explain why the highest percentage was not the best suggestion and use the base rate in the comparison."
+  },
+  "transferencia": {
+   "pt": "Um recomendador novo vai muito bem nos dados antigos, e a loja não vende um disco a mais. O lift não explica: os testes premiam adivinhar o que a pessoa compraria sozinha, e só há dados do que já estava na vitrine.",
+   "en": "A new recommender does great on old data, and the store doesn’t sell a single extra record. Lift doesn’t explain it: the tests reward guessing what people would buy anyway, and there is only data about what was already in the window."
+  }
+ },
+ "personagens_titulo": {
+  "pt": "Quem está na loja",
+  "en": "Who is at the store"
+ },
+ "personagens": [
+  {
+   "nome": "Magpie",
+   "arte": "p-magpie",
+   "cor": "#b3261e",
+   "papel": {
+    "pt": "Guia · pega",
+    "en": "Guide · magpie"
+   },
+   "desc": {
+    "pt": "Tem fama de só gostar do que brilha, mas é curiosa e desconfiada. Pergunta: a pessoa gostou, ou só estava na vitrine?",
+    "en": "She is known for only liking shiny things, but she is curious and wary. She asks: did they like it, or was it just in the window?"
+   }
+  },
+  {
+   "nome": "Vera Vinil",
+   "arte": "p-vera",
+   "cor": "#b3261e",
+   "papel": {
+    "pt": "Dona da loja · texugo",
+    "en": "Store owner · badger"
+   },
+   "desc": {
+    "pt": "Recomenda de memória e acerta muito com quem conhece. Com quem acabou de entrar, precisa de ajuda.",
+    "en": "She recommends from memory and gets it right with people she knows. With someone who just walked in, she needs help."
+   }
+  },
+  {
+   "nome": "A Banda da Garagem",
+   "arte": "p-banda",
+   "cor": "#b3261e",
+   "papel": {
+    "pt": "Trio · sapos",
+    "en": "Trio · frogs"
+   },
+   "desc": {
+    "pt": "Nunca aparece na lista. Mostra o lado de quem depende de uma recomendação para ser ouvido.",
+    "en": "They never make the list. They show the side of those who depend on a recommendation to be heard."
+   }
+  }
+ ],
+ "projeto": {
+  "titulo": {
+   "pt": "A vitrine nova",
+   "en": "The new window"
+  },
+  "texto": {
+   "pt": "Você constrói um recomendador para um catálogo fictício ou de licença aberta: lista popular, dois métodos de famílias diferentes, plano para quem acabou de chegar, avaliação por posição, medida de variedade e uma explicação verdadeira para cada sugestão. No meio, a loja pede para empurrar um produto que dá mais lucro, e você decide como responder.",
+   "en": "You build a recommender for a fictional or openly licensed catalog: a popular list, two methods from different families, a plan for newcomers, evaluation by position, a measure of variety and a true explanation for every suggestion. Midway through, the store asks you to push a product with a higher margin, and you decide how to answer."
+  }
+ },
+ "rubrica": [
+  {
+   "nome": {
+    "pt": "Métodos",
+    "en": "Methods"
+   },
+   "ev": {
+    "pt": "Sinais e dados usados do jeito certo.",
+    "en": "Signals and data used the right way."
+   },
+   "peso": 30
+  },
+  {
+   "nome": {
+    "pt": "Avaliação",
+    "en": "Evaluation"
+   },
+   "ev": {
+    "pt": "Comparada com a lista popular.",
+    "en": "Compared with the popular list."
+   },
+   "peso": 30
+  },
+  {
+   "nome": {
+    "pt": "Impacto",
+    "en": "Impact"
+   },
+   "ev": {
+    "pt": "Quem chega, variedade e criadores.",
+    "en": "Newcomers, variety and creators."
+   },
+   "peso": 25
+  },
+  {
+   "nome": {
+    "pt": "Decisão",
+    "en": "Decision"
+   },
+   "ev": {
+    "pt": "Explicação e privacidade.",
+    "en": "Explanation and privacy."
+   },
+   "peso": 15
+  }
+ ],
+ "rubrica_nota": {
+  "pt": "Proposta de certificado: missões essenciais dos 12 mundos e projeto com pelo menos 75% na rubrica. É um certificado de conclusão de curso livre.",
+  "en": "Proposed certificate: the essential missions of all 12 worlds and a project with at least 75% on the rubric. It is a free-course completion certificate."
+ },
+ "principios_titulo": {
+  "pt": "Acertar o óbvio é fácil",
+  "en": "Getting the obvious right is easy"
+ },
+ "principios": [
+  {
+   "t": {
+    "pt": "Silêncio não é “não gostei”",
+    "en": "Silence is not “I didn’t like it”"
+   },
+   "d": {
+    "pt": "Quem não clicou talvez nem tenha visto. O jogo separa as duas coisas desde o primeiro mundo.",
+    "en": "People who didn’t click may not even have seen it. The game keeps the two apart from the very first world."
+   }
+  },
+  {
+   "t": {
+    "pt": "Quem ficou de fora?",
+    "en": "Who was left out?"
+   },
+   "d": {
+    "pt": "Toda avaliação mostra também os discos que ninguém viu e os artistas que nunca aparecem.",
+    "en": "Every evaluation also shows the records nobody saw and the artists who never show up."
+   }
+  },
+  {
+   "t": {
+    "pt": "Motivo verdadeiro",
+    "en": "A true reason"
+   },
+   "d": {
+    "pt": "Cada sugestão diz por que apareceu, e a pessoa pode corrigir ou desligar.",
+    "en": "Every suggestion says why it is there, and people can correct it or turn it off."
+   }
+  },
+  {
+   "t": {
+    "pt": "Caderno no Google Colab",
+    "en": "Google Colab notebook"
+   },
+   "d": {
+    "pt": "Os mundos de fatoração, ordenação e duas torres oferecem cadernos com Surprise, implicit e um modelo two-tower pequeno. É um complemento: missões e certificado não dependem dele.",
+    "en": "The worlds on factorization, ranking and two towers offer notebooks with Surprise, implicit and a small two-tower model. It is an extra: missions and the certificate don’t depend on it."
+   }
+  }
+ ],
+ "enquanto": {
+  "slug": "raccoon-ml",
+  "nome": "Raccoon.ml",
+  "texto": {
+   "pt": "O Raccoon.ml já está no ar e é gratuito: aprenda machine learning clássico, com treino, teste e medida de erro.",
+   "en": "Raccoon.ml is already live and free: learn classic machine learning, with training, testing and measuring error."
+  }
+ },
+ "aviso_rodape": {
+  "pt": "A fama não se confirmou: em um estudo de 2014, pegas tocaram objetos brilhantes duas vezes em 64 testes. Nenhuma capa do jogo imita um disco real.",
+  "en": "The reputation didn’t hold up: in a 2014 study, magpies touched shiny objects twice in 64 tests. No cover in the game imitates a real record."
+ },
+ "atos": [
+  {
+   "nome": {
+    "pt": "Lado A",
+    "en": "Side A"
+   }
+  },
+  {
+   "nome": {
+    "pt": "Faixa",
+    "en": "Track"
+   }
+  },
+  {
+   "nome": {
+    "pt": "Lado B",
+    "en": "Side B"
+   }
+  },
+  {
+   "nome": {
+    "pt": "Bis",
+    "en": "Encore"
+   }
+  }
+ ],
+ "mundos": [
+  {
+   "n": 1,
+   "nome": "Counter",
+   "nome_pt": "Balcão",
+   "ato": 1,
+   "comp": {
+    "pt": "Item, usuário, contexto, sinal explícito e implícito, lista dos mais populares e objetivo",
+    "en": "Item, user, context, explicit and implicit signals, most popular list and goal"
+   },
+   "missao": {
+    "pt": "Montar a primeira vitrine.",
+    "en": "Set up the first window."
+   },
+   "sabe": {
+    "pt": "Não tratar silêncio como “não gostou”.",
+    "en": "Avoid treating silence as “didn’t like it”."
+   }
+  },
+  {
+   "n": 2,
+   "nome": "Pairs",
+   "nome_pt": "Pares",
+   "ato": 1,
+   "comp": {
+    "pt": "Regras de associação, Apriori, suporte, confiança e lift",
+    "en": "Association rules, Apriori, support, confidence and lift"
+   },
+   "missao": {
+    "pt": "Descobrir o que combina de verdade no caixa.",
+    "en": "Find out what really goes together at the register."
+   },
+   "sabe": {
+    "pt": "Descartar a coincidência com o mais vendido.",
+    "en": "Rule out coincidence with the best seller."
+   }
+  },
+  {
+   "n": 3,
+   "nome": "Liner Notes",
+   "nome_pt": "Encarte",
+   "ato": 1,
+   "comp": {
+    "pt": "Filtragem por conteúdo, atributos, TF-IDF, perfil e excesso de semelhança",
+    "en": "Content-based filtering, attributes, TF-IDF, profiles and too much similarity"
+   },
+   "missao": {
+    "pt": "Sugerir um disco pela descrição.",
+    "en": "Suggest a record from its description."
+   },
+   "sabe": {
+    "pt": "Mostrar o limite de repetir sempre o parecido.",
+    "en": "Show the limit of always repeating what is similar."
+   }
+  },
+  {
+   "n": 4,
+   "nome": "Neighbors",
+   "nome_pt": "Vizinhos",
+   "ato": 2,
+   "comp": {
+    "pt": "Filtragem colaborativa por usuário e por item, KNN, similaridade de cosseno e nota média",
+    "en": "User-based and item-based collaborative filtering, KNN, cosine similarity and average rating"
+   },
+   "missao": {
+    "pt": "Encontrar ouvintes com gosto parecido.",
+    "en": "Find listeners with similar taste."
+   },
+   "sabe": {
+    "pt": "Corrigir a diferença de rigor entre as pessoas.",
+    "en": "Correct for how strict each person is."
+   }
+  },
+  {
+   "n": 5,
+   "nome": "Hidden Grooves",
+   "nome_pt": "Sulcos ocultos",
+   "ato": 2,
+   "comp": {
+    "pt": "Fatoração de matrizes, fatores latentes, SVD, ALS e regularização",
+    "en": "Matrix factorization, latent factors, SVD, ALS and regularization"
+   },
+   "missao": {
+    "pt": "Preencher a tabela cheia de buracos.",
+    "en": "Fill in the table full of holes."
+   },
+   "sabe": {
+    "pt": "Interpretar um fator com cautela.",
+    "en": "Interpret a factor with caution."
+   }
+  },
+  {
+   "n": 6,
+   "nome": "Order",
+   "nome_pt": "Ordem",
+   "ato": 2,
+   "comp": {
+    "pt": "Ordenar em vez de prever nota: BPR, negativos, precision@k, recall@k, NDCG e corte no tempo",
+    "en": "Ranking instead of predicting ratings: BPR, negatives, precision@k, recall@k, NDCG and time split"
+   },
+   "missao": {
+    "pt": "Decidir os dez lugares da vitrine.",
+    "en": "Decide the ten spots in the window."
+   },
+   "sabe": {
+    "pt": "Usar uma medida ligada à posição, sem espiar o futuro.",
+    "en": "Use a measure tied to position, without peeking at the future."
+   }
+  },
+  {
+   "n": 7,
+   "nome": "First Visit",
+   "nome_pt": "Primeira visita",
+   "ato": 3,
+   "comp": {
+    "pt": "Início frio (cold start) de pessoa e de item, perguntas, conteúdo e sistema híbrido",
+    "en": "Cold start for people and items, questions, content and hybrid systems"
+   },
+   "missao": {
+    "pt": "Atender quem entrou agora e lançar a Banda da Garagem.",
+    "en": "Serve someone who just walked in and launch A Banda da Garagem."
+   },
+   "sabe": {
+    "pt": "Ter um plano para os dois casos.",
+    "en": "Have a plan for both cases."
+   }
+  },
+  {
+   "n": 8,
+   "nome": "Two Towers",
+   "nome_pt": "Duas torres",
+   "ato": 3,
+   "comp": {
+    "pt": "Busca de candidatos e ordenação, two-tower, SASRec, vizinhos aproximados e tempo de resposta",
+    "en": "Candidate retrieval and ranking, two-tower, SASRec, approximate neighbors and response time"
+   },
+   "missao": {
+    "pt": "Atender a cidade inteira em um piscar.",
+    "en": "Serve the whole city in a blink."
+   },
+   "sabe": {
+    "pt": "Separar as etapas e dizer o que cada uma perde.",
+    "en": "Separate the stages and say what each one loses."
+   }
+  },
+  {
+   "n": 9,
+   "nome": "Echo Chamber",
+   "nome_pt": "Câmara de eco",
+   "ato": 3,
+   "comp": {
+    "pt": "Popularidade, posição, bolha, diversidade, novidade e justiça para quem cria",
+    "en": "Popularity, position, bubbles, diversity, novelty and fairness to creators"
+   },
+   "missao": {
+    "pt": "Descobrir por que a loja ficou igual em seis semanas.",
+    "en": "Find out why the store became all the same in six weeks."
+   },
+   "sabe": {
+    "pt": "Medir a concentração e testar uma correção.",
+    "en": "Measure concentration and test a fix."
+   }
+  },
+  {
+   "n": 10,
+   "nome": "Test Press",
+   "nome_pt": "Prensa de teste",
+   "ato": 3,
+   "comp": {
+    "pt": "Experimento, multi-armed bandits, Thompson Sampling e limite do teste com dados antigos",
+    "en": "Experiments, multi-armed bandits, Thompson Sampling and the limits of testing on old data"
+   },
+   "missao": {
+    "pt": "Testar uma vitrine sem estragar o sábado.",
+    "en": "Test a window without spoiling Saturday."
+   },
+   "sabe": {
+    "pt": "Tirar uma conclusão do tamanho do teste.",
+    "en": "Draw a conclusion no bigger than the test."
+   }
+  },
+  {
+   "n": 11,
+   "nome": "Consent",
+   "nome_pt": "Consentimento",
+   "ato": 4,
+   "comp": {
+    "pt": "Privacidade, preferência sensível, explicação, controle, crianças, manipulação e lei",
+    "en": "Privacy, sensitive preferences, explanations, control, children, manipulation and law"
+   },
+   "missao": {
+    "pt": "Dar a um freguês o botão que falta.",
+    "en": "Give a customer the missing button."
+   },
+   "sabe": {
+    "pt": "Oferecer motivo verdadeiro e opção de corrigir ou sair.",
+    "en": "Offer a true reason and a way to correct it or leave."
+   }
+  },
+  {
+   "n": 12,
+   "nome": "Encore",
+   "nome_pt": "Bis",
+   "ato": 4,
+   "comp": {
+    "pt": "Projeto final: um recomendador completo e honesto",
+    "en": "Final project: a complete and honest recommender"
+   },
+   "missao": {
+    "pt": "Lançar a nova vitrine da Lado B.",
+    "en": "Launch the new Side B window."
+   },
+   "sabe": {
+    "pt": "Defender a comparação com a lista popular, o impacto e os limites.",
+    "en": "Defend the comparison with the popular list, the impact and the limits."
+   }
+  }
+ ],
+ "pergunta": {
+  "tipo": "rodadas",
+  "rodadas": [
+   {
+    "arte": "leitura-1",
+    "arte_fim": "leitura-1b",
+    "situacao": {
+     "pt": "Em 1.000 compras, 82% de quem leva café também leva pão. Parece uma ótima sugestão.",
+     "en": "In 1,000 purchases, 82% of people who take coffee also take bread. It looks like a great suggestion."
+    },
+    "situacao_fim": {
+     "pt": "O pão está em 800 das 1.000 compras: 80%. Quase todo mundo leva pão, com ou sem café.",
+     "en": "Bread is in 800 of the 1,000 purchases: 80%. Almost everyone takes bread, with or without coffee."
+    },
+    "pergunta": {
+     "pt": "Que número falta para julgar os 82%?",
+     "en": "Which number is missing to judge the 82%?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Quantas pessoas levam pão em qualquer compra",
+       "en": "How many people take bread in any purchase"
+      },
+      "certa": true,
+      "porque": {
+       "pt": "Isso. É a chance de base, e ela muda tudo.",
+       "en": "That’s it. This is the base rate, and it changes everything."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Quanto custa cada pão",
+       "en": "How much each loaf costs"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Importa para o lucro, mas não diz se o café tem a ver com o pão.",
+       "en": "It matters for profit, but doesn’t say whether coffee has anything to do with bread."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Quantos cafés há no estoque",
+       "en": "How much coffee is in stock"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Não ajuda a saber se quem leva café leva mais pão que os outros.",
+       "en": "It doesn’t help you know whether coffee buyers take more bread than others."
+      }
+     }
+    ]
+   },
+   {
+    "arte": "leitura-2",
+    "arte_fim": "leitura-2b",
+    "situacao": {
+     "pt": "O lift compara as duas chances. Para o pão: 82% ÷ 80% = 1,03. O filtro aparece em 48% das compras com café e em 6% de todas.",
+     "en": "Lift compares the two chances. For bread: 82% ÷ 80% = 1.03. Filters are in 48% of purchases with coffee and in 6% of all purchases."
+    },
+    "situacao_fim": {
+     "pt": "Um lift perto de 1 quer dizer que o café quase não muda nada. O do filtro é 8.",
+     "en": "A lift close to 1 means coffee changes almost nothing. The filter’s lift is 8."
+    },
+    "pergunta": {
+     "pt": "Qual é o lift do filtro?",
+     "en": "What is the filter’s lift?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "0,48",
+       "en": "0.48"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "48% é a chance de levar filtro com café. Falta dividir pela chance em qualquer compra.",
+       "en": "48% is the chance of taking filters with coffee. You still need to divide by the chance in any purchase."
+      }
+     },
+     {
+      "texto": {
+       "pt": "42",
+       "en": "42"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Você subtraiu. O lift é uma divisão: quantas vezes a chance aumenta.",
+       "en": "You subtracted. Lift is a division: how many times the chance goes up."
+      }
+     },
+     {
+      "texto": {
+       "pt": "8",
+       "en": "8"
+      },
+      "certa": true,
+      "porque": {
+       "pt": "Isso: 48% ÷ 6%. Quem leva café leva filtro oito vezes mais que a média.",
+       "en": "That’s it: 48% ÷ 6%. Coffee buyers are eight times as likely as average to take filters."
+      }
+     }
+    ]
+   },
+   {
+    "arte": "leitura-3",
+    "arte_fim": "leitura-3b",
+    "situacao": {
+     "pt": "Pão: 82% e lift 1,03. Filtro: 48% e lift 8. O armazém tem espaço para uma sugestão só.",
+     "en": "Bread: 82% and lift 1.03. Filter: 48% and lift 8. The store has room for only one suggestion."
+    },
+    "situacao_fim": {
+     "pt": "A sugestão está escolhida. Falta um teste na loja: comprar junto não prova que sugerir faz vender mais.",
+     "en": "The suggestion is chosen. What’s missing is a test in the store: buying together doesn’t prove that suggesting sells more."
+    },
+    "pergunta": {
+     "pt": "O que sugerir a quem leva café?",
+     "en": "What should you suggest to coffee buyers?"
+    },
+    "opcoes": [
+     {
+      "texto": {
+       "pt": "Pão, que tem a maior porcentagem",
+       "en": "Bread, which has the highest percentage"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Quem ia levar pão já leva. A sugestão não mudaria quase nada.",
+       "en": "People who wanted bread already take it. The suggestion would change almost nothing."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Filtro, e testar se vende mais",
+       "en": "Filters, and test whether they sell more"
+      },
+      "certa": true,
+      "porque": {
+       "pt": "Isso. O lift aponta a ligação, e o teste diz se a sugestão funciona.",
+       "en": "That’s it. Lift points to the link, and the test tells you if the suggestion works."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Os dois, um ao lado do outro",
+       "en": "Both, side by side"
+      },
+      "certa": false,
+      "porque": {
+       "pt": "Só há um lugar. E o pão ocuparia espaço sem ajudar ninguém.",
+       "en": "There is only one spot. And bread would take up space without helping anyone."
+      }
+     }
+    ]
+   }
+  ],
+  "nome_rodada": {
+   "pt": "Etapa",
+   "en": "Step"
+  },
+  "errado": {
+   "pt": "Ainda não. Leia o motivo e tente outra.",
+   "en": "Not yet. Read why and try another."
+  },
+  "amigo": "p-vera",
+  "aviso": {
+   "pt": "Balcão da Vera Vinil",
+   "en": "Vera Vinil’s counter"
+  },
+  "convite": {
+   "pt": "O armazém quer sugerir pão a quem compra café. Descubra se essa sugestão ajuda alguém.",
+   "en": "The grocery store wants to suggest bread to coffee buyers. Find out whether that helps anyone."
+  },
+  "comeco": {
+   "pt": "Gostou, ou só estava na vitrine?",
+   "en": "Did they like it, or was it just in the window?"
+  },
+  "certo": {
+   "pt": "Boa! Olhe o balcão.",
+   "en": "Nice! Look at the counter."
+  },
+  "acabou": {
+   "pt": "Pronto: uma sugestão que serve para alguma coisa.",
+   "en": "Done: a suggestion that is actually useful."
+  },
+  "fim": {
+   "titulo": {
+    "pt": "Sugestão escolhida",
+    "en": "Suggestion chosen"
+   },
+   "texto": {
+    "pt": "Você achou a chance de base, calculou o lift e não confundiu comprar junto com vender mais. No jogo, você também monta o teste.",
+    "en": "You found the base rate, worked out the lift and didn’t mistake buying together for selling more. In the game, you also set up the test."
+   }
+  }
+ },
+ "mvp": {
+  "texto": {
+   "pt": "O primeiro recorte traz os mundos 1 a 4, do balcão à filtragem colaborativa.",
+   "en": "The first slice brings worlds 1 to 4, from the counter to collaborative filtering."
+  },
+  "mundos": [
+   "Counter",
+   "Pairs",
+   "Liner Notes",
+   "Neighbors"
+  ]
+ }
+}

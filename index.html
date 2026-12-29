@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Gerado por scripts/gerar.py a partir de conteudo/. Não edite à mão. -->
+<title>Curso de sistemas de recomendação grátis em jogo: filtragem colaborativa, Apriori, SVD e ALS · Magpie.rec</title>
+<meta name="description" content="Ementa de um jogo grátis para aprender sistemas de recomendação em Python: Apriori, filtragem colaborativa, KNN, SVD, ALS, BPR, duas torres (two-tower), NDCG e bandits. Em desenho, em português e inglês.">
+<meta name="theme-color" content="#f3e9d6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://yucavalcante.com/magpie-rec/">
+<link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/magpie-rec/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Code Fauna">
+<meta property="og:title" content="Curso de sistemas de recomendação grátis em jogo: filtragem colaborativa, Apriori, SVD e ALS · Magpie.rec">
+<meta property="og:description" content="Ementa de um jogo grátis para aprender sistemas de recomendação em Python: Apriori, filtragem colaborativa, KNN, SVD, ALS, BPR, duas torres (two-tower), NDCG e bandits. Em desenho, em português e inglês.">
+<meta property="og:url" content="https://yucavalcante.com/magpie-rec/">
+<meta property="og:image" content="https://yucavalcante.com/magpie-rec/img/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Archivo:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css?v=1">
+<link rel="stylesheet" href="css/tema.css?v=1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Course",
+ "name": "Curso de sistemas de recomendação grátis em jogo: filtragem colaborativa, Apriori, SVD e ALS · Magpie.rec",
+ "description": "Ementa de um jogo grátis para aprender sistemas de recomendação em Python: Apriori, filtragem colaborativa, KNN, SVD, ALS, BPR, duas torres (two-tower), NDCG e bandits. Em desenho, em português e inglês.",
+ "url": "https://yucavalcante.com/magpie-rec/",
+ "inLanguage": [
+  "pt-BR",
+  "en"
+ ],
+ "isAccessibleForFree": true,
+ "educationalLevel": "Intermediário",
+ "teaches": [
+  "sistemas de recomendação",
+  "recommender systems",
+  "regras de associação e Apriori",
+  "filtragem por conteúdo",
+  "filtragem colaborativa",
+  "KNN",
+  "fatoração de matrizes",
+  "SVD",
+  "ALS",
+  "BPR",
+  "modelo de duas torres (two-tower)",
+  "SASRec",
+  "NDCG, precision@k e recall@k",
+  "Thompson Sampling",
+  "Surprise e implicit"
+ ],
+ "image": "https://yucavalcante.com/magpie-rec/img/capa.png",
+ "provider": {
+  "@type": "Organization",
+  "name": "Code Fauna",
+  "url": "https://yucavalcante.com/code-fauna/"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Yury Cavalcante",
+  "url": "https://yucavalcante.com/"
+ },
+ "offers": {
+  "@type": "Offer",
+  "price": 0,
+  "priceCurrency": "BRL",
+  "category": "Free"
+ },
+ "syllabusSections": [
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 1: Balcão",
+   "description": "Item, usuário, contexto, sinal explícito e implícito, lista dos mais populares e objetivo"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 2: Pares",
+   "description": "Regras de associação, Apriori, suporte, confiança e lift"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 3: Encarte",
+   "description": "Filtragem por conteúdo, atributos, TF-IDF, perfil e excesso de semelhança"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 4: Vizinhos",
+   "description": "Filtragem colaborativa por usuário e por item, KNN, similaridade de cosseno e nota média"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 5: Sulcos ocultos",
+   "description": "Fatoração de matrizes, fatores latentes, SVD, ALS e regularização"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 6: Ordem",
+   "description": "Ordenar em vez de prever nota: BPR, negativos, precision@k, recall@k, NDCG e corte no tempo"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 7: Primeira visita",
+   "description": "Início frio (cold start) de pessoa e de item, perguntas, conteúdo e sistema híbrido"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 8: Duas torres",
+   "description": "Busca de candidatos e ordenação, two-tower, SASRec, vizinhos aproximados e tempo de resposta"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 9: Câmara de eco",
+   "description": "Popularidade, posição, bolha, diversidade, novidade e justiça para quem cria"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 10: Prensa de teste",
+   "description": "Experimento, multi-armed bandits, Thompson Sampling e limite do teste com dados antigos"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 11: Consentimento",
+   "description": "Privacidade, preferência sensível, explicação, controle, crianças, manipulação e lei"
+  },
+  {
+   "@type": "Syllabus",
+   "name": "Mundo 12: Bis",
+   "description": "Projeto final: um recomendador completo e honesto"
+  }
+ ]
+}
+</script>
+</head>
+<body data-titulo-pt="Curso de sistemas de recomendação grátis em jogo: filtragem colaborativa, Apriori, SVD e ALS · Magpie.rec" data-titulo-en="Free recommender systems course as a game: collaborative filtering, Apriori, SVD and ALS · Magpie.rec" class="lado-esquerda">
+<a class="skip" href="#principal"><span data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</span></a>
+
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="voltar-tx" aria-hidden="true"> Code Fauna</span></a>
+    <a class="marca" href="#inicio"><img src="img/favicon.svg" alt="" width="32" height="32"><span>Magpie<b>.rec</b></span></a>
+    <nav aria-label="Seções" data-aria-pt="Seções" data-aria-en="Sections"><a href="#jornada"><span data-pt="Jornada" data-en="Journey">Jornada</span></a><a href="#missao"><span data-pt="Missão" data-en="Mission">Missão</span></a><a href="#personagens"><span data-pt="Personagens" data-en="Characters">Personagens</span></a><a href="#projeto"><span data-pt="Projeto" data-en="Project">Projeto</span></a></nav>
+    <div class="ajustes">
+      <button type="button" class="ajuste" data-ajuste="movimento" aria-pressed="false" aria-label="Pausar animações" data-aria-pt="Pausar animações" data-aria-en="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="pt" aria-pressed="true">PT</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+    </div>
+  </div>
+</header>
+
+<main id="principal">
+  <section class="cena" id="inicio" aria-labelledby="titulo">
+    <div class="cena-arte com-recorte" style="--cel-ar:700/836;--cel-l:205.71%;--cel-x:-102.86%;--cel-y:-2.39%"><svg viewBox="0 0 1440 860" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="cena-t" ><title id="cena-t">Loja de discos: a pega Magpie, de cauda comprida azul e verde, em pé numa caixa de vinis diante de uma capa amarela com um círculo vermelho; atrás, uma parede de capas coloridas</title><image href="img/arte/cena.webp" width="1440" height="860" preserveAspectRatio="none"/></svg></div>
+    <div class="wrap cena-in">
+      <div class="hero-txt">
+        <p class="kicker"><a href="/code-fauna/">Code Fauna</a> / <span data-pt="Sistemas de recomendação" data-en="Recommender systems">Sistemas de recomendação</span></p>
+        <h1 id="titulo" style="--letras:10">Magpie<span>.rec</span></h1>
+        <p class="slogan" data-pt="Escute. Sugira. Abra espaço." data-en="Listen. Suggest. Leave room.">Escute. Sugira. Abra espaço.</p>
+        <p class="lead" data-pt="A loja de discos Lado B sugere sempre os mesmos sucessos. Com a pega Magpie, você constrói o “você também pode gostar”: do Apriori à filtragem colaborativa, ao SVD e aos modelos de duas torres." data-en="The Side B record store always suggests the same hits. With Magpie, you build the “you may also like”: from Apriori to collaborative filtering, SVD and two-tower models.">A loja de discos Lado B sugere sempre os mesmos sucessos. Com a pega Magpie, você constrói o “você também pode gostar”: do Apriori à filtragem colaborativa, ao SVD e aos modelos de duas torres.</p>
+        <div class="hero-acoes">
+          <a class="btn primario" href="#jornada"><span data-pt="Ver a ementa" data-en="See the syllabus">Ver a ementa</span></a>
+          <a class="btn contorno" href="/raccoon-ml/"><span data-pt="Enquanto isso, jogue o Raccoon.ml" data-en="Meanwhile, play Raccoon.ml">Enquanto isso, jogue o Raccoon.ml</span></a>
+          <span class="status"><i aria-hidden="true"></i><span data-pt="Em desenho · jogo ainda não disponível" data-en="In design · game not available yet">Em desenho · jogo ainda não disponível</span></span>
+        </div>
+        <ul class="stats"><li><b>12</b><span data-pt="mundos" data-en="worlds">mundos</span></li><li><b>4</b><span data-pt="atos" data-en="acts">atos</span></li><li><b>PT/EN</b><span data-pt="bilíngue" data-en="bilingual">bilíngue</span></li><li><b>0</b><span data-pt="custo" data-en="cost">custo</span></li></ul>
+      </div>
+      
+    </div>
+  </section>
+
+  <section id="sobre" class="faixa f1">
+    <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V56 H1440 V80Z"/></svg>
+    <div class="wrap sobre">
+      <div class="revela"><p class="rotulo" data-pt="Sobre o curso" data-en="About the course">Sobre o curso</p><p class="sobre-txt" data-pt="Magpie.rec é um jogo para aprender sistemas de recomendação em Python: Apriori, filtragem colaborativa, KNN, SVD, ALS, BPR e modelos de duas torres. São eles que escolhem o próximo vídeo, a próxima música e a vitrine de uma loja." data-en="Magpie.rec is a game to learn recommender systems in Python: Apriori, collaborative filtering, KNN, SVD, ALS, BPR and two-tower models. They are what picks the next video, the next song and a store’s front window.">Magpie.rec é um jogo para aprender sistemas de recomendação em Python: Apriori, filtragem colaborativa, KNN, SVD, ALS, BPR e modelos de duas torres. São eles que escolhem o próximo vídeo, a próxima música e a vitrine de uma loja.</p></div>
+      <dl class="revela">
+        <div><dt data-pt="Para quem é" data-en="Who it is for">Para quem é</dt><dd data-pt="Pessoas de dados, produto, comércio, mídia e back-end, estudantes de computação e quem quer entender por que aparece o que aparece na própria tela. Pede Python básico, médias e tabelas." data-en="People in data, product, retail, media and back-end, computing students and anyone who wants to know why their screen shows what it shows. It asks for basic Python, averages and tables.">Pessoas de dados, produto, comércio, mídia e back-end, estudantes de computação e quem quer entender por que aparece o que aparece na própria tela. Pede Python básico, médias e tabelas.</dd></div>
+        <div><dt data-pt="Lugar na coleção" data-en="Place in the collection">Lugar na coleção</dt><dd data-pt="Trilha sugerida: Inteligência artificial. Combina com Raccoon.ml, que ajuda do mundo 6 em diante, e com Ant.api, que ensina a pôr um serviço no ar." data-en="Suggested track: Artificial intelligence. It pairs with Raccoon.ml, which helps from world 6 on, and with Ant.api, which teaches how to put a service online.">Trilha sugerida: Inteligência artificial. Combina com Raccoon.ml, que ajuda do mundo 6 em diante, e com Ant.api, que ensina a pôr um serviço no ar.</dd></div>
+        <div><dt data-pt="Situação" data-en="Status">Situação</dt><dd data-pt="Próxima leva da Code Fauna, ainda sem número" data-en="Next batch of Code Fauna, no number yet">Próxima leva da Code Fauna, ainda sem número</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="jornada" class="faixa f0">
+    <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V56 H1440 V80Z"/></svg>
+    <div class="wrap">
+      <h2><small><span data-pt="A jornada · ementa" data-en="The journey · syllabus">A jornada · ementa</span></small><span data-pt="Doze discos na prateleira" data-en="Twelve records on the shelf">Doze discos na prateleira</span></h2>
+      <p class="intro" data-pt="Cada disco traz uma forma de recomendar e o que ela deixa de fora. O que a loja mostra hoje vira o dado de amanhã." data-en="Each record brings one way to recommend and what it leaves out. What the store shows today becomes tomorrow’s data.">Cada disco traz uma forma de recomendar e o que ela deixa de fora. O que a loja mostra hoje vira o dado de amanhã.</p>
+      <p class="intro dica" data-pt="São 12 mundos em 4 atos. Toque num disco para ver a missão e o que você sai sabendo." data-en="12 worlds in 4 acts. Tap a record to see its mission and what you’ll be able to do.">São 12 mundos em 4 atos. Toque num disco para ver a missão e o que você sai sabendo.</p>
+
+      <div class="mapa com-lugares placa-embaixo mapa-celular" data-mapa>
+        <div class="mapa-palco" style="--ar:1112/720;--ar-cel:390/1630">
+          <div class="mapa-arte" aria-hidden="true"><svg viewBox="0 0 1112 720" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" ><image href="img/arte/mapa.webp" width="1112" height="720" preserveAspectRatio="none"/></svg></div>
+          <div class="mapa-arte mapa-arte-cel" aria-hidden="true"><svg viewBox="0 0 390 1630" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" ><image href="img/arte/mapa-celular.webp" width="390" height="1630" preserveAspectRatio="none"/></svg></div>
+          <svg class="trilha" viewBox="0 0 1112 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path class="t-base" d="M0 0"/><path class="t-luz" d="M0 0" pathLength="1"/></svg>
+          <ul class="atos-rot" aria-hidden="true"><li class="ato-rot" style="--x:25.29%;--y:8.61%;--cx:50.00%;--cy:3.19%"><b><span data-pt="Ato 1" data-en="Act 1">Ato 1</span></b><span class="ato-nome" data-pt="Lado A" data-en="Side A">Lado A</span></li><li class="ato-rot" style="--x:74.71%;--y:8.61%;--cx:50.00%;--cy:30.80%"><b><span data-pt="Ato 2" data-en="Act 2">Ato 2</span></b><span class="ato-nome" data-pt="Faixa" data-en="Track">Faixa</span></li><li class="ato-rot" style="--x:33.54%;--y:57.22%;--cx:50.00%;--cy:58.40%"><b><span data-pt="Ato 3" data-en="Act 3">Ato 3</span></b><span class="ato-nome" data-pt="Lado B" data-en="Side B">Lado B</span></li><li class="ato-rot" style="--x:82.91%;--y:57.22%;--cx:50.00%;--cy:86.01%"><b><span data-pt="Ato 4" data-en="Act 4">Ato 4</span></b><span class="ato-nome" data-pt="Bis" data-en="Encore">Bis</span></li></ul>
+          <ol class="nos" aria-label="Mundos" data-aria-pt="Mundos" data-aria-en="Worlds">
+          <li class="no-li" data-ato="1" style="--x:8.81%;--y:27.22%;--i:0;--cx:27.18%;--cy:9.45%">
+            <p class="no-ato"><span data-pt="Ato 1 · Lado A" data-en="Act 1 · Side A">Ato 1 · Lado A</span></p>
+            <button type="button" class="no" data-mundo="1" aria-controls="placa" aria-pressed="true">
+              <span class="no-n" aria-hidden="true">01</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-01.webp" width="120" height="120"/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 1: " data-en="World 1: ">Mundo 1: </span></span><span data-pt="Balcão" data-en="Counter">Balcão</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="1" style="--x:25.27%;--y:27.22%;--i:1;--cx:72.82%;--cy:9.45%">
+            
+            <button type="button" class="no" data-mundo="2" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">02</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-02.webp" width="120" height="120"/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 2: " data-en="World 2: ">Mundo 2: </span></span><span data-pt="Pares" data-en="Pairs">Pares</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="1" style="--x:41.73%;--y:27.22%;--i:2;--cx:50.00%;--cy:19.88%">
+            
+            <button type="button" class="no" data-mundo="3" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">03</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-03.webp" width="120" height="120"/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 3: " data-en="World 3: ">Mundo 3: </span></span><span data-pt="Encarte" data-en="Liner Notes">Encarte</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="2" style="--x:58.27%;--y:27.22%;--i:3;--cx:27.18%;--cy:37.06%">
+            <p class="no-ato"><span data-pt="Ato 2 · Faixa" data-en="Act 2 · Track">Ato 2 · Faixa</span></p>
+            <button type="button" class="no" data-mundo="4" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">04</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-04.webp" width="120" height="120"/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 4: " data-en="World 4: ">Mundo 4: </span></span><span data-pt="Vizinhos" data-en="Neighbors">Vizinhos</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="2" style="--x:74.73%;--y:27.22%;--i:4;--cx:72.82%;--cy:37.06%">
+            
+            <button type="button" class="no" data-mundo="5" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">05</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-05.webp" width="120" height="120"/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 5: " data-en="World 5: ">Mundo 5: </span></span><span data-pt="Sulcos ocultos" data-en="Hidden Grooves">Sulcos ocultos</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="2" style="--x:91.19%;--y:27.22%;--i:5;--cx:50.00%;--cy:47.48%">
+            
+            <button type="button" class="no" data-mundo="6" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">06</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-06.webp" width="120" height="120"/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 6: " data-en="World 6: ">Mundo 6: </span></span><span data-pt="Ordem" data-en="Order">Ordem</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="3" style="--x:8.81%;--y:75.83%;--i:6;--cx:27.18%;--cy:64.66%">
+            <p class="no-ato"><span data-pt="Ato 3 · Lado B" data-en="Act 3 · Side B">Ato 3 · Lado B</span></p>
+            <button type="button" class="no" data-mundo="7" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">07</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-07.webp" width="120" height="120"/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 7: " data-en="World 7: ">Mundo 7: </span></span><span data-pt="Primeira visita" data-en="First Visit">Primeira visita</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="3" style="--x:25.27%;--y:75.83%;--i:7;--cx:72.82%;--cy:64.66%">
+            
+            <button type="button" class="no" data-mundo="8" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">08</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-08.webp" width="120" height="120"/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 8: " data-en="World 8: ">Mundo 8: </span></span><span data-pt="Duas torres" data-en="Two Towers">Duas torres</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="3" style="--x:41.73%;--y:75.83%;--i:8;--cx:27.18%;--cy:75.09%">
+            
+            <button type="button" class="no" data-mundo="9" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">09</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-09.webp" width="120" height="120"/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 9: " data-en="World 9: ">Mundo 9: </span></span><span data-pt="Câmara de eco" data-en="Echo Chamber">Câmara de eco</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="3" style="--x:58.27%;--y:75.83%;--i:9;--cx:72.82%;--cy:75.09%">
+            
+            <button type="button" class="no" data-mundo="10" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">10</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-10.webp" width="120" height="120"/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 10: " data-en="World 10: ">Mundo 10: </span></span><span data-pt="Prensa de teste" data-en="Test Press">Prensa de teste</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="4" style="--x:74.73%;--y:75.83%;--i:10;--cx:27.18%;--cy:92.27%">
+            <p class="no-ato"><span data-pt="Ato 4 · Bis" data-en="Act 4 · Encore">Ato 4 · Bis</span></p>
+            <button type="button" class="no" data-mundo="11" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">11</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-11.webp" width="120" height="120"/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 11: " data-en="World 11: ">Mundo 11: </span></span><span data-pt="Consentimento" data-en="Consent">Consentimento</span></span>
+            </button>
+          </li>
+          <li class="no-li" data-ato="4" style="--x:91.19%;--y:75.83%;--i:11;--cx:72.82%;--cy:92.27%">
+            
+            <button type="button" class="no" data-mundo="12" aria-controls="placa" aria-pressed="false">
+              <span class="no-n" aria-hidden="true">12</span><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" class="lugar"><image href="img/arte/lugar-12.webp" width="120" height="120"/></svg>
+              <span class="no-nome"><span class="sr"><span data-pt="Mundo 12: " data-en="World 12: ">Mundo 12: </span></span><span data-pt="Bis" data-en="Encore">Bis</span></span>
+            </button>
+          </li>
+          </ol>
+        </div>
+        <div class="placa" id="placa" aria-live="polite">
+          <div class="placa-guia" aria-hidden="true"><div class="guia"><svg viewBox="0 0 600 370" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" ><image href="img/arte/guia.webp" width="600" height="370" preserveAspectRatio="none"/></svg></div><p class="balao"><span data-balao>01</span> / 12</p></div>
+          
+          <article class="m-det" id="mundo-01" data-mundo="1" aria-labelledby="mt-1">
+            <p class="m-ato"><span data-pt="Ato 1 · Lado A" data-en="Act 1 · Side A">Ato 1 · Lado A</span></p>
+            <h3 id="mt-1"><span class="m-num"><span data-pt="Mundo 01" data-en="World 01">Mundo 01</span></span> <span data-pt="Balcão" data-en="Counter">Balcão</span></h3>
+            <p class="m-comp" data-pt="Item, usuário, contexto, sinal explícito e implícito, lista dos mais populares e objetivo" data-en="Item, user, context, explicit and implicit signals, most popular list and goal">Item, usuário, contexto, sinal explícito e implícito, lista dos mais populares e objetivo</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Montar a primeira vitrine." data-en="Set up the first window.">Montar a primeira vitrine.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Não tratar silêncio como “não gostou”." data-en="Avoid treating silence as “didn’t like it”.">Não tratar silêncio como “não gostou”.</span></p>
+          </article>
+          <article class="m-det" id="mundo-02" data-mundo="2" aria-labelledby="mt-2">
+            <p class="m-ato"><span data-pt="Ato 1 · Lado A" data-en="Act 1 · Side A">Ato 1 · Lado A</span></p>
+            <h3 id="mt-2"><span class="m-num"><span data-pt="Mundo 02" data-en="World 02">Mundo 02</span></span> <span data-pt="Pares" data-en="Pairs">Pares</span></h3>
+            <p class="m-comp" data-pt="Regras de associação, Apriori, suporte, confiança e lift" data-en="Association rules, Apriori, support, confidence and lift">Regras de associação, Apriori, suporte, confiança e lift</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Descobrir o que combina de verdade no caixa." data-en="Find out what really goes together at the register.">Descobrir o que combina de verdade no caixa.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Descartar a coincidência com o mais vendido." data-en="Rule out coincidence with the best seller.">Descartar a coincidência com o mais vendido.</span></p>
+          </article>
+          <article class="m-det" id="mundo-03" data-mundo="3" aria-labelledby="mt-3">
+            <p class="m-ato"><span data-pt="Ato 1 · Lado A" data-en="Act 1 · Side A">Ato 1 · Lado A</span></p>
+            <h3 id="mt-3"><span class="m-num"><span data-pt="Mundo 03" data-en="World 03">Mundo 03</span></span> <span data-pt="Encarte" data-en="Liner Notes">Encarte</span></h3>
+            <p class="m-comp" data-pt="Filtragem por conteúdo, atributos, TF-IDF, perfil e excesso de semelhança" data-en="Content-based filtering, attributes, TF-IDF, profiles and too much similarity">Filtragem por conteúdo, atributos, TF-IDF, perfil e excesso de semelhança</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Sugerir um disco pela descrição." data-en="Suggest a record from its description.">Sugerir um disco pela descrição.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Mostrar o limite de repetir sempre o parecido." data-en="Show the limit of always repeating what is similar.">Mostrar o limite de repetir sempre o parecido.</span></p>
+          </article>
+          <article class="m-det" id="mundo-04" data-mundo="4" aria-labelledby="mt-4">
+            <p class="m-ato"><span data-pt="Ato 2 · Faixa" data-en="Act 2 · Track">Ato 2 · Faixa</span></p>
+            <h3 id="mt-4"><span class="m-num"><span data-pt="Mundo 04" data-en="World 04">Mundo 04</span></span> <span data-pt="Vizinhos" data-en="Neighbors">Vizinhos</span></h3>
+            <p class="m-comp" data-pt="Filtragem colaborativa por usuário e por item, KNN, similaridade de cosseno e nota média" data-en="User-based and item-based collaborative filtering, KNN, cosine similarity and average rating">Filtragem colaborativa por usuário e por item, KNN, similaridade de cosseno e nota média</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Encontrar ouvintes com gosto parecido." data-en="Find listeners with similar taste.">Encontrar ouvintes com gosto parecido.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Corrigir a diferença de rigor entre as pessoas." data-en="Correct for how strict each person is.">Corrigir a diferença de rigor entre as pessoas.</span></p>
+          </article>
+          <article class="m-det" id="mundo-05" data-mundo="5" aria-labelledby="mt-5">
+            <p class="m-ato"><span data-pt="Ato 2 · Faixa" data-en="Act 2 · Track">Ato 2 · Faixa</span></p>
+            <h3 id="mt-5"><span class="m-num"><span data-pt="Mundo 05" data-en="World 05">Mundo 05</span></span> <span data-pt="Sulcos ocultos" data-en="Hidden Grooves">Sulcos ocultos</span></h3>
+            <p class="m-comp" data-pt="Fatoração de matrizes, fatores latentes, SVD, ALS e regularização" data-en="Matrix factorization, latent factors, SVD, ALS and regularization">Fatoração de matrizes, fatores latentes, SVD, ALS e regularização</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Preencher a tabela cheia de buracos." data-en="Fill in the table full of holes.">Preencher a tabela cheia de buracos.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Interpretar um fator com cautela." data-en="Interpret a factor with caution.">Interpretar um fator com cautela.</span></p>
+          </article>
+          <article class="m-det" id="mundo-06" data-mundo="6" aria-labelledby="mt-6">
+            <p class="m-ato"><span data-pt="Ato 2 · Faixa" data-en="Act 2 · Track">Ato 2 · Faixa</span></p>
+            <h3 id="mt-6"><span class="m-num"><span data-pt="Mundo 06" data-en="World 06">Mundo 06</span></span> <span data-pt="Ordem" data-en="Order">Ordem</span></h3>
+            <p class="m-comp" data-pt="Ordenar em vez de prever nota: BPR, negativos, precision@k, recall@k, NDCG e corte no tempo" data-en="Ranking instead of predicting ratings: BPR, negatives, precision@k, recall@k, NDCG and time split">Ordenar em vez de prever nota: BPR, negativos, precision@k, recall@k, NDCG e corte no tempo</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Decidir os dez lugares da vitrine." data-en="Decide the ten spots in the window.">Decidir os dez lugares da vitrine.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Usar uma medida ligada à posição, sem espiar o futuro." data-en="Use a measure tied to position, without peeking at the future.">Usar uma medida ligada à posição, sem espiar o futuro.</span></p>
+          </article>
+          <article class="m-det" id="mundo-07" data-mundo="7" aria-labelledby="mt-7">
+            <p class="m-ato"><span data-pt="Ato 3 · Lado B" data-en="Act 3 · Side B">Ato 3 · Lado B</span></p>
+            <h3 id="mt-7"><span class="m-num"><span data-pt="Mundo 07" data-en="World 07">Mundo 07</span></span> <span data-pt="Primeira visita" data-en="First Visit">Primeira visita</span></h3>
+            <p class="m-comp" data-pt="Início frio (cold start) de pessoa e de item, perguntas, conteúdo e sistema híbrido" data-en="Cold start for people and items, questions, content and hybrid systems">Início frio (cold start) de pessoa e de item, perguntas, conteúdo e sistema híbrido</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Atender quem entrou agora e lançar a Banda da Garagem." data-en="Serve someone who just walked in and launch A Banda da Garagem.">Atender quem entrou agora e lançar a Banda da Garagem.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Ter um plano para os dois casos." data-en="Have a plan for both cases.">Ter um plano para os dois casos.</span></p>
+          </article>
+          <article class="m-det" id="mundo-08" data-mundo="8" aria-labelledby="mt-8">
+            <p class="m-ato"><span data-pt="Ato 3 · Lado B" data-en="Act 3 · Side B">Ato 3 · Lado B</span></p>
+            <h3 id="mt-8"><span class="m-num"><span data-pt="Mundo 08" data-en="World 08">Mundo 08</span></span> <span data-pt="Duas torres" data-en="Two Towers">Duas torres</span></h3>
+            <p class="m-comp" data-pt="Busca de candidatos e ordenação, two-tower, SASRec, vizinhos aproximados e tempo de resposta" data-en="Candidate retrieval and ranking, two-tower, SASRec, approximate neighbors and response time">Busca de candidatos e ordenação, two-tower, SASRec, vizinhos aproximados e tempo de resposta</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Atender a cidade inteira em um piscar." data-en="Serve the whole city in a blink.">Atender a cidade inteira em um piscar.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Separar as etapas e dizer o que cada uma perde." data-en="Separate the stages and say what each one loses.">Separar as etapas e dizer o que cada uma perde.</span></p>
+          </article>
+          <article class="m-det" id="mundo-09" data-mundo="9" aria-labelledby="mt-9">
+            <p class="m-ato"><span data-pt="Ato 3 · Lado B" data-en="Act 3 · Side B">Ato 3 · Lado B</span></p>
+            <h3 id="mt-9"><span class="m-num"><span data-pt="Mundo 09" data-en="World 09">Mundo 09</span></span> <span data-pt="Câmara de eco" data-en="Echo Chamber">Câmara de eco</span></h3>
+            <p class="m-comp" data-pt="Popularidade, posição, bolha, diversidade, novidade e justiça para quem cria" data-en="Popularity, position, bubbles, diversity, novelty and fairness to creators">Popularidade, posição, bolha, diversidade, novidade e justiça para quem cria</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Descobrir por que a loja ficou igual em seis semanas." data-en="Find out why the store became all the same in six weeks.">Descobrir por que a loja ficou igual em seis semanas.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Medir a concentração e testar uma correção." data-en="Measure concentration and test a fix.">Medir a concentração e testar uma correção.</span></p>
+          </article>
+          <article class="m-det" id="mundo-10" data-mundo="10" aria-labelledby="mt-10">
+            <p class="m-ato"><span data-pt="Ato 3 · Lado B" data-en="Act 3 · Side B">Ato 3 · Lado B</span></p>
+            <h3 id="mt-10"><span class="m-num"><span data-pt="Mundo 10" data-en="World 10">Mundo 10</span></span> <span data-pt="Prensa de teste" data-en="Test Press">Prensa de teste</span></h3>
+            <p class="m-comp" data-pt="Experimento, multi-armed bandits, Thompson Sampling e limite do teste com dados antigos" data-en="Experiments, multi-armed bandits, Thompson Sampling and the limits of testing on old data">Experimento, multi-armed bandits, Thompson Sampling e limite do teste com dados antigos</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Testar uma vitrine sem estragar o sábado." data-en="Test a window without spoiling Saturday.">Testar uma vitrine sem estragar o sábado.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Tirar uma conclusão do tamanho do teste." data-en="Draw a conclusion no bigger than the test.">Tirar uma conclusão do tamanho do teste.</span></p>
+          </article>
+          <article class="m-det" id="mundo-11" data-mundo="11" aria-labelledby="mt-11">
+            <p class="m-ato"><span data-pt="Ato 4 · Bis" data-en="Act 4 · Encore">Ato 4 · Bis</span></p>
+            <h3 id="mt-11"><span class="m-num"><span data-pt="Mundo 11" data-en="World 11">Mundo 11</span></span> <span data-pt="Consentimento" data-en="Consent">Consentimento</span></h3>
+            <p class="m-comp" data-pt="Privacidade, preferência sensível, explicação, controle, crianças, manipulação e lei" data-en="Privacy, sensitive preferences, explanations, control, children, manipulation and law">Privacidade, preferência sensível, explicação, controle, crianças, manipulação e lei</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Dar a um freguês o botão que falta." data-en="Give a customer the missing button.">Dar a um freguês o botão que falta.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Oferecer motivo verdadeiro e opção de corrigir ou sair." data-en="Offer a true reason and a way to correct it or leave.">Oferecer motivo verdadeiro e opção de corrigir ou sair.</span></p>
+          </article>
+          <article class="m-det" id="mundo-12" data-mundo="12" aria-labelledby="mt-12">
+            <p class="m-ato"><span data-pt="Ato 4 · Bis" data-en="Act 4 · Encore">Ato 4 · Bis</span></p>
+            <h3 id="mt-12"><span class="m-num"><span data-pt="Mundo 12" data-en="World 12">Mundo 12</span></span> <span data-pt="Bis" data-en="Encore">Bis</span></h3>
+            <p class="m-comp" data-pt="Projeto final: um recomendador completo e honesto" data-en="Final project: a complete and honest recommender">Projeto final: um recomendador completo e honesto</p>
+            <p class="m-bloco"><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Lançar a nova vitrine da Lado B." data-en="Launch the new Side B window.">Lançar a nova vitrine da Lado B.</span></p>
+            <p class="m-bloco"><b><span data-pt="Você sai sabendo" data-en="You’ll be able to">Você sai sabendo</span></b><span data-pt="Defender a comparação com a lista popular, o impacto e os limites." data-en="Defend the comparison with the popular list, the impact and the limits.">Defender a comparação com a lista popular, o impacto e os limites.</span></p>
+          </article>
+          <div class="placa-nav">
+            <button type="button" class="btn" data-passo="-1"><span data-pt="← Anterior" data-en="← Previous">← Anterior</span></button>
+            <button type="button" class="btn primario" data-passo="1"><span data-pt="Próximo →" data-en="Next →">Próximo →</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="missao" class="faixa f2">
+    <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V56 H1440 V80Z"/></svg>
+    <div class="wrap">
+      <h2><small><span data-pt="Ciclo de jogo" data-en="Game loop">Ciclo de jogo</span></small><span data-pt="Como funciona uma missão" data-en="How a mission works">Como funciona uma missão</span></h2>
+      <div class="ciclo-wrap"><svg class="ciclo-linha" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M10.0 30 30.0 70 50.0 30 70.0 70 90.0 30"/></svg><ol class="ciclo" style="--passos:5"><li class="revela"><span class="c-n">01</span><b data-pt="Conhecer" data-en="Meet">Conhecer</b><span data-pt="O freguês e o objetivo da vitrine." data-en="The customer and the goal of the window.">O freguês e o objetivo da vitrine.</span></li><li class="revela"><span class="c-n">02</span><b data-pt="Prever" data-en="Predict">Prever</b><span data-pt="O que o método vai sugerir." data-en="What the method will suggest.">O que o método vai sugerir.</span></li><li class="revela"><span class="c-n">03</span><b data-pt="Construir" data-en="Build">Construir</b><span data-pt="Ou ajustar o recomendador." data-en="Or adjust the recommender.">Ou ajustar o recomendador.</span></li><li class="revela"><span class="c-n">04</span><b data-pt="Avaliar" data-en="Evaluate">Avaliar</b><span data-pt="Com o passado e com uma semana simulada." data-en="With the past and with a simulated week.">Com o passado e com uma semana simulada.</span></li><li class="revela"><span class="c-n">05</span><b data-pt="Conferir" data-en="Check">Conferir</b><span data-pt="Quem ficou de fora, e decidir." data-en="Who was left out, and decide.">Quem ficou de fora, e decidir.</span></li></ol></div>
+
+      <div class="pg pg-rodadas" id="jogar" data-pergunta="rodadas">
+        <div class="pg-topo">
+          <p class="demo-tag"><span data-pt="Experimente uma missão" data-en="Try a mission">Experimente uma missão</span></p>
+          <h3 data-pt="Quem compra café também leva pão" data-en="People who buy coffee also take bread">Quem compra café também leva pão</h3>
+          <p class="pg-convite" data-pt="O armazém quer sugerir pão a quem compra café. Descubra se essa sugestão ajuda alguém." data-en="The grocery store wants to suggest bread to coffee buyers. Find out whether that helps anyone.">O armazém quer sugerir pão a quem compra café. Descubra se essa sugestão ajuda alguém.</p>
+        </div>
+        <div class="pg-fala"><div class="pg-guia" aria-hidden="true"><svg viewBox="0 0 600 370" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" ><image href="img/arte/guia.webp" width="600" height="370" preserveAspectRatio="none"/></svg></div><div class="pg-balao"><div role="status" data-certo-pt="Boa! Olhe o balcão." data-certo-en="Nice! Look at the counter." data-errado-pt="Ainda não. Leia o motivo e tente outra." data-errado-en="Not yet. Read why and try another." data-acabou-pt="Pronto: uma sugestão que serve para alguma coisa." data-acabou-en="Done: a suggestion that is actually useful."><p data-fala><span data-pt="Gostou, ou só estava na vitrine?" data-en="Did they like it, or was it just in the window?">Gostou, ou só estava na vitrine?</span></p><p class="so-leitor" data-fala-motivo><span data-pt="" data-en=""></span></p></div></div></div>
+        <div class="pg-rodada" data-rodada="1">
+          <div class="pg-tela">
+            <p class="pg-aviso"><span data-pt="Balcão da Vera Vinil" data-en="Vera Vinil’s counter">Balcão da Vera Vinil</span></p>
+            <div class="pg-arte" aria-hidden="true"><div class="pg-antes"><svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" ><rect width="360" height="300" fill="#fffdf6"/><text x="20" y="34" data-pt="De cada 100 compras com café" data-en="Out of every 100 with coffee" text-anchor="start" font-family="inherit" font-weight="700" font-size="18" fill="#17151a" >De cada 100 compras com café</text><ellipse cx="33.0" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 33.0 66)" /><ellipse cx="48.5" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 48.5 66)" /><ellipse cx="64.0" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 64.0 66)" /><ellipse cx="79.5" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 79.5 66)" /><ellipse cx="95.0" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 95.0 66)" /><ellipse cx="110.5" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 110.5 66)" /><ellipse cx="126.0" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 126.0 66)" /><ellipse cx="141.5" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 141.5 66)" /><ellipse cx="157.0" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 157.0 66)" /><ellipse cx="172.5" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 172.5 66)" /><ellipse cx="188.0" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 188.0 66)" /><ellipse cx="203.5" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 203.5 66)" /><ellipse cx="219.0" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 219.0 66)" /><ellipse cx="234.5" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 234.5 66)" /><ellipse cx="250.0" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 250.0 66)" /><ellipse cx="265.5" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 265.5 66)" /><ellipse cx="281.0" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 281.0 66)" /><ellipse cx="296.5" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 296.5 66)" /><ellipse cx="312.0" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 312.0 66)" /><ellipse cx="327.5" cy="66" rx="6" ry="6" fill="#c8792a" transform="rotate(0 327.5 66)" /><ellipse cx="33.0" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 33.0 88)" /><ellipse cx="48.5" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 48.5 88)" /><ellipse cx="64.0" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 64.0 88)" /><ellipse cx="79.5" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 79.5 88)" /><ellipse cx="95.0" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 95.0 88)" /><ellipse cx="110.5" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 110.5 88)" /><ellipse cx="126.0" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 126.0 88)" /><ellipse cx="141.5" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 141.5 88)" /><ellipse cx="157.0" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 157.0 88)" /><ellipse cx="172.5" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 172.5 88)" /><ellipse cx="188.0" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 188.0 88)" /><ellipse cx="203.5" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 203.5 88)" /><ellipse cx="219.0" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 219.0 88)" /><ellipse cx="234.5" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 234.5 88)" /><ellipse cx="250.0" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 250.0 88)" /><ellipse cx="265.5" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 265.5 88)" /><ellipse cx="281.0" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 281.0 88)" /><ellipse cx="296.5" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 296.5 88)" /><ellipse cx="312.0" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 312.0 88)" /><ellipse cx="327.5" cy="88" rx="6" ry="6" fill="#c8792a" transform="rotate(0 327.5 88)" /><ellipse cx="33.0" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 33.0 110)" /><ellipse cx="48.5" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 48.5 110)" /><ellipse cx="64.0" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 64.0 110)" /><ellipse cx="79.5" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 79.5 110)" /><ellipse cx="95.0" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 95.0 110)" /><ellipse cx="110.5" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 110.5 110)" /><ellipse cx="126.0" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 126.0 110)" /><ellipse cx="141.5" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 141.5 110)" /><ellipse cx="157.0" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 157.0 110)" /><ellipse cx="172.5" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 172.5 110)" /><ellipse cx="188.0" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 188.0 110)" /><ellipse cx="203.5" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 203.5 110)" /><ellipse cx="219.0" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 219.0 110)" /><ellipse cx="234.5" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 234.5 110)" /><ellipse cx="250.0" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 250.0 110)" /><ellipse cx="265.5" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 265.5 110)" /><ellipse cx="281.0" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 281.0 110)" /><ellipse cx="296.5" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 296.5 110)" /><ellipse cx="312.0" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 312.0 110)" /><ellipse cx="327.5" cy="110" rx="6" ry="6" fill="#c8792a" transform="rotate(0 327.5 110)" /><ellipse cx="33.0" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 33.0 132)" /><ellipse cx="48.5" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 48.5 132)" /><ellipse cx="64.0" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 64.0 132)" /><ellipse cx="79.5" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 79.5 132)" /><ellipse cx="95.0" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 95.0 132)" /><ellipse cx="110.5" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 110.5 132)" /><ellipse cx="126.0" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 126.0 132)" /><ellipse cx="141.5" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 141.5 132)" /><ellipse cx="157.0" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 157.0 132)" /><ellipse cx="172.5" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 172.5 132)" /><ellipse cx="188.0" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 188.0 132)" /><ellipse cx="203.5" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 203.5 132)" /><ellipse cx="219.0" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 219.0 132)" /><ellipse cx="234.5" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 234.5 132)" /><ellipse cx="250.0" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 250.0 132)" /><ellipse cx="265.5" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 265.5 132)" /><ellipse cx="281.0" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 281.0 132)" /><ellipse cx="296.5" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 296.5 132)" /><ellipse cx="312.0" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 312.0 132)" /><ellipse cx="327.5" cy="132" rx="6" ry="6" fill="#c8792a" transform="rotate(0 327.5 132)" /><ellipse cx="33.0" cy="154" rx="6" ry="6" fill="#c8792a" transform="rotate(0 33.0 154)" /><ellipse cx="48.5" cy="154" rx="6" ry="6" fill="#c8792a" transform="rotate(0 48.5 154)" /><ellipse cx="64.0" cy="154" rx="6" ry="6" fill="#e3dac5" transform="rotate(0 64.0 154)" /><ellipse cx="79.5" cy="154" rx="6" ry="6" fill="#e3dac5" transform="rotate(0 79.5 154)" /><ellipse cx="95.0" cy="154" rx="6" ry="6" fill="#e3dac5" transform="rotate(0 95.0 154)" /><ellipse cx="110.5" cy="154" rx="6" ry="6" fill="#e3dac5" transform="rotate(0 110.5 154)" /><ellipse cx="126.0" cy="154" rx="6" ry="6" fill="#e3dac5" transform="rotate(0 126.0 154)" /><ellipse cx="141.5" cy="154" rx="6" ry="6" fill="#e3dac5" transform="rotate(0 141.5 154)" /><ellipse cx="157.0" cy="154" rx="6" ry="6" fill="#e3dac5" transform="rotate(0 157.0 154)" /><ellipse cx="172.5" cy="154" rx="6" ry="6" fill="#e3dac5" transform="rotate(0 172.5 154)" /><ellipse cx="188.0" cy="154" rx="6" ry="6" fill="#e3dac5" transform="rotate(0 188.0 154)" /><ellipse cx="203.5" cy="154" rx="6" ry="6" fill="#e3dac5" transform="rotate(0 203.5 154)" /><ellipse cx="219.0" cy="154" rx="6" ry="6" fill="#e3dac5" transform="rotate(0 219.0 154)" /><ellipse cx="234.5" cy="154" rx="6" ry="6" fill="#e3dac5" transform="rotate(0 234.5 154)" /><ellipse cx="250.0" cy="154" rx="6" ry="6" fill="#e3dac5" transform="rotate(0 250.0 154)" /><ellipse cx="265.5" cy="154" rx="6" ry="6" fill="#e3dac5" transform="rotate(0 265.5 154)" /><ellipse cx="281.0" cy="154" rx="6" ry="6" fill="#e3dac5" transform="rotate(0 281.0 154)" /><ellipse cx="296.5" cy="154" rx="6" ry="6" fill="#e3dac5" transform="rotate(0 296.5 154)" /><ellipse cx="312.0" cy="154" rx="6" ry="6" fill="#e3dac5" transform="rotate(0 312.0 154)" /><ellipse cx="327.5" cy="154" rx="6" ry="6" fill="#e3dac5" transform="rotate(0 327.5 154)" /><text x="20" y="196" data-pt="82 levam pão" data-en="82 take bread" text-anchor="start" font-family="inherit" font-weight="700" font-size="20" fill="#8a4a10" >82 levam pão</text><text x="20" y="238" data-pt="Parece uma ligação forte." data-en="It looks like a strong link." text-anchor="start" font-family="inherit" font-weight="400" font-size="16" fill="#17151a" >Parece uma ligação forte.</text><text x="20" y="262" data-pt="Mas falta um número." data-en="But one number is missing." text-anchor="start" font-family="inherit" font-weight="700" font-size="16" fill="#17151a" >Mas falta um número.</text></svg></div><div class="pg-depois"><svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" ><rect width="360" height="300" fill="#fffdf6"/><text x="20" y="34" data-pt="Quem leva pão" data-en="Who takes bread" text-anchor="start" font-family="inherit" font-weight="700" font-size="18" fill="#17151a" >Quem leva pão</text><text x="20" y="78" data-pt="Nas compras com café" data-en="In purchases with coffee" text-anchor="start" font-family="inherit" font-weight="700" font-size="15.5" fill="#17151a" >Nas compras com café</text><rect x="20" y="88" width="230" height="24" rx="2" fill="#e8e0cd" /><rect x="20" y="88" width="188.6" height="24" rx="2" fill="#c8792a" /><text x="258" y="107" data-pt="82%" data-en="82%" text-anchor="start" font-family="inherit" font-weight="700" font-size="18" fill="#17151a" >82%</text><text x="20" y="150" data-pt="Em todas as compras" data-en="In all purchases" text-anchor="start" font-family="inherit" font-weight="700" font-size="15.5" fill="#17151a" >Em todas as compras</text><rect x="20" y="160" width="230" height="24" rx="2" fill="#e8e0cd" /><rect x="20" y="160" width="184.0" height="24" rx="2" fill="#0f5c64" /><text x="258" y="179" data-pt="80%" data-en="80%" text-anchor="start" font-family="inherit" font-weight="700" font-size="18" fill="#17151a" >80%</text><text x="20" y="236" data-pt="Diferença: 2 pontos." data-en="Difference: 2 points." text-anchor="start" font-family="inherit" font-weight="700" font-size="16" fill="#17151a" >Diferença: 2 pontos.</text><text x="20" y="262" data-pt="O café quase não muda nada." data-en="Coffee changes almost nothing." text-anchor="start" font-family="inherit" font-weight="400" font-size="16" fill="#17151a" >O café quase não muda nada.</text></svg></div></div>
+            <div class="pg-situacao"><p class="pg-antes" data-pt="Em 1.000 compras, 82% de quem leva café também leva pão. Parece uma ótima sugestão." data-en="In 1,000 purchases, 82% of people who take coffee also take bread. It looks like a great suggestion.">Em 1.000 compras, 82% de quem leva café também leva pão. Parece uma ótima sugestão.</p><p class="pg-depois" data-pt="O pão está em 800 das 1.000 compras: 80%. Quase todo mundo leva pão, com ou sem café." data-en="Bread is in 800 of the 1,000 purchases: 80%. Almost everyone takes bread, with or without coffee.">O pão está em 800 das 1.000 compras: 80%. Quase todo mundo leva pão, com ou sem café.</p></div>
+          </div>
+          <div class="pg-escolha">
+            <h4 tabindex="-1"><span class="pg-conta"><span data-pt="Etapa 1 de 3" data-en="Step 1 of 3">Etapa 1 de 3</span></span> <span data-pt="Que número falta para julgar os 82%?" data-en="Which number is missing to judge the 82%?">Que número falta para julgar os 82%?</span></h4>
+            <ul class="pg-ops">
+              <li><button type="button" class="pg-op" data-certa="1" data-diz-pt="Isso. É a chance de base, e ela muda tudo." data-diz-en="That’s it. This is the base rate, and it changes everything."><span data-pt="Quantas pessoas levam pão em qualquer compra" data-en="How many people take bread in any purchase">Quantas pessoas levam pão em qualquer compra</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="Isso. É a chance de base, e ela muda tudo." data-en="That’s it. This is the base rate, and it changes everything.">Isso. É a chance de base, e ela muda tudo.</span></span></button></li>
+              <li><button type="button" class="pg-op" data-certa="0" data-diz-pt="Importa para o lucro, mas não diz se o café tem a ver com o pão." data-diz-en="It matters for profit, but doesn’t say whether coffee has anything to do with bread."><span data-pt="Quanto custa cada pão" data-en="How much each loaf costs">Quanto custa cada pão</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="Importa para o lucro, mas não diz se o café tem a ver com o pão." data-en="It matters for profit, but doesn’t say whether coffee has anything to do with bread.">Importa para o lucro, mas não diz se o café tem a ver com o pão.</span></span></button></li>
+              <li><button type="button" class="pg-op" data-certa="0" data-diz-pt="Não ajuda a saber se quem leva café leva mais pão que os outros." data-diz-en="It doesn’t help you know whether coffee buyers take more bread than others."><span data-pt="Quantos cafés há no estoque" data-en="How much coffee is in stock">Quantos cafés há no estoque</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="Não ajuda a saber se quem leva café leva mais pão que os outros." data-en="It doesn’t help you know whether coffee buyers take more bread than others.">Não ajuda a saber se quem leva café leva mais pão que os outros.</span></span></button></li>
+            </ul>
+            <button type="button" class="btn primario" data-segue hidden><span data-pt="Continuar" data-en="Continue">Continuar</span></button>
+          </div>
+        </div>
+        <div class="pg-rodada" data-rodada="2" hidden>
+          <div class="pg-tela">
+            <p class="pg-aviso"><span data-pt="Balcão da Vera Vinil" data-en="Vera Vinil’s counter">Balcão da Vera Vinil</span></p>
+            <div class="pg-arte" aria-hidden="true"><div class="pg-antes"><svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" ><rect width="360" height="300" fill="#fffdf6"/><text x="20" y="34" data-pt="Lift: quantas vezes a chance aumenta" data-en="Lift: how many times likelier" text-anchor="start" font-family="inherit" font-weight="700" font-size="18" fill="#17151a" >Lift: quantas vezes a chance aumenta</text><text x="20" y="82" data-pt="Pão com café" data-en="Bread with coffee" text-anchor="start" font-family="inherit" font-weight="700" font-size="16" fill="#17151a" >Pão com café</text><text x="20" y="116" data-pt="82% ÷ 80% =" data-en="82% ÷ 80% =" text-anchor="start" font-family="JetBrains Mono, monospace" font-weight="600" font-size="19" fill="#17151a" >82% ÷ 80% =</text><text x="228" y="119" data-pt="1,03" data-en="1.03" text-anchor="start" font-family="inherit" font-weight="700" font-size="30" fill="#0f5c64" >1,03</text><path d="M20 146H340" stroke="#8c8577" stroke-width="1.5"/><text x="20" y="182" data-pt="Filtro com café" data-en="Filter with coffee" text-anchor="start" font-family="inherit" font-weight="700" font-size="16" fill="#17151a" >Filtro com café</text><text x="20" y="216" data-pt="48% ÷ 6% =" data-en="48% ÷ 6% =" text-anchor="start" font-family="JetBrains Mono, monospace" font-weight="600" font-size="19" fill="#17151a" >48% ÷ 6% =</text><text x="228" y="219" data-pt="?" data-en="?" text-anchor="start" font-family="inherit" font-weight="700" font-size="30" fill="#b3261e" >?</text><text x="20" y="268" data-pt="Perto de 1: não há ligação." data-en="Close to 1: there is no link." text-anchor="start" font-family="inherit" font-weight="400" font-size="15.5" fill="#17151a" >Perto de 1: não há ligação.</text></svg></div><div class="pg-depois"><svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" ><rect width="360" height="300" fill="#fffdf6"/><text x="20" y="34" data-pt="Quem leva filtro" data-en="Who takes filters" text-anchor="start" font-family="inherit" font-weight="700" font-size="18" fill="#17151a" >Quem leva filtro</text><text x="20" y="78" data-pt="Nas compras com café" data-en="In purchases with coffee" text-anchor="start" font-family="inherit" font-weight="700" font-size="15.5" fill="#17151a" >Nas compras com café</text><rect x="20" y="88" width="230" height="24" rx="2" fill="#e8e0cd" /><rect x="20" y="88" width="110.4" height="24" rx="2" fill="#b3261e" /><text x="258" y="107" data-pt="48%" data-en="48%" text-anchor="start" font-family="inherit" font-weight="700" font-size="18" fill="#17151a" >48%</text><text x="20" y="150" data-pt="Em todas as compras" data-en="In all purchases" text-anchor="start" font-family="inherit" font-weight="700" font-size="15.5" fill="#17151a" >Em todas as compras</text><rect x="20" y="160" width="230" height="24" rx="2" fill="#e8e0cd" /><rect x="20" y="160" width="13.8" height="24" rx="2" fill="#0f5c64" /><text x="258" y="179" data-pt="6%" data-en="6%" text-anchor="start" font-family="inherit" font-weight="700" font-size="18" fill="#17151a" >6%</text><text x="20" y="240" data-pt="Lift 8: oito vezes mais chance." data-en="Lift 8: eight times as likely." text-anchor="start" font-family="inherit" font-weight="700" font-size="17" fill="#b3261e" >Lift 8: oito vezes mais chance.</text></svg></div></div>
+            <div class="pg-situacao"><p class="pg-antes" data-pt="O lift compara as duas chances. Para o pão: 82% ÷ 80% = 1,03. O filtro aparece em 48% das compras com café e em 6% de todas." data-en="Lift compares the two chances. For bread: 82% ÷ 80% = 1.03. Filters are in 48% of purchases with coffee and in 6% of all purchases.">O lift compara as duas chances. Para o pão: 82% ÷ 80% = 1,03. O filtro aparece em 48% das compras com café e em 6% de todas.</p><p class="pg-depois" data-pt="Um lift perto de 1 quer dizer que o café quase não muda nada. O do filtro é 8." data-en="A lift close to 1 means coffee changes almost nothing. The filter’s lift is 8.">Um lift perto de 1 quer dizer que o café quase não muda nada. O do filtro é 8.</p></div>
+          </div>
+          <div class="pg-escolha">
+            <h4 tabindex="-1"><span class="pg-conta"><span data-pt="Etapa 2 de 3" data-en="Step 2 of 3">Etapa 2 de 3</span></span> <span data-pt="Qual é o lift do filtro?" data-en="What is the filter’s lift?">Qual é o lift do filtro?</span></h4>
+            <ul class="pg-ops">
+              <li><button type="button" class="pg-op" data-certa="0" data-diz-pt="48% é a chance de levar filtro com café. Falta dividir pela chance em qualquer compra." data-diz-en="48% is the chance of taking filters with coffee. You still need to divide by the chance in any purchase."><span data-pt="0,48" data-en="0.48">0,48</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="48% é a chance de levar filtro com café. Falta dividir pela chance em qualquer compra." data-en="48% is the chance of taking filters with coffee. You still need to divide by the chance in any purchase.">48% é a chance de levar filtro com café. Falta dividir pela chance em qualquer compra.</span></span></button></li>
+              <li><button type="button" class="pg-op" data-certa="0" data-diz-pt="Você subtraiu. O lift é uma divisão: quantas vezes a chance aumenta." data-diz-en="You subtracted. Lift is a division: how many times the chance goes up."><span data-pt="42" data-en="42">42</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="Você subtraiu. O lift é uma divisão: quantas vezes a chance aumenta." data-en="You subtracted. Lift is a division: how many times the chance goes up.">Você subtraiu. O lift é uma divisão: quantas vezes a chance aumenta.</span></span></button></li>
+              <li><button type="button" class="pg-op" data-certa="1" data-diz-pt="Isso: 48% ÷ 6%. Quem leva café leva filtro oito vezes mais que a média." data-diz-en="That’s it: 48% ÷ 6%. Coffee buyers are eight times as likely as average to take filters."><span data-pt="8" data-en="8">8</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="Isso: 48% ÷ 6%. Quem leva café leva filtro oito vezes mais que a média." data-en="That’s it: 48% ÷ 6%. Coffee buyers are eight times as likely as average to take filters.">Isso: 48% ÷ 6%. Quem leva café leva filtro oito vezes mais que a média.</span></span></button></li>
+            </ul>
+            <button type="button" class="btn primario" data-segue hidden><span data-pt="Continuar" data-en="Continue">Continuar</span></button>
+          </div>
+        </div>
+        <div class="pg-rodada" data-rodada="3" hidden>
+          <div class="pg-tela">
+            <p class="pg-aviso"><span data-pt="Balcão da Vera Vinil" data-en="Vera Vinil’s counter">Balcão da Vera Vinil</span></p>
+            <div class="pg-arte" aria-hidden="true"><div class="pg-antes"><svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" ><rect width="360" height="300" fill="#fffdf6"/><text x="20" y="34" data-pt="Um lugar só para a sugestão" data-en="Only one spot to suggest" text-anchor="start" font-family="inherit" font-weight="700" font-size="18" fill="#17151a" >Um lugar só para a sugestão</text><path d="M20 86H340M20 142H340M20 198H340" stroke="#17151a" stroke-width="1.6"/><text x="212" y="74" data-pt="com café" data-en="with coffee" text-anchor="end" font-family="inherit" font-weight="400" font-size="15" fill="#17151a" >com café</text><text x="330" y="74" data-pt="lift" data-en="lift" text-anchor="end" font-family="inherit" font-weight="400" font-size="15" fill="#17151a" >lift</text><text x="20" y="122" data-pt="Pão" data-en="Bread" text-anchor="start" font-family="inherit" font-weight="700" font-size="18" fill="#17151a" >Pão</text><text x="212" y="122" data-pt="82%" data-en="82%" text-anchor="end" font-family="inherit" font-weight="700" font-size="20" fill="#17151a" >82%</text><text x="330" y="122" data-pt="1,03" data-en="1.03" text-anchor="end" font-family="inherit" font-weight="700" font-size="20" fill="#17151a" >1,03</text><text x="20" y="178" data-pt="Filtro" data-en="Filter" text-anchor="start" font-family="inherit" font-weight="700" font-size="18" fill="#17151a" >Filtro</text><text x="212" y="178" data-pt="48%" data-en="48%" text-anchor="end" font-family="inherit" font-weight="700" font-size="20" fill="#17151a" >48%</text><text x="330" y="178" data-pt="8" data-en="8" text-anchor="end" font-family="inherit" font-weight="700" font-size="20" fill="#17151a" >8</text><text x="20" y="246" data-pt="Qual muda a decisão da pessoa?" data-en="Which one changes what they do?" text-anchor="start" font-family="inherit" font-weight="700" font-size="16" fill="#17151a" >Qual muda a decisão da pessoa?</text></svg></div><div class="pg-depois"><svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" ><rect width="360" height="300" fill="#fffdf6"/><text x="20" y="34" data-pt="Próximo passo: um teste" data-en="Next step: a test" text-anchor="start" font-family="inherit" font-weight="700" font-size="18" fill="#17151a" >Próximo passo: um teste</text><rect x="20" y="58" width="150" height="128" rx="6" fill="#fffdf6" stroke="#17151a" stroke-width="2.2"/><rect x="20" y="58" width="150" height="34" rx="0" fill="#0f5c64" /><text x="95" y="81" data-pt="Grupo A" data-en="Group A" text-anchor="middle" font-family="inherit" font-weight="700" font-size="16" fill="#fff" >Grupo A</text><text x="95" y="126" data-pt="sem sugestão" data-en="no suggestion" text-anchor="middle" font-family="inherit" font-weight="700" font-size="15.5" fill="#17151a" >sem sugestão</text><text x="95" y="154" data-pt="vitrine de hoje" data-en="today’s window" text-anchor="middle" font-family="inherit" font-weight="400" font-size="15.5" fill="#17151a" >vitrine de hoje</text><rect x="190" y="58" width="150" height="128" rx="6" fill="#fffdf6" stroke="#17151a" stroke-width="2.2"/><rect x="190" y="58" width="150" height="34" rx="0" fill="#b3261e" /><text x="265" y="81" data-pt="Grupo B" data-en="Group B" text-anchor="middle" font-family="inherit" font-weight="700" font-size="16" fill="#fff" >Grupo B</text><text x="265" y="126" data-pt="com sugestão" data-en="with suggestion" text-anchor="middle" font-family="inherit" font-weight="700" font-size="15.5" fill="#17151a" >com sugestão</text><text x="265" y="154" data-pt="filtro com café" data-en="filter with coffee" text-anchor="middle" font-family="inherit" font-weight="400" font-size="15.5" fill="#17151a" >filtro com café</text><text x="20" y="226" data-pt="Vendeu mais no grupo B?" data-en="Did group B sell more?" text-anchor="start" font-family="inherit" font-weight="700" font-size="16" fill="#17151a" >Vendeu mais no grupo B?</text><text x="20" y="252" data-pt="Só o teste responde." data-en="Only the test can tell." text-anchor="start" font-family="inherit" font-weight="400" font-size="16" fill="#17151a" >Só o teste responde.</text></svg></div></div>
+            <div class="pg-situacao"><p class="pg-antes" data-pt="Pão: 82% e lift 1,03. Filtro: 48% e lift 8. O armazém tem espaço para uma sugestão só." data-en="Bread: 82% and lift 1.03. Filter: 48% and lift 8. The store has room for only one suggestion.">Pão: 82% e lift 1,03. Filtro: 48% e lift 8. O armazém tem espaço para uma sugestão só.</p><p class="pg-depois" data-pt="A sugestão está escolhida. Falta um teste na loja: comprar junto não prova que sugerir faz vender mais." data-en="The suggestion is chosen. What’s missing is a test in the store: buying together doesn’t prove that suggesting sells more.">A sugestão está escolhida. Falta um teste na loja: comprar junto não prova que sugerir faz vender mais.</p></div>
+          </div>
+          <div class="pg-escolha">
+            <h4 tabindex="-1"><span class="pg-conta"><span data-pt="Etapa 3 de 3" data-en="Step 3 of 3">Etapa 3 de 3</span></span> <span data-pt="O que sugerir a quem leva café?" data-en="What should you suggest to coffee buyers?">O que sugerir a quem leva café?</span></h4>
+            <ul class="pg-ops">
+              <li><button type="button" class="pg-op" data-certa="0" data-diz-pt="Quem ia levar pão já leva. A sugestão não mudaria quase nada." data-diz-en="People who wanted bread already take it. The suggestion would change almost nothing."><span data-pt="Pão, que tem a maior porcentagem" data-en="Bread, which has the highest percentage">Pão, que tem a maior porcentagem</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="Quem ia levar pão já leva. A sugestão não mudaria quase nada." data-en="People who wanted bread already take it. The suggestion would change almost nothing.">Quem ia levar pão já leva. A sugestão não mudaria quase nada.</span></span></button></li>
+              <li><button type="button" class="pg-op" data-certa="1" data-diz-pt="Isso. O lift aponta a ligação, e o teste diz se a sugestão funciona." data-diz-en="That’s it. Lift points to the link, and the test tells you if the suggestion works."><span data-pt="Filtro, e testar se vende mais" data-en="Filters, and test whether they sell more">Filtro, e testar se vende mais</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="Isso. O lift aponta a ligação, e o teste diz se a sugestão funciona." data-en="That’s it. Lift points to the link, and the test tells you if the suggestion works.">Isso. O lift aponta a ligação, e o teste diz se a sugestão funciona.</span></span></button></li>
+              <li><button type="button" class="pg-op" data-certa="0" data-diz-pt="Só há um lugar. E o pão ocuparia espaço sem ajudar ninguém." data-diz-en="There is only one spot. And bread would take up space without helping anyone."><span data-pt="Os dois, um ao lado do outro" data-en="Both, side by side">Os dois, um ao lado do outro</span><span class="pg-marca" hidden><span data-pt="Resposta certa" data-en="Right answer">Resposta certa</span></span><span class="pg-porque" aria-hidden="true" hidden><span data-pt="Só há um lugar. E o pão ocuparia espaço sem ajudar ninguém." data-en="There is only one spot. And bread would take up space without helping anyone.">Só há um lugar. E o pão ocuparia espaço sem ajudar ninguém.</span></span></button></li>
+            </ul>
+            <button type="button" class="btn primario" data-segue hidden><span data-pt="Continuar" data-en="Continue">Continuar</span></button>
+          </div>
+        </div>
+        <div class="pg-fim" data-fim hidden>
+            <div class="pg-amigo" aria-hidden="true"><svg viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" ><image href="img/arte/p-vera.webp" width="360" height="440" preserveAspectRatio="none"/></svg></div>
+            
+            <h4 data-pt="Sugestão escolhida" data-en="Suggestion chosen">Sugestão escolhida</h4>
+            <p data-pt="Você achou a chance de base, calculou o lift e não confundiu comprar junto com vender mais. No jogo, você também monta o teste." data-en="You found the base rate, worked out the lift and didn’t mistake buying together for selling more. In the game, you also set up the test.">Você achou a chance de base, calculou o lift e não confundiu comprar junto com vender mais. No jogo, você também monta o teste.</p>
+            <button type="button" class="btn contorno" data-denovo><span data-pt="Jogar de novo" data-en="Play again">Jogar de novo</span></button>
+          </div>
+        <noscript><p>Para jogar aqui, ligue o JavaScript do navegador.</p></noscript>
+      </div>
+      <details class="pg-mais"><summary><span data-pt="Como essa missão funciona no jogo" data-en="How this mission works in the game">Como essa missão funciona no jogo</span></summary>
+          <ol class="demo-linha">
+            <li><h4 data-pt="A situação" data-en="The situation">A situação</h4><p data-pt="O armazém ao lado pede ajuda. Em 1.000 compras, o sistema achou: “82% de quem leva café também leva pão. Vamos sugerir pão!”. O filtro de papel aparece junto do café em só 48% das vezes." data-en="The grocery store next door asks for help. In 1,000 purchases, the system found: “82% of people who take coffee also take bread. Let’s suggest bread!” Paper filters show up with coffee only 48% of the time.">O armazém ao lado pede ajuda. Em 1.000 compras, o sistema achou: “82% de quem leva café também leva pão. Vamos sugerir pão!”. O filtro de papel aparece junto do café em só 48% das vezes.</p></li>
+            <li><h4 data-pt="O que você faz" data-en="What you do">O que você faz</h4><p data-pt="Você compara com quem compra qualquer coisa, calcula o lift de cada produto e escolhe a sugestão que ajuda de verdade." data-en="You compare with people who buy anything at all, work out each product’s lift and choose the suggestion that really helps.">Você compara com quem compra qualquer coisa, calcula o lift de cada produto e escolhe a sugestão que ajuda de verdade.</p></li>
+            <li class="ok"><h4 data-pt="Como sabe que acertou" data-en="How you know you got it">Como sabe que acertou</h4><p data-pt="Você explica por que a maior porcentagem não era a melhor sugestão e usa a chance de base na comparação." data-en="You explain why the highest percentage was not the best suggestion and use the base rate in the comparison.">Você explica por que a maior porcentagem não era a melhor sugestão e usa a chance de base na comparação.</p></li>
+            <li><h4 data-pt="E se mudar?" data-en="What if it changes?">E se mudar?</h4><p data-pt="Um recomendador novo vai muito bem nos dados antigos, e a loja não vende um disco a mais. O lift não explica: os testes premiam adivinhar o que a pessoa compraria sozinha, e só há dados do que já estava na vitrine." data-en="A new recommender does great on old data, and the store doesn’t sell a single extra record. Lift doesn’t explain it: the tests reward guessing what people would buy anyway, and there is only data about what was already in the window.">Um recomendador novo vai muito bem nos dados antigos, e a loja não vende um disco a mais. O lift não explica: os testes premiam adivinhar o que a pessoa compraria sozinha, e só há dados do que já estava na vitrine.</p></li>
+          </ol>
+      </details>
+    </div>
+  </section>
+
+  <section id="personagens" class="faixa f0">
+    <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V56 H1440 V80Z"/></svg>
+    <div class="wrap">
+      <h2><small><span data-pt="Personagens" data-en="Characters">Personagens</span></small><span data-pt="Quem está na loja" data-en="Who is at the store">Quem está na loja</span></h2>
+      <div class="palco">
+        <div class="palco-arte" aria-hidden="true"><svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" ></svg></div>
+        <ul class="pers"><li class="revela" style="--c:#b3261e">
+          <div class="p-rosto"><svg viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" ><image href="img/arte/p-magpie.webp" width="360" height="440" preserveAspectRatio="none"/></svg></div>
+          <h3>Magpie</h3><p class="p-papel" data-pt="Guia · pega" data-en="Guide · magpie">Guia · pega</p><p class="p-desc" data-pt="Tem fama de só gostar do que brilha, mas é curiosa e desconfiada. Pergunta: a pessoa gostou, ou só estava na vitrine?" data-en="She is known for only liking shiny things, but she is curious and wary. She asks: did they like it, or was it just in the window?">Tem fama de só gostar do que brilha, mas é curiosa e desconfiada. Pergunta: a pessoa gostou, ou só estava na vitrine?</p>
+        </li><li class="revela" style="--c:#b3261e">
+          <div class="p-rosto"><svg viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" ><image href="img/arte/p-vera.webp" width="360" height="440" preserveAspectRatio="none"/></svg></div>
+          <h3>Vera Vinil</h3><p class="p-papel" data-pt="Dona da loja · texugo" data-en="Store owner · badger">Dona da loja · texugo</p><p class="p-desc" data-pt="Recomenda de memória e acerta muito com quem conhece. Com quem acabou de entrar, precisa de ajuda." data-en="She recommends from memory and gets it right with people she knows. With someone who just walked in, she needs help.">Recomenda de memória e acerta muito com quem conhece. Com quem acabou de entrar, precisa de ajuda.</p>
+        </li><li class="revela" style="--c:#b3261e">
+          <div class="p-rosto"><svg viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" ><image href="img/arte/p-banda.webp" width="360" height="440" preserveAspectRatio="none"/></svg></div>
+          <h3>A Banda da Garagem</h3><p class="p-papel" data-pt="Trio · sapos" data-en="Trio · frogs">Trio · sapos</p><p class="p-desc" data-pt="Nunca aparece na lista. Mostra o lado de quem depende de uma recomendação para ser ouvido." data-en="They never make the list. They show the side of those who depend on a recommendation to be heard.">Nunca aparece na lista. Mostra o lado de quem depende de uma recomendação para ser ouvido.</p>
+        </li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projeto" class="faixa f1">
+    <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V56 H1440 V80Z"/></svg>
+    <div class="wrap final">
+      <div class="revela">
+        <h2><small><span data-pt="Projeto final" data-en="Final project">Projeto final</span></small><span data-pt="A vitrine nova" data-en="The new window">A vitrine nova</span></h2>
+        <p data-pt="Você constrói um recomendador para um catálogo fictício ou de licença aberta: lista popular, dois métodos de famílias diferentes, plano para quem acabou de chegar, avaliação por posição, medida de variedade e uma explicação verdadeira para cada sugestão. No meio, a loja pede para empurrar um produto que dá mais lucro, e você decide como responder." data-en="You build a recommender for a fictional or openly licensed catalog: a popular list, two methods from different families, a plan for newcomers, evaluation by position, a measure of variety and a true explanation for every suggestion. Midway through, the store asks you to push a product with a higher margin, and you decide how to answer.">Você constrói um recomendador para um catálogo fictício ou de licença aberta: lista popular, dois métodos de famílias diferentes, plano para quem acabou de chegar, avaliação por posição, medida de variedade e uma explicação verdadeira para cada sugestão. No meio, a loja pede para empurrar um produto que dá mais lucro, e você decide como responder.</p>
+        <ul class="rubrica"><li class="revela" style="--peso:30"><b data-pt="Métodos" data-en="Methods">Métodos</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">30%</span><span class="r-ev" data-pt="Sinais e dados usados do jeito certo." data-en="Signals and data used the right way.">Sinais e dados usados do jeito certo.</span></li><li class="revela" style="--peso:30"><b data-pt="Avaliação" data-en="Evaluation">Avaliação</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">30%</span><span class="r-ev" data-pt="Comparada com a lista popular." data-en="Compared with the popular list.">Comparada com a lista popular.</span></li><li class="revela" style="--peso:25"><b data-pt="Impacto" data-en="Impact">Impacto</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">25%</span><span class="r-ev" data-pt="Quem chega, variedade e criadores." data-en="Newcomers, variety and creators.">Quem chega, variedade e criadores.</span></li><li class="revela" style="--peso:15"><b data-pt="Decisão" data-en="Decision">Decisão</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">15%</span><span class="r-ev" data-pt="Explicação e privacidade." data-en="Explanation and privacy.">Explicação e privacidade.</span></li></ul>
+        <p class="nota" data-pt="Proposta de certificado: missões essenciais dos 12 mundos e projeto com pelo menos 75% na rubrica. É um certificado de conclusão de curso livre." data-en="Proposed certificate: the essential missions of all 12 worlds and a project with at least 75% on the rubric. It is a free-course completion certificate.">Proposta de certificado: missões essenciais dos 12 mundos e projeto com pelo menos 75% na rubrica. É um certificado de conclusão de curso livre.</p>
+      </div>
+      <div class="revela mvp">
+        <h2><small><span data-pt="Primeira versão" data-en="First version">Primeira versão</span></small><span data-pt="Por onde o jogo começa" data-en="Where the game starts">Por onde o jogo começa</span></h2>
+        <p data-pt="O primeiro recorte traz os mundos 1 a 4, do balcão à filtragem colaborativa." data-en="The first slice brings worlds 1 to 4, from the counter to collaborative filtering.">O primeiro recorte traz os mundos 1 a 4, do balcão à filtragem colaborativa.</p>
+        <ul class="chips"><li><span data-pt="Balcão" data-en="Counter">Balcão</span></li><li><span data-pt="Pares" data-en="Pairs">Pares</span></li><li><span data-pt="Encarte" data-en="Liner Notes">Encarte</span></li><li><span data-pt="Vizinhos" data-en="Neighbors">Vizinhos</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="principios" class="faixa f0">
+    <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V56 H1440 V80Z"/></svg>
+    <div class="wrap">
+      <h2><small><span data-pt="Princípios" data-en="Principles">Princípios</span></small><span data-pt="Acertar o óbvio é fácil" data-en="Getting the obvious right is easy">Acertar o óbvio é fácil</span></h2>
+      <ul class="princ"><li class="revela"><span class="pr-n" aria-hidden="true">01</span><b data-pt="Silêncio não é “não gostei”" data-en="Silence is not “I didn’t like it”">Silêncio não é “não gostei”</b><span data-pt="Quem não clicou talvez nem tenha visto. O jogo separa as duas coisas desde o primeiro mundo." data-en="People who didn’t click may not even have seen it. The game keeps the two apart from the very first world.">Quem não clicou talvez nem tenha visto. O jogo separa as duas coisas desde o primeiro mundo.</span></li><li class="revela"><span class="pr-n" aria-hidden="true">02</span><b data-pt="Quem ficou de fora?" data-en="Who was left out?">Quem ficou de fora?</b><span data-pt="Toda avaliação mostra também os discos que ninguém viu e os artistas que nunca aparecem." data-en="Every evaluation also shows the records nobody saw and the artists who never show up.">Toda avaliação mostra também os discos que ninguém viu e os artistas que nunca aparecem.</span></li><li class="revela"><span class="pr-n" aria-hidden="true">03</span><b data-pt="Motivo verdadeiro" data-en="A true reason">Motivo verdadeiro</b><span data-pt="Cada sugestão diz por que apareceu, e a pessoa pode corrigir ou desligar." data-en="Every suggestion says why it is there, and people can correct it or turn it off.">Cada sugestão diz por que apareceu, e a pessoa pode corrigir ou desligar.</span></li><li class="revela"><span class="pr-n" aria-hidden="true">04</span><b data-pt="Caderno no Google Colab" data-en="Google Colab notebook">Caderno no Google Colab</b><span data-pt="Os mundos de fatoração, ordenação e duas torres oferecem cadernos com Surprise, implicit e um modelo two-tower pequeno. É um complemento: missões e certificado não dependem dele." data-en="The worlds on factorization, ranking and two towers offer notebooks with Surprise, implicit and a small two-tower model. It is an extra: missions and the certificate don’t depend on it.">Os mundos de fatoração, ordenação e duas torres oferecem cadernos com Surprise, implicit e um modelo two-tower pequeno. É um complemento: missões e certificado não dependem dele.</span></li></ul>
+      <div class="enquanto">
+        <div><h3 data-pt="Quer começar hoje?" data-en="Want to start today?">Quer começar hoje?</h3><p data-pt="O Raccoon.ml já está no ar e é gratuito: aprenda machine learning clássico, com treino, teste e medida de erro." data-en="Raccoon.ml is already live and free: learn classic machine learning, with training, testing and measuring error.">O Raccoon.ml já está no ar e é gratuito: aprenda machine learning clássico, com treino, teste e medida de erro.</p></div>
+        <a class="btn primario" href="/raccoon-ml/"><span data-pt="Jogar o Raccoon.ml" data-en="Play Raccoon.ml">Jogar o Raccoon.ml</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <svg class="divisor " viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 80 V56 H1440 V80Z"/></svg>
+  <div class="wrap rodape-in">
+    <div class="rodape-guia" aria-hidden="true"><svg viewBox="0 0 600 370" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" ><image href="img/arte/guia.webp" width="600" height="370" preserveAspectRatio="none"/></svg></div>
+    <div>
+    <p><a class="marca" href="#inicio"><img src="img/favicon.svg" alt="" width="28" height="28"><span>Magpie<b>.rec</b></span></a></p>
+    <p data-pt="Magpie.rec é uma proposta para a próxima leva da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. O jogo ainda está em desenho, sem data de lançamento: esta ementa pode mudar." data-en="Magpie.rec is a proposal for the next batch of Code Fauna, a free and open source collection of games to learn technology. The game is still being designed, with no release date: this syllabus may change.">Magpie.rec é uma proposta para a próxima leva da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. O jogo ainda está em desenho, sem data de lançamento: esta ementa pode mudar.</p>
+    <p class="links"><a href="/code-fauna/"><span data-pt="Todos os jogos da Code Fauna" data-en="All Code Fauna games">Todos os jogos da Code Fauna</span></a><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a><a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p>
+    <p class="licenca" data-pt="Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0." data-en="Code under AGPL-3.0, content and art under CC BY-NC-SA 4.0.">Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0.</p><p class="licenca" data-pt="A fama não se confirmou: em um estudo de 2014, pegas tocaram objetos brilhantes duas vezes em 64 testes. Nenhuma capa do jogo imita um disco real." data-en="The reputation didn’t hold up: in a 2014 study, magpies touched shiny objects twice in 64 tests. No cover in the game imitates a real record.">A fama não se confirmou: em um estudo de 2014, pegas tocaram objetos brilhantes duas vezes em 64 testes. Nenhuma capa do jogo imita um disco real.</p>
+    </div>
+  </div>
+</footer>
+<script src="js/site.js?v=1"></script>
+</body>
+</html>

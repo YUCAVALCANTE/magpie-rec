@@ -1,0 +1,16 @@
+{
+  "name": "Magpie.rec · Code Fauna",
+  "short_name": "Magpie.rec",
+  "start_url": "/magpie-rec/",
+  "scope": "/magpie-rec/",
+  "display": "standalone",
+  "background_color": "#f3e9d6",
+  "theme_color": "#f3e9d6",
+  "icons": [
+    {
+      "src": "img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
