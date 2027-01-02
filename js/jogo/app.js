@@ -9,7 +9,7 @@ import { magpieVivo } from './mascote.js';
 import { icone } from './icones.js';
 import { ligarSons, vozLigada, vozDoBicho } from './sons.js';
 import { andarNoMapa } from './caminho.js';
-import { telaMissao } from './missao.js';
+import { telaMissao, fechada } from './missao.js';
 import { telaRevisao, itensDevidos } from './revisao.js';
 import { telaDiagnostico } from './diagnostico.js';
 import { telaProjeto } from './projeto.js';
@@ -145,7 +145,8 @@ const CADERNO = { 5: '05-notas-com-surprise', 6: '06-als-e-bpr-com-implicit', 8:
 // ---------- um mundo: a capa e as três missões ----------
 function telaMundo(n) {
   const m = C.mundos[n - 1];
-  if (!m || !mundoLiberado(C, m)) { location.replace('#/'); return; }
+  if (!m) { location.replace('#/'); return; }
+  if (!mundoLiberado(C, m)) { fechada(C, raiz, m.missoes[0], nomeMundo(n)); return; }
   const pronto = feitasNoMundo(m) === m.missoes.length;
   limpar(raiz).append(h('div', { class: 'pagina larga' }, h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('article', { class: 'papel mundo' }, h('div', { class: 'mundo-topo' }, h('figure', { class: 'mundo-fig', 'aria-hidden': 'true' }, cena(m.numero, pronto ? 'pronto' : 'traco')),
@@ -230,7 +231,7 @@ async function iniciar() {
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', aplicarAjustes);
   await baixar();
   addEventListener('hashchange', () => { soltar(); document.querySelectorAll('dialog.ajustes').forEach(d => { d.close(); d.remove(); }); rota(); });
-  iniciarMetricas();
+  iniciarMetricas(); E.quandoNaoGuardar(avisarArmazenamento);
   rota();
   const aoMudarConta = () => { if (!document.body.classList.contains('em-foco')) rota(); else montarTopo(); };
   // Chegou progresso da conta ou de outra aba: a tela não é refeita por baixo de quem está respondendo, escrevendo ou navegando nela.

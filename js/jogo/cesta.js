@@ -3,8 +3,8 @@
 export const LIMITE = { compras: 20000, itens: 400 };
 const tira = x => x.trim().replace(/^"(.*)"$/, '$1').replaceAll('""', '"').trim();
 // separa fora das aspas: em "pão, integral",café são dois itens
-function partir(l, sep) { const r = ['']; let dentro = false; for (const c of l) { if (c === '"') dentro = !dentro; if (c === sep && !dentro) r.push(''); else r[r.length - 1] += c; } return dentro ? l.split(sep) : r; }
-const fora = l => l.replace(/"[^"]*"/g, '');
+function partir(l, sep) { const r = ['']; let dentro = false; for (const c of l) { if (c === '"' && (dentro || !r[r.length - 1].trim())) dentro = !dentro; if (c === sep && !dentro) r.push(''); else r[r.length - 1] += c; } return dentro ? l.split(sep) : r; }
+const fora = l => l.replace(/(^|[;,\t])\s*"[^"]*"/g, '$1');
 export function lerCestas(txt) {
   const linhas = txt.replace(/^\ufeff/, '').split(/\r?\n/).map(l => l.trim()).filter(Boolean); if (!linhas.length) return { cestas: [], tabela: false };
   const sep = [';', '\t', ','].find(s => linhas.some(l => fora(l).includes(s))) || ',', partes = linhas.map(l => partir(l, sep).map(tira).filter(Boolean));

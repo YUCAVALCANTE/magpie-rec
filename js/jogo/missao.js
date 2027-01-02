@@ -23,10 +23,10 @@ const FALAS_OK = [
 // quem já aparece na capa do mundo não precisa do retrato ao lado da fala
 const NA_CAPA = { 1: 'vera', 3: 'magpie', 4: 'juca', 6: 'magpie', 7: 'juca', 8: 'magpie', 9: 'magpie', 10: 'magpie', 11: 'juca', 12: 'banda' };
 // quem chega direto (pelo link de uma aula, por exemplo) a uma missão ainda fechada fica sabendo por quê e por onde entrar
-function fechada(C, raiz, id) {
+export function fechada(C, raiz, id, mundo) {
   const vez = C.ordem.find(x => liberada(C, x) && !E.estado().missoes[x]?.concluida) || C.ordem[0], nn = String(C.missoes[id].mundo).padStart(2, '0');
   limpar(raiz).append(h('div', { class: 'pagina' }, h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')), h('section', { class: 'papel' },
-    h('p', { class: 'kicker' }, tx(C.missoes[id].titulo)), h('h1', { tabindex: '-1' }, L('Esta missão ainda está fechada', 'This mission is still closed')),
+    h('p', { class: 'kicker' }, mundo || tx(C.missoes[id].titulo)), h('h1', { tabindex: '-1' }, mundo ? L('Este disco ainda está lacrado', 'This record is still sealed') : L('Esta missão ainda está fechada', 'This mission is still closed')),
     h('p', {}, L('As missões abrem uma depois da outra. A sua vez agora é ', 'Missions open one after the other. Your next one is '), h('b', {}, `“${tx(C.missoes[vez].titulo)}”`), L('. Se você já conhece o assunto, quatro perguntas abrem a caixa inteira.', '. If you already know the subject, four questions open the whole crate.')),
     h('p', { class: 'acoes' }, h('a', { class: 'btn tinta', href: `#/missao/${vez}` }, L('Ir para a minha vez', 'Go to my next one')), h('a', { class: 'btn vazado', href: `#/diagnostico/${C.mundos[C.missoes[id].mundo - 1].ato}` }, t('jaSei')), h('a', { class: 'btn vazado', href: `aulas/${nn}/` }, L('Ler a aula', 'Read the lesson')))), rodape()));
   raiz.querySelector('h1').focus();

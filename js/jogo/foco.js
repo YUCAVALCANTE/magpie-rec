@@ -17,6 +17,7 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
   const piso = h('div', { class: 'piso-dentro' }, botoes);
   // "Seguir" nasce no lugar de "Verificar": o segundo clique (ou toque) de um duplo clique não pode valer, senão a explicação passa batida
   let ultimo = -1e9;
+  piso.addEventListener('keydown', e => { if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault(); }, true); // nem a tecla segurada
   piso.addEventListener('click', e => { const agora = performance.now(), colado = e.detail > 1 || (e.pointerType === 'touch' && agora - ultimo < 400); ultimo = agora; if (colado) { e.stopPropagation(); e.preventDefault(); } }, true);
   // sair no meio da missão pede confirmação num diálogo próprio (nada de window.confirm); o progresso fica salvo
   const sair = h('button', { type: 'button', class: 'btn vazado' }, '');

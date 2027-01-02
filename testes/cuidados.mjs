@@ -23,6 +23,7 @@ const casos = {
     const tem = () => p.evaluate(k => Object.values(JSON.parse(localStorage.getItem(k)).missoes).filter(m => m.concluida).length, CHAVE);
     ok(await tem() === C.ordem.length, 'duplo clique em Apagar não apaga'); if (!await p.locator('dialog[open] .aj-apagar').count()) await p.locator('dialog[open] .perigo').click(); await p.locator('dialog[open] .aj-apagar .perigo').click(); ok(await tem() === 0, 'confirmado, apaga');
     ok(!p.erros.length, `sem erro ${p.erros}`);
+    const c = await pagina(todas(0)); await c.va('#/missao/m01a'); await c.locator('.foco-corpo h1').waitFor(); await c.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('cheio', 'QuotaExceededError'); }; }); await c.locator('.piso .btn').last().click(); ok(await c.locator('.sem-guardar').isVisible(), 'armazenamento cheio avisa no meio da missão');
   },
   async lacoInfinito() {
     const k = C.missoes.m01b.etapas.findIndex(e => e.tipo === 'codigo'), p = await pagina(todas(k + 1)); await p.va('#/missao/m01b'); await p.locator('.cd-rodar').waitFor();
@@ -32,6 +33,7 @@ const casos = {
   },
   async links() {
     const p = await pagina(null); await p.va('#/missao/m05a'); ok(/fechada/.test(await p.locator('h1').first().textContent()), 'missão fechada explica por que não abre'); ok(await p.locator('a[href="#/missao/m01a"]').count() > 0, 'e leva à vez da pessoa');
+    await p.va('#/mundo/5'); ok(/lacrado/.test(await p.locator('h1').first().textContent()), 'mundo fechado também explica');
     for (const h of ['#/missao/constructor', '#/missao/xxx', '#/mundo/99']) { await p.va(h); await p.locator('.entrada h1').waitFor(); } ok(!p.erros.length, `endereço inválido vai ao início sem erro ${p.erros}`);
     const q = await pagina({ m01a: feita('abc') }); await q.va('#/missao/m01a'); ok(!/NaN/.test(await q.locator('.foco').textContent()) && !q.erros.length, 'passo estragado recomeça a missão');
     const s = await pagina(null); await s.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('bloqueado'); } }); }); await s.va('#/'); await s.locator('.entrada h1').waitFor(); ok(await s.locator('.sem-guardar').isVisible(), 'sem armazenamento, o aviso aparece na tela');
@@ -39,6 +41,7 @@ const casos = {
   async oficina() {
     const p = await pagina(todas(0)); await p.va('#/oficina'); await p.locator('#of-tx').fill('"pão, integral",café\n"pão, integral",café\ncafé,leite\nleite'); await p.locator('.oficina button', { hasText: 'Procurar regras' }).click();
     ok(/4 compras, 3 itens/.test(await p.locator('.of-res').textContent()), 'vírgula dentro de aspas não parte o item');
+    ok(await p.evaluate(async () => { const { lerCestas } = await import('./js/jogo/cesta.js'); return lerCestas('disco 12",compacto 7",café').cestas[0].length; }) === 3, 'polegada não é aspa de planilha');
     await p.locator('.oficina .ms-soltar').click(); await p.locator('.oficina .bc-tab tbody tr').waitFor(); await p.locator('.topo .lang button', { hasText: 'EN' }).click();
     ok(/integral/.test(await p.locator('#of-tx').inputValue()) && await p.locator('.oficina .bc-tab tbody tr').count() === 1, 'trocar o idioma não apaga as compras nem o caderno');
     await p.locator('#of-arq').setInputFiles({ name: 'v.csv', mimeType: 'text/csv', buffer: Buffer.from('caf\xe9;p\xe3o\ncaf\xe9;p\xe3o\nleite;p\xe3o\n', 'latin1') }); await p.waitForFunction(() => /café;pão/.test(document.querySelector('#of-tx').value), null, { timeout: 5000 }).catch(() => {}); ok(/café;pão/.test(await p.locator('#of-tx').inputValue()), 'planilha em ANSI mantém os acentos'); ok(!p.erros.length, `sem erro ${p.erros}`);
