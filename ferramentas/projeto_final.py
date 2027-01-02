@@ -22,11 +22,11 @@ VAZ = L("", "")
 PAGINA = {
  "campos": [
   {"id": "resultado", "rot": L("O que foi medido?", "What was measured?"),
-   "apoio": tabela([L("Vitrine", "Window"), "NDCG@10", L("Nunca mostrados", "Never shown"), "Gini"], [[L("Lista popular", "Popular list"), "0,213", "61", "0,81"], [L("Vitrine nova", "New window"), "0,313", "1", "0,25"]]),
+   "apoio": tabela([L("Vitrine", "Window"), "NDCG@10", L("Nunca mostrados", "Never shown"), "Gini"], [[L("Lista popular", "Popular list"), "0,213", "61", "0,81"], [L("Vitrine nova", "New window"), "0,307", "0", "0,26"]]),
    "ops": ops(
-    (L("A vitrine nova vende 47% mais", "The new window sells 47% more"), VAZ, False, L("O que subiu 47% foi o NDCG, em dados antigos. Venda ninguém mediu ainda.", "What rose 47% was NDCG, on old data. Nobody has measured sales yet.")),
-    (L("NDCG@10 de 0,313 contra 0,213 da lista popular, com corte no tempo", "NDCG@10 of 0.313 against the popular list's 0.213, split by time"), L("Nos dados antigos, com corte no tempo: NDCG@10 de 0,313, contra 0,213 da lista popular. Discos que nunca apareciam: de 61 para 1.", "On old data, split by time: NDCG@10 of 0.313, against the popular list's 0.213. Records that never appeared: down from 61 to 1."), True, L("Número, base e jeito de medir.", "Number, baseline and how it was measured.")),
-    (L("O sistema acerta 0,313 das vezes", "The system is right 0.313 of the time"), VAZ, False, L("NDCG não é porcentagem de acerto. Ele pesa o lugar.", "NDCG isn't a success rate. It weighs the slot.")))},
+    (L("A vitrine nova vende 44% mais", "The new window sells 44% more"), VAZ, False, L("O que subiu 44% foi o NDCG, em dados antigos. Venda ninguém mediu ainda.", "What rose 44% was NDCG, on old data. Nobody has measured sales yet.")),
+    (L("NDCG@10 de 0,307 contra 0,213 da lista popular, com corte no tempo", "NDCG@10 of 0.307 against the popular list's 0.213, split by time"), L("Nos dados antigos, com corte no tempo: NDCG@10 de 0,307, contra 0,213 da lista popular. Discos que nunca apareciam: de 61 para 0.", "On old data, split by time: NDCG@10 of 0.307, against the popular list's 0.213. Records that never appeared: down from 61 to 0."), True, L("Número, base e jeito de medir.", "Number, baseline and how it was measured.")),
+    (L("O sistema acerta 0,307 das vezes", "The system is right 0.307 of the time"), VAZ, False, L("NDCG não é porcentagem de acerto. Ele pesa o lugar.", "NDCG isn't a success rate. It weighs the slot.")))},
   {"id": "limite", "rot": L("Qual limite vai na nota?", "Which limit goes in the note?"),
    "ops": ops(
     (L("Nenhum: limite assusta o freguês", "None: limits scare customers"), VAZ, False, L("Esconder o limite é o que assusta depois.", "Hiding the limit is what scares people later.")),
@@ -44,6 +44,7 @@ O QUE FAZ
 Sugere dez discos por pessoa, a partir do que ela ouviu na loja.
 ALS, com conteúdo para discos e pessoas sem histórico.
 Dois lugares são de discos pouco ouvidos, escolhidos para cada pessoa.
+Disco sem escuta começa com os números dos vizinhos de encarte.
 
 O QUE FOI MEDIDO
 {resultado}
@@ -65,6 +66,7 @@ WHAT IT DOES
 Suggests ten records per person, based on what they played in the store.
 ALS, with content for records and people with no history.
 Two slots go to little-heard records, chosen for each person.
+A record with no listens starts with its liner-note neighbours' numbers.
 
 WHAT WAS MEASURED
 {resultado}
@@ -93,7 +95,7 @@ PROJETO = {"id": "projeto-final", "minimo": 75, "titulo": L("A vitrine nova", "T
     "There are eleven decisions worth 100 points. You pass with 75, as long as you get the four essential ones right: cold start, honest testing, true reason, and the margin request. You can retry as often as you like."),
  "pagina": PAGINA, "decisoes": [
   dec(L("Sinais", "Signals"), "metodos", classificar(L("O que fazer com cada registro antes de treinar?", "What should be done with each record before training?"),
-    [("pos", L("Sinal de gosto", "Sign of taste")), ("neg", L("Sinal de recusa", "Sign of refusal")), ("sil", L("Silêncio: não conta contra", "Silence: doesn't count against"))],
+    [("pos", L("Sinal de gosto", "Sign of taste")), ("neg", L("Indício de recusa", "Hint of refusal")), ("sil", L("Silêncio: não conta contra", "Silence: doesn't count against"))],
     [(L("Ouviu o disco inteiro duas vezes", "Played the whole record twice"), "pos"), (L("Nunca apareceu na vitrine dessa pessoa", "Never appeared in that person's window"), "sil"), (L("Viu, abriu e largou nos primeiros segundos", "Saw it, opened it and quit in the first seconds"), "neg"), (L("Estava no lugar 9, e a pessoa não rolou até lá", "It was in slot 9, and the person didn't scroll that far"), "sil"), (L("Comprou", "Bought it"), "pos")], V, PV), 8,
     L("O que ninguém viu não virou recusa.", "What nobody saw didn't turn into a refusal."), L("Para cada registro, pergunte primeiro: a pessoa chegou a ver o disco?", "For each record, ask first: did the person actually see it?"), contexto=[PEDIDO]),
   esc(L("Métodos", "Methods"), "metodos", L("Você tem tempo de comparar poucos métodos. Qual conjunto responde melhor ao pedido da Vera?", "You have time to compare only a few methods. Which set best answers Vera's request?"),
@@ -111,15 +113,16 @@ PROJETO = {"id": "projeto-final", "minimo": 75, "titulo": L("A vitrine nova", "T
     [(L("Sortear 20% das escutas e medir o RMSE das notas", "Draw 20% of listens at random and measure the RMSE of ratings"), 0, L("O sorteio deixa espiar o futuro, e nota não mede ordem.", "A random draw lets you peek at the future, and ratings don't measure order.")),
      (L("Treinar até uma data, testar no que veio depois, com NDCG@10", "Train up to a date, test on what came after, with NDCG@10"), 12, L("É como a loja funciona, e pesa o lugar da vitrine.", "That's how the store works, and it weighs the window's slots.")),
      (L("Treinar com tudo e ver se as listas parecem boas", "Train on everything and see if the lists look good"), 0, L("Sem parte escondida, não há teste. Só impressão.", "With nothing held out, there's no test. Just an impression."))], True),
-  dec(L("Medir e escolher", "Measure and choose"), "avaliacao", bancada(L("Meça a lista popular e chegue a **NDCG de 0,31**, **Gini de 0,26 ou menos** e **até 1 disco** nunca mostrado", "Measure the popular list and reach an **NDCG of 0.31**, a **Gini of 0.26 or less** and **at most 1 record** never shown"), "projeto",
+  dec(L("Medir e escolher", "Measure and choose"), "avaliacao", bancada(L("Meça a lista popular e chegue a **NDCG de 0,30**, **Gini de 0,26 ou menos** e **nenhum disco** sem aparecer", "Measure the popular list and reach an **NDCG of 0.30**, a **Gini of 0.26 or less** and **no record** left unseen"), "projeto",
     [param("met", L("Método", "Method"), [op("pop", "Mais populares", "Most popular"), op("item", "Vizinhos por disco", "Item neighbours"), op("als", "ALS implícito", "Implicit ALS")], "item"),
      param("lam", L("Variedade (λ do MMR)", "Variety (MMR's λ)"), [op("0", "0"), op("0.3", "0,3", "0.3")], "0", curto="λ"),
-     param("vagas", L("Vagas para pouco ouvidos", "Slots for little-heard records"), [op("0", "0"), op("2", "2")], "0", curto=L("Vagas", "Slots"))],
-    ["ndcg", "gini", "nunca"], [{"met": "pop", "lam": "0", "vagas": "0"}, {"met": "als", "lam": "0.3", "vagas": "2"}], V, PV,
-    metas=[meta(L("NDCG@10 de 0,31 ou mais", "NDCG@10 of 0.31 or more"), "ndcg", ">=", .31), meta(L("Gini de 0,26 ou menos", "Gini of 0.26 or less"), "gini", "<=", .26), meta(L("Até 1 disco nunca mostrado", "At most 1 record never shown"), "nunca", "<=", 1)], cobrir={"met": ["pop"]}, cobrirTx=L("Medir a lista popular", "Measure the popular list")), 10,
-    L("Mais acerto e mais bandas na vitrine, com a base medida ao lado.", "More accuracy and more bands in the window, with the baseline measured alongside."), L("Falta uma meta ou falta medir a lista popular. Variedade e vagas trabalham juntas.", "A goal is missing, or the popular list hasn't been measured. Variety and slots work together.")),
-  esc(L("Ler o resultado", "Reading the result"), "avaliacao", L("O NDCG foi de 0,213 para 0,313. A Vera pergunta: “então vou vender 47% a mais?”. O que você responde?", "NDCG went from 0.213 to 0.313. Vera asks: “so I'll sell 47% more?”. What do you answer?"),
-    [(L("“Sim: 0,313 é 47% maior do que 0,213”", "“Yes: 0.313 is 47% higher than 0.213”"), 0, L("A conta está certa, e a frase, não. NDCG não é venda.", "The sum is right and the sentence isn't. NDCG isn't sales.")),
+     param("vagas", L("Vagas para pouco ouvidos", "Slots for little-heard records"), [op("0", "0"), op("2", "2")], "0", curto=L("Vagas", "Slots")),
+     param("estreia", L("Estreia: números emprestados para quem tem zero escutas", "Debut: borrowed numbers for records with zero listens"), [op("nao", "Não", "No"), op("sim", "Sim", "Yes")], "nao", curto=L("Estreia", "Debut"))],
+    ["ndcg", "gini", "nunca"], [{"met": "pop", "lam": "0", "vagas": "0", "estreia": "nao"}, {"met": "als", "lam": "0.3", "vagas": "2", "estreia": "sim"}], V, PV,
+    metas=[meta(L("NDCG@10 de 0,30 ou mais", "NDCG@10 of 0.30 or more"), "ndcg", ">=", .3), meta(L("Gini de 0,26 ou menos", "Gini of 0.26 or less"), "gini", "<=", .26), meta(L("Nenhum disco sem aparecer", "No record left unseen"), "nunca", "<=", 0)], cobrir={"met": ["pop"]}, cobrirTx=L("Medir a lista popular", "Measure the popular list")), 10,
+    L("Mais acerto e mais bandas na vitrine, com a base medida ao lado.", "More accuracy and more bands in the window, with the baseline measured alongside."), L("Falta uma meta ou falta medir a lista popular. Variedade, vagas e estreia trabalham juntas.", "A goal is missing, or the popular list hasn't been measured. Variety, slots and the debut work together.")),
+  esc(L("Ler o resultado", "Reading the result"), "avaliacao", L("O NDCG foi de 0,213 para 0,307. A Vera pergunta: “então vou vender 44% a mais?”. O que você responde?", "NDCG went from 0.213 to 0.307. Vera asks: “so I'll sell 44% more?”. What do you answer?"),
+    [(L("“Sim: 0,307 é 44% maior do que 0,213”", "“Yes: 0.307 is 44% higher than 0.213”"), 0, L("A conta está certa, e a frase, não. NDCG não é venda.", "The sum is right and the sentence isn't. NDCG isn't sales.")),
      (L("“Não dá para saber nada com dados antigos”", "“Old data can't tell us anything”"), 2, L("Dá: eles mostram que vale a pena testar. Não jogue fora o que aprendeu.", "It can: it shows that a test is worthwhile. Don't throw away what you learned.")),
      (L("“Ela ordena melhor no passado; venda, só um teste com sorteio diz”", "“It ranks the past better; only a randomised test can speak for sales”"), 8, L("Diz o que se sabe e como saber o resto.", "It says what we know and how to find out the rest."))]),
   dec(L("A vitrine do Juca", "Juca's window"), "impacto", vitrine(L("Monte os **cinco lugares** do Juca, com a estreia da Banda", "Fill Juca's **five slots**, with the band's debut"),

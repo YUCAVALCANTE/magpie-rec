@@ -419,7 +419,7 @@
   },
   {
    "n": 4,
-   "nome": "Neighbors",
+   "nome": "Neighbours",
    "nome_pt": "Vizinhos",
    "ato": 2,
    "comp": {
@@ -786,7 +786,7 @@
    "Counter",
    "Pairs",
    "Liner Notes",
-   "Neighbors"
+   "Neighbours"
   ]
  }
 }

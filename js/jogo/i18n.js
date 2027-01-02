@@ -103,5 +103,5 @@ export function t(chave, vars) {
 }
 
 // nomes dos mundos (os mesmos da ementa, em conteudo/site.json)
-export const NOME_MUNDO = [['Balcão', 'Counter'], ['Pares', 'Pairs'], ['Encarte', 'Liner Notes'], ['Vizinhos', 'Neighbors'], ['Sulcos ocultos', 'Hidden Grooves'], ['Ordem', 'Order'], ['Primeira visita', 'First Visit'], ['Duas torres', 'Two Towers'], ['Câmara de eco', 'Echo Chamber'], ['Prensa de teste', 'Test Press'], ['Consentimento', 'Consent'], ['Bis', 'Encore']];
+export const NOME_MUNDO = [['Balcão', 'Counter'], ['Pares', 'Pairs'], ['Encarte', 'Liner Notes'], ['Vizinhos', 'Neighbours'], ['Sulcos ocultos', 'Hidden Grooves'], ['Ordem', 'Order'], ['Primeira visita', 'First Visit'], ['Duas torres', 'Two Towers'], ['Câmara de eco', 'Echo Chamber'], ['Prensa de teste', 'Test Press'], ['Consentimento', 'Consent'], ['Bis', 'Encore']];
 export const nomeMundo = n => L(...NOME_MUNDO[n - 1]);

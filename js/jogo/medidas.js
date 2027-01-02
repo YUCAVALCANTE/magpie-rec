@@ -25,7 +25,7 @@ export const MEDIDAS = {
   rmse: [() => 'RMSE', d3], cobre: [() => L('Achou vizinho', 'Found a neighbour'), pct], rtr: [() => L('Erro no treino', 'Training error'), d3], rte: [() => L('Erro no teste', 'Test error'), d3], numeros: [() => L('Números guardados', 'Numbers stored'), int],
   respondem: [() => L('Sabem responder', 'Can answer'), pct], toques: [() => L('Toques', 'Taps'), int],
   fas: [() => L('Fãs que receberam', 'Fans who got it'), pct], outros: [() => L('Outros que receberam', 'Others who got it'), pct], mostrado: [() => L('Listas com o disco', 'Lists with the record'), int],
-  achou: [() => L('Achou dos 10 melhores', 'Found of the top 10'), pct1], contas: [() => L('Comparações', 'Comparisons'), int], caras: [() => L('Contas caras', 'Costly sums'), int],
+  achou: [() => L('Achou dos 10 melhores', 'Found of the top 10'), pct1], contas: [() => L('Comparações', 'Comparisons'), int], caras: [() => L('Contas caras', 'Expensive calls'), int],
   fora: [() => L('Nunca mostrados', 'Never shown'), int], fatia: [() => L('Fatia dos 10 mais', 'Share of the top 10'), pct], bons: [() => L('Descobertas boas', 'Good finds'), int],
   ta: [() => L('Vendeu em A', 'Sold in A'), pct1], tb: [() => L('Vendeu em B', 'Sold in B'), pct1], lo: [() => L('Diferença, de', 'Difference, from'), sinal], hi: [() => L('até (pontos)', 'to (points)'), sinal], acusa: [() => L('Acusaria diferença', 'Would flag a gap'), pct],
   perdidas: [() => L('Vendas perdidas', 'Sales lost'), d1], naC: [() => L('Visitas na melhor', 'Visits to the best'), pct], acertou: [() => L('Apontou a melhor', 'Named the best'), pct], pior: [() => L('Visitas na pior', 'Visits to the worst'), pct],

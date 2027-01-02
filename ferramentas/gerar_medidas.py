@@ -97,31 +97,36 @@ def parecidos():
 
 NT = E[E[:, NOTA] > 0]; NTR, NTE = NT[NT[:, S] <= CORTE], NT[NT[:, S] > CORTE]
 def rmse(P, e): return float(np.sqrt(np.mean((e[:, NOTA] - np.clip(P[e[:, U], e[:, I]], 1, 5)) ** 2)))
+GUARDA = {}   # previsões guardadas para medir a dúvida das comparações
 def lab_vizinhos():
     N = np.zeros((N_OUV, NI)); N[NTR[:, U], NTR[:, I]] = NTR[:, NOTA]; Z = N > 0; mu = NTR[:, NOTA].mean(); out = {}
     mu_u = (N.sum(1) + 3 * mu) / (Z.sum(1) + 3); mu_i = (N.sum(0) + 3 * mu) / (Z.sum(0) + 3)
-    for lado, k, cen in itertools.product(["pessoa", "disco"], [2, 5, 20], ["nao", "sim"]):
+    for lado, k, cen, fr in itertools.product(["pessoa", "disco"], [2, 5, 20], ["nao", "sim"], ["nao", "sim"]):
+        f = 1. if fr == "sim" else 0.   # o freio: um voto emprestado, que vale a média da pessoa
         base = mu_u[:, None] if cen == "sim" else np.zeros((N_OUV, 1)); X = np.where(Z, N - base, 0); Y = X if lado == "pessoa" else X.T; ZZ = Z if lado == "pessoa" else Z.T
         W = Y @ Y.T; nn = np.sqrt(np.maximum((Y ** 2) @ ZZ.T, 1e-9)); W = W / (nn * nn.T) ; c = ZZ.astype(float) @ ZZ.T; W = np.where(c >= 2, W * c / (c + 4), 0); np.fill_diagonal(W, 0); W = np.maximum(W, 0)
-        P = np.zeros_like(Y)
+        P = np.zeros_like(Y); SW = np.zeros_like(Y)
         for j in range(Y.shape[1]):
             d = np.flatnonzero(ZZ[:, j])
             if not len(d): continue
-            w = W[:, d]; kk = min(k, len(d)); o = np.argpartition(-w, kk - 1, 1)[:, :kk]; ww = np.take_along_axis(w, o, 1); P[:, j] = (ww * Y[d, j][o]).sum(1) / np.maximum(ww.sum(1) + (1. if cen == "sim" else 0), 1e-9)   # com pouco vizinho, a previsão fica perto da média da pessoa
+            w = W[:, d]; kk = min(k, len(d)); o = np.argpartition(-w, kk - 1, 1)[:, :kk]; ww = np.take_along_axis(w, o, 1); P[:, j] = (ww * Y[d, j][o]).sum(1) / np.maximum(ww.sum(1) + f, 1e-9); SW[:, j] = ww.sum(1)
             P[ww.sum(1) < 1e-9, j] = np.nan
-        P = P if lado == "pessoa" else P.T; P = P + base; viz = ~np.isnan(P[NTE[:, U], NTE[:, I]]); P = np.where(np.isnan(P), mu_u[:, None], P)
-        out[f"lado={lado}|k={k}|centrar={cen}"] = sai(dict(rmse=rmse(P, NTE), cobre=viz.mean()))
-    out_base = rmse(np.tile(mu_i, (N_OUV, 1)), NTE); out_med = rmse(np.tile(mu_u[:, None], (1, NI)), NTE)
+        P, SW = (P, SW) if lado == "pessoa" else (P.T, SW.T); P = P + base
+        if cen == "nao" and f: P = P + f * mu_u[:, None] / (SW + f)
+        GUARDA[f"viz|{lado}|{k}|{cen}|{fr}"] = np.where(np.isnan(P), mu_u[:, None], P)
+        viz = ~np.isnan(P[NTE[:, U], NTE[:, I]]); P = np.where(np.isnan(P), mu_u[:, None], P)
+        out[f"lado={lado}|k={k}|centrar={cen}|freio={fr}"] = sai(dict(rmse=rmse(P, NTE), cobre=viz.mean()))
+    GUARDA["media"] = np.tile(mu_u[:, None], (1, NI)); out_base = rmse(np.tile(mu_i, (N_OUV, 1)), NTE); out_med = rmse(np.tile(mu_u[:, None], (1, NI)), NTE)
     return out, dict(disco=r4(out_base), pessoa=r4(out_med), geral=r4(np.sqrt(np.mean((NTE[:, NOTA] - mu) ** 2))))
 def lab_fatores():
     out = {}; a = (NTR[:, U], NTR[:, I], NTR[:, NOTA].astype(float), N_OUV, NI)
     for met, k, reg in itertools.product(["svd", "als"], [2, 8, 32], ["nada", "pouca", "muita"]):
         P = M.svd_notas(*a, k=k, reg=dict(nada=0., pouca=.05, muita=.2)[reg]) if met == "svd" else M.als_notas(*a, k=k, reg=dict(nada=.02, pouca=.2, muita=.6)[reg])
-        out[f"met={met}|k={k}|reg={reg}"] = sai(dict(rtr=rmse(P, NTR), rte=rmse(P, NTE), numeros=int((N_OUV + NI) * (k + 1) + 1)))
+        GUARDA[f"fat|{met}|{k}|{reg}"] = P; out[f"met={met}|k={k}|reg={reg}"] = sai(dict(rtr=rmse(P, NTR), rte=rmse(P, NTE), numeros=int((N_OUV + NI) * (k + 1) + 1)))
     return out
 
 def pontos(R, met, **k):
-    return dict(pop=lambda: M.pop(R), conteudo=lambda: M.perfil(R, REP["etiquetas"]), usuario=lambda: M.userknn(R), item=lambda: M.itemknn(R), als=lambda: M.als(R), bpr=lambda: M.bpr(R))[met]()
+    return dict(pop=lambda: M.pop(R), conteudo=lambda: M.perfil(R, REP["tfidf"]), usuario=lambda: M.userknn(R), item=lambda: M.itemknn(R), als=lambda: M.als(R), bpr=lambda: M.bpr(R))[met]()
 METS = ["pop", "conteudo", "usuario", "item", "als", "bpr"]
 def lab_ordem():
     out = {}; r = np.random.default_rng(1)
@@ -151,7 +156,7 @@ def lab_frio():
         for a, u in enumerate(nv): H[a, todos[u][:n]] = 1; T[a, todos[u][5:]] = True
         T &= H == 0; pp = np.tile(Rv.sum(0), (len(nv), 1)).astype(float); z = lambda P: (P - P.mean(1, keepdims=True)) / (P.std(1, keepdims=True) + 1e-9)
         c = z(M.cos(H @ REP["etiquetas"], REP["etiquetas"]) if n else np.zeros_like(H)); a = z(M.als(Rv, dobrar=H)) if n else np.zeros_like(H); w = n / (n + 2)
-        for met, P in dict(pop=pp, conteudo=c + 1e-9 * pp * (n == 0) if n else -np.tile(np.arange(NI), (len(nv), 1)).astype(float), als=a if n else -np.tile(np.arange(NI), (len(nv), 1)).astype(float), hibrido=(1 - w) * z(pp) + w * (.8 * a + .3 * c)).items():
+        for met, P in dict(pop=pp, conteudo=c + 1e-9 * pp * (n == 0) if n else -np.tile(np.arange(NI), (len(nv), 1)).astype(float), als=a if n else -np.tile(np.arange(NI), (len(nv), 1)).astype(float), hibrido=(1 - w) * z(pp) + w * (.8 * a + .3 * c), aula=n / (n + 5) * a + 5 / (n + 5) * c + 1e-9 * pp).items():   # aula = a função que se escreve na missão
             L = M.lista(P, H > 0); m = M.mede(L, T); O = (AF[nv] > GOSTA) & (H == 0)
             out[f"met={met}|n={n}"] = sai(dict(ndcg=m["ndcg"], p10=m["p10"], gosta=O[np.arange(len(nv))[:, None], L].mean()))
     return out
@@ -223,7 +228,7 @@ def lab_semanas():
     for pol in ("pop", "als", "variada"):
         r = np.random.default_rng(99); R = tab(OUV[OUV[:, S] <= 4]); ja = R > 0; serie = []; bons = 0; CX = np.zeros(NI); A = AF; exp12 = np.zeros(NI)
         for s in range(1, 13):
-            P = M.pop(R) if pol == "pop" else M.als(R, voltas=6); L = _mmr(R, P, .3 if pol == "variada" else 0, 2 if pol == "variada" else 0, np.zeros_like(ja) if pol == "pop" else ja)
+            P = M.pop(R) if pol == "pop" else M.als(R, voltas=6); L = _mmr(R, P, .3 if pol == "variada" else 0, 2 if pol == "variada" else 0, ja)
             c = np.bincount(L.ravel(), minlength=NI); viu = r.random(L.shape) < olha(np.arange(10)); al = np.arange(N_OUV)[:, None]; ouv = viu & (r.random(L.shape) < 1 / (1 + np.exp(-(2.1 * A[al, L] - .5)))) & ~ja[al, L]
             uu, pp_ = np.nonzero(ouv); R[uu, L[uu, pp_]] = 1; ja = R > 0; bons += int((A[uu, L[uu, pp_]] > GOSTA).sum()); exp12 += c
             serie.append([int((c == 0).sum()), r4(M.gini(c)), r4(np.sort(c)[::-1][:10].sum() / c.sum()), bons])
@@ -254,31 +259,43 @@ def lab_bandits():
 def lab_dados():
     """Quanto histórico é preciso? O mesmo modelo, com menos memória de cada pessoa."""
     out = {}; 
-    for h in ("tudo", "doze", "quatro", "dez", "nada"):
+    for h, lem in itertools.product(("tudo", "doze", "quatro", "dez", "nada"), ("nao", "sim")):
         if h == "tudo": e = TR
         elif h == "doze": e = TR[TR[:, S] > CORTE - 12]
         elif h == "quatro": e = TR[TR[:, S] > CORTE - 4]
         elif h == "dez": e = np.concatenate([TR[TR[:, U] == u][-10:] for u in range(N_OUV)])
         else: e = TR[:0]
-        # quem apaga também esquece o que a pessoa já ouviu: a lista pode repetir disco conhecido, e isso conta como erro
-        R = tab(e); P = M.pop(R0) if h == "nada" else M.als(R0, dobrar=R); L = M.lista(P, R > 0); m = M.mede(L, T0)
-        out[f"hist={h}"] = sai(dict(ndcg=m["ndcg"], linhas=len(e) / N_OUV, gosta=extra(L)["gosta"]))
+        # quem apaga também esquece o que a pessoa já ouviu, e a lista pode repetir disco; lembra=sim guarda só os números dos discos, sem data nem nota
+        R = tab(e); P = M.pop(R0) if h == "nada" else M.als(R0, dobrar=R); L = M.lista(P, (R0 if lem == "sim" else R) > 0); m = M.mede(L, T0)
+        out[f"hist={h}|lembra={lem}"] = sai(dict(ndcg=m["ndcg"], linhas=len(e) / N_OUV, gosta=extra(L)["gosta"]))
     return out
 def lab_projeto():
     """O recomendador inteiro, montado peça por peça."""
-    out = {}
-    for met, lam, v in itertools.product(["pop", "item", "als"], [0, .3], [0, 2]):
-        L = _mmr(R0, pontos(R0, met), lam, v, R0 > 0); m = M.mede(L, T0); out[f"met={met}|lam={lam}|vagas={v}"] = sai(dict(ndcg=m["ndcg"], **extra(L)), l=vit(L))
+    out = {}; k = M.cos(REP["etiquetas"])[BANDA].copy(); k[BANDA] = 0; viz = np.argsort(-k)[:8]; fas = AF[:, BANDA] > GOSTA
+    for met, lam, v, es in itertools.product(["pop", "item", "als"], [0, .3], [0, 2], ["nao", "sim"]):
+        P = pontos(R0, met)
+        if es == "sim": P = P.astype(float); P[:, BANDA] = P[:, viz] @ k[viz] / k[viz].sum()   # quem tem zero escutas pega emprestado dos vizinhos de encarte
+        L = _mmr(R0, P, lam, v, R0 > 0); GUARDA[f"proj|{met}|{lam}|{v}|{es}"] = L; m = M.mede(L, T0); b = (L == BANDA).any(1)
+        out[f"met={met}|lam={lam}|vagas={v}|estreia={es}"] = sai(dict(ndcg=m["ndcg"], **extra(L), banda=int(b.sum()), fas=b[fas].mean()), l=vit(L))
     return out
+def duvidas():
+    """O intervalo de 95% de algumas comparações, sorteando de novo as PESSOAS da prova (2.000 vezes)."""
+    r = np.random.default_rng(12); us = np.unique(NTE[:, U]); ix = np.searchsorted(us, NTE[:, U]); n = np.bincount(ix); W = r.multinomial(len(us), np.full(len(us), 1 / len(us)), 2000)
+    def eq(nome): P = GUARDA[nome]; return np.bincount(ix, (NTE[:, NOTA] - np.clip(P[NTE[:, U], NTE[:, I]], 1, 5)) ** 2, len(us))
+    def dif(a, b): f = lambda e: np.sqrt((W @ e) / (W @ n)); q = f(eq(a)) - f(eq(b)); return [r4(x) for x in np.quantile(q, [.025, .975])]
+    def nd(nome): L = GUARDA[nome]; q = np.flatnonzero(T0.sum(1) > 0); return np.array([M.mede(L, T0, np.array([u]))["ndcg"] for u in q])
+    d = nd("proj|als|0.3|2|sim") - nd("proj|pop|0|0|nao"); w = r.multinomial(len(d), np.full(len(d), 1 / len(d)), 2000) @ d / len(d)
+    return dict(notas=len(NTE), pessoas=len(us), vizinhos=dif("viz|disco|20|sim|sim", "media"), svd=dif("fat|svd|8|muita", "media"), vitrine=[r4(x) for x in np.quantile(w, [.025, .975])])
 
 def juca_ficha():
     o = OUV[OUV[:, U] == JUCA]; n = NT[NT[:, U] == JUCA]; return dict(u=JUCA, ouviu=[[int(i), int(s)] for i, s in o[:, [I, S]]], notas=[[int(i), int(x)] for i, x in n[:, [I, NOTA]]], antes=[int(i) for i in np.flatnonzero(mundo()["antes"][JUCA] > GOSTA)], depois=[int(i) for i in np.flatnonzero(mundo()["depois"][JUCA] > GOSTA)])
 
 def gerar():
     viz, base = lab_vizinhos()
-    return dict(discos=[dict(t=d["t"], b=d["b"], a=d["ano"], g=d["g"], d={"pt": d["pt"], "en": d["en"]}) for d in D], conh=[int(x) for x in CONH], juca=juca_ficha(), parecidos=parecidos(), bases=base,
+    d = dict(discos=[dict(t=d["t"], b=d["b"], a=d["ano"], g=d["g"], d={"pt": d["pt"], "en": d["en"]}) for d in D], conh=[int(x) for x in CONH], juca=juca_ficha(), parecidos=parecidos(), bases=base,
                 resumo=dict(eventos=len(E), ouviu=len(OUV), comprou=int(E[:, COMPROU].sum()), notas=len(NT), densidade=r4(len(OUV) / N_OUV / NI), densnotas=r4(len(NT) / N_OUV / NI)),
                 labs=dict(sinais=lab_sinais(), regras=lab_regras(), conteudo=lab_conteudo(), vizinhos=viz, fatores=lab_fatores(), ordem=lab_ordem(), negativos=lab_negativos(), frio=lab_frio(), perguntas=lab_perguntas(), lancamento=lab_lancamento(), funil=lab_funil(), modelos=lab_modelos(), variar=lab_variar(), semanas=lab_semanas(), teste=lab_teste(), bandits=lab_bandits(), dados=lab_dados(), projeto=lab_projeto()))
+    d["duvidas"] = duvidas(); return d
 
 def difere(a, b, onde=""):
     if isinstance(a, dict): return [x for k in {*a, *b} for x in (difere(a[k], b[k], f"{onde}/{k}") if k in a and k in b else [f"{onde}/{k}"])] if isinstance(b, dict) else [onde]

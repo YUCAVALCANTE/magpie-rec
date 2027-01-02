@@ -9,7 +9,7 @@ A loja Lado B, os discos, as bandas, os 600 ouvintes e os recibos **não existem
 | Discos | 96, em 8 gêneros, com etiquetas e uma frase de encarte em português e inglês | `ferramentas/dados/discos.txt` |
 | Visitas à vitrine | 600 ouvintes, 26 semanas, 10 lugares por vitrine | `loja.py`, `eventos()` |
 | Escutas (o que foi ouvido até o fim) | 12.236, das quais 3.822 têm nota de 1 a 5 | `cadernos/escutas.csv` |
-| Recibos do caixa | até 1.200, com 16 itens | `loja.py`, `recibos()` |
+| Recibos do caixa | 1.158, com 16 itens | `loja.py`, `recibos()` |
 
 ## Como a loja nasce
 
@@ -32,6 +32,11 @@ A coluna "a pessoa gostaria" usa a afinidade verdadeira, que só existe porque a
 - Que o método vencedor aqui vence em outro lugar. A base é pequena, e nós escolhemos as regras dela.
 - Que pessoas reais se comportam assim. Gosto, curiosidade e mudança são sorteios simples.
 - Que uma diferença pequena entre duas configurações importa. Em muitos casos ela cabe no acaso.
+- Que os métodos de nota são muito diferentes entre si. A prova tem só 372 notas, e as distâncias entre vizinhos, SVD e a média da pessoa cabem no acaso (`duvidas`, em `conteudo/medidas.json`).
+- Que as perguntas de entrada renderiam tanto com gente de verdade. Aqui os 2 gêneros saem do gosto verdadeiro, sem erro.
+- Qual método aproveita melhor os cliques. A base guarda escutas, compras e notas, mas não cliques.
+- Como seria um catálogo de 20 mil discos. O laboratório das etapas (mundo 8) usa vetores sorteados, e não discos.
+- O resultado exato das configurações escolhidas. Elas foram vistas na mesma prova que dá o número final, e isso costuma favorecer um pouco quem venceu.
 - Qualquer coisa sobre idade, gênero ou renda: a base não tem esses dados, de propósito.
 
 ## Licença

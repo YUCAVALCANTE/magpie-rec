@@ -3,7 +3,7 @@
 - código só de leitura: precisa ser Python válido.
 As bancadas e as peças são conferidas por ferramentas/conferir_exercicios.mjs.
 Uso: python3 ferramentas/conferir_codigo.py (pede numpy)"""
-import ast, json, runpy, sys
+import ast, json, re, runpy, sys
 from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 C = json.loads((RAIZ / "conteudo/jogo.json").read_text(encoding="utf-8"))
@@ -31,6 +31,16 @@ for mid, m in C["missoes"].items():
     for k, ex in enumerate(m["etapas"] + [m["transf"]] + m["revisao"]): ver(f"{mid}.{k + 1}", ex)
 for k, d in enumerate(C.get("projeto", {}).get("decisoes", [])):
     ver(f"projeto.{k + 1}", {"tipo": "escolha", **(d.get("lab") or {}), "contexto": d.get("contexto", [])})
+# nomes de fórmula como nA e pB não são palavras: têm de chegar iguais ao texto em inglês
+def formulas(onde, v):
+    if isinstance(v, dict):
+        if isinstance(v.get("pt"), str) and isinstance(v.get("en"), str):
+            siglas = [set(re.findall(r"\b[a-z][A-Z]\b", " ".join(re.findall(r"`[^`]*`", v[l])))) for l in ("pt", "en")]
+            if siglas[0] != siglas[1]: falhas.append(f"{onde}: fórmula diferente em inglês: {siglas}")
+        for k, x in v.items(): formulas(f"{onde}.{k}", x)
+    elif isinstance(v, list):
+        for k, x in enumerate(v): formulas(f"{onde}.{k}", x)
+formulas("jogo", C)
 print(", ".join(f"{v} {k}" for k, v in n.items()))
 if falhas: print("FALHOU:\n  " + "\n  ".join(falhas)); sys.exit(1)
 print("ok: todo o código confere nos dois idiomas")
