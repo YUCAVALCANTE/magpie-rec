@@ -53,7 +53,8 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 390, height: 844 
   const ids = mundos[0].missoes ? mundos[0].missoes.map(x => x.id || x) : [...mundos[0].licoes, mundos[0].desafio], de = String(mundos[0].numero), ate = String(mundos[1].numero);
   const chegou = async p => { await p.evaluate(async ([ids, de]) => { const E = await import('./js/jogo/estado.js'); ids.forEach(i => (E.concluirMissao || E.concluirLicao)(i)); localStorage.setItem('magpie-rec-caminho', de); }, [ids, de]); await p.reload(); await p.locator('.mapa .marco-anda').waitFor({ state: 'attached' }); };
   const guardado = p => p.evaluate(() => localStorage.getItem('magpie-rec-caminho')), ver = p => p.locator('.mapa .marco-anda').evaluate(e => e.parentElement.scrollIntoView({ block: 'start', behavior: 'instant' }));
-  for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+  { const p = await abre({ viewport: { width: 390, height: 844 } }, chegou); await p.waitForTimeout(400); ok(!await p.locator('.mapa .marco-anda').isVisible() && await p.locator('.andando').count() === 0 && await guardado(p) === ate, 'no celular a pega não cobre as capas, e o lugar fica guardado'); ok(!p.erros.length, `sem erro na página ${p.erros}`); }
+  for (const viewport of [{ width: 1280, height: 800 }, { width: 900, height: 844 }]) {
     const p = await abre({ viewport }, chegou);
     await ver(p); await p.locator('.andando').waitFor({ state: 'attached', timeout: 3000 });
     const longe = await p.locator('.mapa .marco-anda').evaluate(e => { const m = new DOMMatrix(getComputedStyle(e).transform); return Math.hypot(m.e, m.f); }); ok(longe > 15, `sai do mundo de antes (${Math.round(longe)} px, ${viewport.width})`);

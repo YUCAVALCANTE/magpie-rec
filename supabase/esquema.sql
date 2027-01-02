@@ -67,7 +67,7 @@ begin
   execute format('alter table public.certificado_cursos add constraint certificado_cursos_tabela_check check (tabela in (%s))', lista);
 end $$;
 insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo)
-values ('rec', 'MGP', 'Magpie.rec · Processamento de linguagem natural', 'Magpie.rec · Natural language processing', 'progresso_rec', 'missoes', 'concluida', 37)
+values ('rec', 'MGP', 'Magpie.rec · Sistemas de recomendação', 'Magpie.rec · Recommender systems', 'progresso_rec', 'missoes', 'concluida', 37)
 on conflict (jogo) do update set sigla = excluded.sigla, curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok,
   -- rodar de novo nunca rebaixa um mínimo que já tenha subido

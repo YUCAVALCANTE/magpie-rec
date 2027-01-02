@@ -24,7 +24,7 @@ function arrumar(j) {
     else if (typeof p === 'number') r[k] = Number(r[k]) || 0;
   }
   for (const g of [...GAVETAS, 'revisao']) r[g] = fichas(r[g]);
-  for (const m of Object.values(r.missoes)) { m.etapas = objeto(m.etapas); m.previsoes = objeto(m.previsoes); m.erros = Array.isArray(m.erros) ? m.erros : []; }
+  for (const m of Object.values(r.missoes)) { m.etapas = objeto(m.etapas); m.previsoes = objeto(m.previsoes); m.erros = Array.isArray(m.erros) ? m.erros : []; m.passo = Number.isInteger(m.passo) && m.passo > 0 ? m.passo : 0; }
   r.dias = r.dias.filter(Number.isFinite);
   return r;
 }
@@ -150,7 +150,7 @@ function juntarPasso(l, m) {
 
 // Esvazia o aparelho. Com dono (quem está na conta), marca também a conta, e o vazio vale por cima do que está lá.
 export function limparProgresso(dono) {
-  const aj = E.ajustes, agora = Math.max(Date.now(), (E.limpo || 0) + 1);
+  const { oficina, ...aj } = E.ajustes, agora = Math.max(Date.now(), (E.limpo || 0) + 1);
   E = { ...novo(), ajustes: aj, limpo: agora };
   if (dono) { E.zero = agora; E.dono = dono; }
   salvar();

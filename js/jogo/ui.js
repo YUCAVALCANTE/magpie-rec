@@ -23,7 +23,7 @@ export function s(tag, attrs = {}, ...filhos) {
 let vivo;
 export function anunciar(msg) {
   vivo = vivo || document.getElementById('anuncio');
-  if (!vivo) return;
+  if (!vivo) { vivo = h('div', { id: 'anuncio', class: 'visualmente-oculto', 'aria-live': 'polite' }); document.body.append(vivo); }
   vivo.textContent = '';
   setTimeout(() => { vivo.textContent = msg; }, 50);
 }

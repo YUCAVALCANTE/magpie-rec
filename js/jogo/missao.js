@@ -2,7 +2,7 @@
 // Abertura (o caso e a ideia) → etapas → situação nova (transferência) → regra para o caderno → resultado e próxima missão.
 import { capinhaDe } from './capinha.js';
 import { t, tx, L, nomeMundo } from './i18n.js';
-import { h, rico, ricoBlocos, fala, anunciar, limpar, cena, bicho } from './ui.js';
+import { h, rico, ricoBlocos, fala, anunciar, limpar, cena, bicho, rodape } from './ui.js';
 import * as E from './estado.js';
 import { lerRascunho, guardarRascunho } from './rascunho.js';
 import { abrirFoco } from './foco.js';
@@ -22,9 +22,19 @@ const FALAS_OK = [
 
 // quem já aparece na capa do mundo não precisa do retrato ao lado da fala
 const NA_CAPA = { 1: 'vera', 3: 'magpie', 4: 'juca', 6: 'magpie', 7: 'juca', 8: 'magpie', 9: 'magpie', 10: 'magpie', 11: 'juca', 12: 'banda' };
+// quem chega direto (pelo link de uma aula, por exemplo) a uma missão ainda fechada fica sabendo por quê e por onde entrar
+function fechada(C, raiz, id) {
+  const vez = C.ordem.find(x => liberada(C, x) && !E.estado().missoes[x]?.concluida) || C.ordem[0], nn = String(C.missoes[id].mundo).padStart(2, '0');
+  limpar(raiz).append(h('div', { class: 'pagina' }, h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')), h('section', { class: 'papel' },
+    h('p', { class: 'kicker' }, tx(C.missoes[id].titulo)), h('h1', { tabindex: '-1' }, L('Esta missão ainda está fechada', 'This mission is still closed')),
+    h('p', {}, L('As missões abrem uma depois da outra. A sua vez agora é ', 'Missions open one after the other. Your next one is '), h('b', {}, `“${tx(C.missoes[vez].titulo)}”`), L('. Se você já conhece o assunto, quatro perguntas abrem a caixa inteira.', '. If you already know the subject, four questions open the whole crate.')),
+    h('p', { class: 'acoes' }, h('a', { class: 'btn tinta', href: `#/missao/${vez}` }, L('Ir para a minha vez', 'Go to my next one')), h('a', { class: 'btn vazado', href: `#/diagnostico/${C.mundos[C.missoes[id].mundo - 1].ato}` }, t('jaSei')), h('a', { class: 'btn vazado', href: `aulas/${nn}/` }, L('Ler a aula', 'Read the lesson')))), rodape()));
+  raiz.querySelector('h1').focus();
+}
 export function telaMissao(C, raiz, id) {
-  const mi = C.missoes[id];
-  if (!mi || !liberada(C, id)) { location.hash = '#/'; return; }
+  const mi = Object.hasOwn(C.missoes, id) ? C.missoes[id] : null;
+  if (!mi) { location.replace('#/'); return; }
+  if (!liberada(C, id)) { fechada(C, raiz, id); return; }
   const mundo = C.mundos[mi.mundo - 1], nn = String(mundo.numero).padStart(2, '0');
   const reg = E.missao(id);
   const passos = ['abertura', ...mi.etapas.map((_, i) => i), 'transf', 'regra'], total = passos.length;

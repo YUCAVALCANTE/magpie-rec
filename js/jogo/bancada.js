@@ -9,7 +9,7 @@ const serve = (v, m) => Object.entries(m.com || {}).every(([k, vs]) => vs.includ
 const vale = (r, m) => m.op === '>=' ? r[m.m] >= m.x - 1e-9 : m.op === '>' ? r[m.m] > m.x : r[m.m] <= m.x + 1e-9;
 const cumpre = (u, m) => vale(u.r, m) && serve(u.v, m);
 export function bancada(ex) {
-  const n = ++serie, v = Object.fromEntries(ex.campos.map(c => [c.id, c.ini ?? null])), rodadas = []; let previu = null, rodando = false, travado = false, sujo = true;
+  const n = ++serie, v = Object.fromEntries(ex.campos.map(c => [c.id, c.ini ?? null])), rodadas = ex.rodadas || []; let previu = null, rodando = false, travado = false, sujo = true;
   const volta = h('div', { class: 'ms-volta' }), entradas = [], estado = h('p', { class: 'cd-estado', role: 'status' });
   const aviso = h('p', { class: 'ms-aviso', hidden: true }, L('Você mudou a configuração. Rode de novo.', 'You changed the setup. Run it again.'));
   const opcoes = (nome, ops, marcado, aoMudar) => ops.map((o, i) => { const id = `${nome}-${i}`, inp = h('input', { type: 'radio', name: nome, id, value: String(i), onchange: () => aoMudar(i) }); if (marcado === i) inp.checked = true; return h('div', { class: 'ms-op' }, inp, h('label', { for: id }, rico(o, 'span'))); });
@@ -46,8 +46,10 @@ export function bancada(ex) {
   }
   const bt = h('button', { type: 'button', class: 'btn tinta ms-soltar', onclick: executa }, L('Rodar', 'Run'));
   const vazia = () => limpar(volta).append(h('div', { class: 'ms-vazia' }, h('img', { src: 'img/mesa/vitrola.webp', alt: '', width: 240, height: 240 }), h('p', {}, L('O caderno está em branco. Escolha a configuração e rode.', 'The notebook is blank. Choose a setup and run it.'))));
-  vazia(); pintarMetas();
+  if (rodadas.length) { Object.assign(v, rodadas.at(-1).v); } else vazia();
+  pintarMetas();
   const por = nv => { for (const [c, f] of entradas) { v[c.id] = nv[c.id] ?? null; f.querySelectorAll('input').forEach((i, k) => { i.checked = c.ops[k].v === v[c.id]; }); } };
+  if (rodadas.length) { por(rodadas.at(-1).v); sujo = false; mostrar(); } // a oficina devolve o caderno de antes
   return {
     el: h('div', { class: 'mesa' }, h('div', { class: 'ms-bilhete' }, ex.livre ? null : h('div', { class: 'ms-pedido' }, h('p', { class: 'q-tit' }, L('O que se pede', 'The goal')), metas), prever, campos, bt, estado, h('p', { class: 'small guardado' }, L('Resultados calculados antes, com os métodos de verdade, sobre a clientela simulada da loja.', 'Results computed beforehand, with the real methods, on the store\'s simulated customers.'))), h('div', { class: 'ms-lado' }, aviso, volta)),
     focar: () => bt, valores: () => ({ ...v }),

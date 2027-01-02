@@ -21,20 +21,27 @@ export const BANCADAS = [
 ];
 const botao = (rot, cls, fn) => h('button', { type: 'button', class: `btn ${cls}`, onclick: fn }, rot);
 function baixar(nome, blob) { const a = h('a', { href: URL.createObjectURL(blob), download: nome }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); E.ajustar('oficina', 1); }
-const aba = (rot, lista, aoMudar) => {
-  let atual = lista[0].id; const g = h('div', { class: 'of-abas', role: 'group', 'aria-label': rot }, lista.map(m => h('button', { type: 'button', class: 'of-aba', 'aria-pressed': String(m.id === atual), onclick: () => { atual = m.id; g.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(lista[i].id === atual))); aoMudar(atual); } }, L(...m.nome)))); return g;
+const aba = (rot, lista, aoMudar, ini) => {
+  let atual = ini || lista[0].id; const g = h('div', { class: 'of-abas', role: 'group', 'aria-label': rot }, lista.map(m => h('button', { type: 'button', class: 'of-aba', 'aria-pressed': String(m.id === atual), onclick: () => { atual = m.id; g.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(lista[i].id === atual))); aoMudar(atual); } }, L(...m.nome)))); return g;
 };
 
+// planilha salva no Excel em português costuma vir em ANSI (windows-1252), e não em UTF-8
+async function lerTexto(f) { const b = await f.arrayBuffer(); try { return new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { return new TextDecoder('windows-1252').decode(b); } }
+
 // ---------- mesa 1: as suas compras ----------
+// o que a pessoa pôs nas mesas fica enquanto a página estiver aberta: trocar o idioma ou ir ao mapa não apaga
+const MESA = { compras: null, filtros: {}, procurou: false, bancada: null, cadernos: {}, capa: {} };
 const EXEMPLO = () => L('pão, café, manteiga\ncafé, filtro, açúcar\npão, leite\npão, café, filtro\nleite, cereal\npão, manteiga\ncafé, filtro\npão, leite, cereal\npão, café, filtro, açúcar\nleite, cereal, banana\npão, banana\ncafé, açúcar, filtro', 'bread, coffee, butter\ncoffee, filters, sugar\nbread, milk\nbread, coffee, filters\nmilk, cereal\nbread, butter\ncoffee, filters\nbread, milk, cereal\nbread, coffee, filters, sugar\nmilk, cereal, banana\nbread, banana\ncoffee, sugar, filters');
 function mesaCompras() {
   const area = h('textarea', { id: 'of-tx', rows: '8', spellcheck: 'false' }), arq = h('input', { type: 'file', id: 'of-arq', accept: '.txt,.csv,.tsv,text/plain,text/csv', class: 'visualmente-oculto' }), saida = h('div', { class: 'of-res', role: 'status' });
-  const sel = (id, rot, ops, ini) => { const e = h('select', { id, onchange: () => { if (saida.firstChild) procurar(); } }, ops.map(([v, r]) => h('option', { value: v }, r))); e.value = ini; return [e, h('div', { class: 'of-sel' }, h('label', { for: id }, rot), e)]; };
+  const sel = (id, rot, ops, ini) => { const e = h('select', { id, onchange: () => { MESA.filtros[id] = e.value; if (saida.firstChild) procurar(); } }, ops.map(([v, r]) => h('option', { value: v }, r))); e.value = MESA.filtros[id] || ini; return [e, h('div', { class: 'of-sel' }, h('label', { for: id }, rot), e)]; };
   const [sup, supEl] = sel('of-su', L('Suporte mínimo', 'Minimum support'), [['.005', L('0,5%', '0.5%')], ['.02', '2%'], ['.05', '5%'], ['.15', '15%']], '.15'), [conf, confEl] = sel('of-co', L('Confiança mínima', 'Minimum confidence'), [['.1', '10%'], ['.3', '30%'], ['.6', '60%']], '.3'), [lif, lifEl] = sel('of-li', L('Lift mínimo', 'Minimum lift'), [['0', L('nenhum', 'none')], ['1.2', L('1,2', '1.2')], ['2', '2']], '1.2');
   const aviso = x => { limpar(saida).append(h('p', { class: 'retorno aviso' }, x)); };
-  arq.addEventListener('change', async () => { const f = arq.files[0]; if (!f) return; if (f.size > 5e6) { aviso(L('Este arquivo passa de 5 MB. Use uma amostra.', 'This file is over 5 MB. Use a sample.')); return; } area.value = await f.text(); arq.value = ''; procurar(); });
+  arq.addEventListener('change', async () => { const f = arq.files[0]; if (!f) return; if (f.size > 5e6) { aviso(L('Este arquivo passa de 5 MB. Use uma amostra.', 'This file is over 5 MB. Use a sample.')); return; } area.value = MESA.compras = await lerTexto(f); arq.value = ''; procurar(); });
   const br = x => x.toFixed(2).replace('.', L(',', '.'));
+  area.addEventListener('input', () => { MESA.compras = area.value; });
   function procurar() {
+    MESA.procurou = true;
     const { cestas, tabela } = lerCestas(area.value); if (cestas.length < 3) { aviso(L('Escreva pelo menos três compras, uma em cada linha.', 'Write at least three purchases, one per line.')); return; }
     if (!cestas.some(c => c.length > 1)) { aviso(L('Cada linha tem um item só. Separe os itens de uma compra com vírgula.', 'Every line has a single item. Separate the items of a purchase with commas.')); return; }
     const A = regrasDe(cestas, { suporte: +sup.value, confianca: +conf.value, lift: +lif.value }), R = A.regras.slice(0, 30);
@@ -45,11 +52,11 @@ function mesaCompras() {
         h('div', {}, h('h3', {}, L('O que sai junto', 'What sells together')), R.length ? h('div', { class: 'tab-rolagem', tabindex: '0', role: 'region', 'aria-label': L('Regras', 'Rules') }, h('table', { class: 'tab-papel ct-tab so-leitura' }, h('thead', {}, h('tr', {}, [L('Quem leva', 'Who buys'), L('leva também', 'also buys'), L('Juntos', 'Together'), L('Confiança', 'Confidence'), 'Lift'].map((x, i) => h('th', { scope: 'col', class: i > 1 ? 'num' : null }, x)))), h('tbody', {}, R.map(r => h('tr', {}, h('th', { scope: 'row' }, r.se), h('td', { 'data-rot': L('leva também', 'also buys') }, r.entao), h('td', { class: 'num', 'data-rot': L('Juntos', 'Together') }, String(r.n)), h('td', { class: 'num', 'data-rot': L('Confiança', 'Confidence') }, pct(r.confianca)), h('td', { class: 'num', 'data-rot': 'Lift' }, br(r.lift))))))) : h('p', {}, L('Nenhum par passou por esses filtros. Baixe o suporte ou o lift.', 'No pair got through these filters. Lower the support or the lift.')))),
       h('p', { class: 'small' }, L(`Só conto pares em que cada item, sozinho, aparece em ${A.min} compras ou mais. Com poucas compras, lift alto pode ser sorte: olhe a coluna “Juntos”.`, `I only count pairs in which each item, alone, appears in ${A.min} purchases or more. With few purchases, a high lift may be luck: look at the “Together” column.`)), h('p', { class: 'acoes' }, csv));
   }
-  area.value = EXEMPLO();
+  area.value = MESA.compras ?? EXEMPLO(); if (MESA.procurou) procurar();
   return h('section', { class: 'of-mesa', 'aria-labelledby': 'of-1' }, h('h2', { id: 'of-1' }, L('As suas compras', 'Your purchases')),
     h('p', {}, L('Uma compra por linha, com os itens separados por vírgula. Serve também uma tabela com o número da compra e o item. A conta é feita neste aparelho, e nada é guardado nem enviado. Mesmo assim, deixe nomes de clientes de fora.', 'One purchase per line, with the items separated by commas. A table with the purchase number and the item works too. The sums run on this device, and nothing is stored or sent. Leave customers\' names out anyway.')),
     h('div', { class: 'of-area' }, h('label', { for: 'of-tx' }, L('Compras', 'Purchases')), area), h('div', { class: 'ms-ops of-ops' }, supEl, confEl, lifEl),
-    h('p', { class: 'acoes' }, botao(L('Procurar regras', 'Find rules'), 'tinta', procurar), h('span', { class: 'of-arq' }, arq, h('label', { for: 'of-arq', class: 'btn vazado' }, L('Escolher arquivo', 'Choose a file'))), botao(L('Voltar ao exemplo', 'Back to the example'), 'vazado', () => { area.value = EXEMPLO(); procurar(); })), saida);
+    h('p', { class: 'acoes' }, botao(L('Procurar regras', 'Find rules'), 'tinta', procurar), h('span', { class: 'of-arq' }, arq, h('label', { for: 'of-arq', class: 'btn vazado' }, L('Escolher arquivo', 'Choose a file'))), botao(L('Voltar ao exemplo', 'Back to the example'), 'vazado', () => { MESA.compras = null; area.value = EXEMPLO(); procurar(); })), saida);
 }
 
 // ---------- mesa 2: as bancadas soltas ----------
@@ -57,11 +64,12 @@ function mesaBancadas() {
   const lugar = h('div', {});
   function montar(id) {
     const m = BANCADAS.find(x => x.id === id), bx = botao(L('Baixar o caderno (CSV)', 'Download the notebook (CSV)'), 'vazado mini', () => { baixar(`magpie-rec-${m.id}.csv`, new Blob(['\ufeff', b.csv()], { type: 'text/csv;charset=utf-8' })); anunciar(L('Caderno baixado.', 'Notebook downloaded.')); }); bx.disabled = true;
-    const b = bancada({ livre: true, lab: m.id, campos: m.campos, colunas: m.colunas, aoRodar: () => { bx.disabled = !m.colunas.length; } }); b.recomecar.addEventListener('click', () => { bx.disabled = true; });
+    const b = bancada({ livre: true, rodadas: MESA.cadernos[id] ||= [], lab: m.id, campos: m.campos, colunas: m.colunas, aoRodar: () => { bx.disabled = !m.colunas.length; } }); b.recomecar.addEventListener('click', () => { bx.disabled = true; });
+    MESA.bancada = id; bx.disabled = !m.colunas.length || !MESA.cadernos[id].length;
     limpar(lugar).append(b.el, h('p', { class: 'acoes' }, m.colunas.length ? bx : null, b.recomecar));
   }
-  montar(BANCADAS[0].id);
-  return h('section', { class: 'of-mesa', 'aria-labelledby': 'of-2' }, h('h2', { id: 'of-2' }, L('As bancadas, sem pedido', 'The benches, with no goal')), h('p', {}, L('As mesmas bancadas das missões, sobre a clientela da loja. Mude uma coisa por vez, e o caderno guarda cada rodada.', 'The same benches as in the missions, on the store\'s customers. Change one thing at a time, and the notebook keeps every run.')), aba(L('Bancada', 'Bench'), BANCADAS, montar), lugar);
+  montar(MESA.bancada || BANCADAS[0].id);
+  return h('section', { class: 'of-mesa', 'aria-labelledby': 'of-2' }, h('h2', { id: 'of-2' }, L('As bancadas, sem pedido', 'The benches, with no goal')), h('p', {}, L('As mesmas bancadas das missões, sobre a clientela da loja. Mude uma coisa por vez, e o caderno guarda cada rodada.', 'The same benches as in the missions, on the store\'s customers. Change one thing at a time, and the notebook keeps every run.')), aba(L('Bancada', 'Bench'), BANCADAS, montar, MESA.bancada), lugar);
 }
 
 // ---------- mesa 3: a capa ----------
@@ -74,8 +82,8 @@ const DESENHOS = {
   ondas(g, W, T, r) { const f = .8 + r() * .8; for (let i = 0; i < 9; i++) { g.strokeStyle = T[1 + i % 3]; g.lineWidth = W * .03; g.beginPath(); for (let x = -10; x <= W + 10; x += 8) { const y = W * (.42 + i * .062) + Math.sin(x / W * Math.PI * 2 * f + i * .45) * W * .045; if (x < 0) g.moveTo(x, y); else g.lineTo(x, y); } g.stroke(); } },
 };
 function mesaCapa() {
-  const tela = h('canvas', { width: 1200, height: 1200, class: 'of-cartaz', role: 'img' }), tit = h('input', { type: 'text', id: 'of-ti', maxlength: '28', autocomplete: 'off', value: L('Lado B do sofá', 'Side B of the sofa') }), ban = h('input', { type: 'text', id: 'of-ba', maxlength: '32', autocomplete: 'off', value: L('Os Sem Plateia', 'The No Audience') }), magpie = h('input', { type: 'checkbox', id: 'of-pg' }); magpie.checked = true;
-  let n = 0, tinta = 0, modo = 'degraus', pega = null; const acaso = s => { let x = s * 7919 + 13; return () => (x = (x * 16807) % 2147483647) / 2147483647; };
+  const tela = h('canvas', { width: 1200, height: 1200, class: 'of-cartaz', role: 'img', 'aria-label': L('A sua capa', 'Your sleeve') }), tit = h('input', { type: 'text', id: 'of-ti', maxlength: '28', autocomplete: 'off', value: MESA.capa.tit ?? L('Lado B do sofá', 'Side B of the sofa') }), ban = h('input', { type: 'text', id: 'of-ba', maxlength: '32', autocomplete: 'off', value: MESA.capa.ban ?? L('Os Sem Plateia', 'The No Audience') }), magpie = h('input', { type: 'checkbox', id: 'of-pg' }); magpie.checked = MESA.capa.pega ?? true;
+  let n = MESA.capa.n || 0, tinta = MESA.capa.tinta || 0, modo = MESA.capa.modo || 'degraus', pega = null; const acaso = s => { let x = s * 7919 + 13; return () => (x = (x * 16807) % 2147483647) / 2147483647; };
   async function desenhar() {
     await document.fonts.load("800 80px 'Unbounded'"); if (!pega) { pega = new Image(); pega.src = 'img/magpie.webp'; await pega.decode().catch(() => {}); }
     const g = tela.getContext('2d'), W = 1200, T = TINTAS[tinta], r = acaso(n + 3); g.globalAlpha = 1; g.fillStyle = T[0]; g.fillRect(0, 0, W, W); DESENHOS[modo](g, W, T, r);
@@ -87,11 +95,11 @@ function mesaCapa() {
     const s = acaso(n + 77); g.strokeStyle = '#fff'; g.globalAlpha = .1; g.lineWidth = 9; g.beginPath(); g.arc(W / 2, W / 2, W * .47, 0, 7); g.stroke(); g.globalAlpha = .5; g.fillStyle = '#f4e6c8'; for (let i = 0; i < 900; i++) { const q = s() * 2.4, b = s() < .5; g.fillRect(b ? s() * W : (s() < .5 ? s() * 14 : W - s() * 14), b ? (s() < .5 ? s() * 14 : W - s() * 14) : s() * W, q * 2, q); } g.globalAlpha = 1;
     tela.setAttribute('aria-label', L(`Capa: ${tit.value}, de ${ban.value}`, `Sleeve: ${tit.value}, by ${ban.value}`));
   }
-  [tit, ban].forEach(x => x.addEventListener('input', desenhar)); magpie.addEventListener('change', desenhar); desenhar();
+  [tit, ban].forEach(x => x.addEventListener('input', () => { MESA.capa[x === tit ? 'tit' : 'ban'] = x.value; desenhar(); })); magpie.addEventListener('change', () => { MESA.capa.pega = magpie.checked; desenhar(); }); desenhar();
   return h('section', { class: 'of-mesa', 'aria-labelledby': 'of-3' }, h('h2', { id: 'of-3' }, L('A sua capa', 'Your sleeve')), h('p', {}, L('Invente um disco, escolha o desenho e as tintas e baixe a capa.', 'Make up a record, choose the design and the inks and download the sleeve.')),
     h('div', { class: 'of-duas cartaz-mesa' }, h('div', {}, h('div', { class: 'of-area' }, h('label', { for: 'of-ti' }, L('Nome do disco', 'Record title')), tit), h('div', { class: 'of-area' }, h('label', { for: 'of-ba' }, L('Banda', 'Band')), ban),
-      aba(L('Desenho', 'Design'), [{ id: 'degraus', nome: ['Degraus', 'Steps'] }, { id: 'leque', nome: ['Leque', 'Fan'] }, { id: 'janelas', nome: ['Janelas', 'Windows'] }, { id: 'ondas', nome: ['Ondas', 'Waves'] }], id => { modo = id; desenhar(); }), h('div', { class: 'ms-op' }, magpie, h('label', { for: 'of-pg' }, L('Com a pega na capa', 'With the magpie on the sleeve'))),
-      h('p', { class: 'acoes' }, botao(L('Trocar as tintas', 'Change the inks'), 'vazado', () => { tinta = (tinta + 1) % TINTAS.length; n++; desenhar(); }), botao(L('Baixar (PNG)', 'Download (PNG)'), 'tinta', () => tela.toBlob(x => { baixar('magpie-rec-capa.png', x); anunciar(L('Capa baixada.', 'Sleeve downloaded.')); }, 'image/png')))), tela));
+      aba(L('Desenho', 'Design'), [{ id: 'degraus', nome: ['Degraus', 'Steps'] }, { id: 'leque', nome: ['Leque', 'Fan'] }, { id: 'janelas', nome: ['Janelas', 'Windows'] }, { id: 'ondas', nome: ['Ondas', 'Waves'] }], id => { modo = MESA.capa.modo = id; desenhar(); }, modo), h('div', { class: 'ms-op' }, magpie, h('label', { for: 'of-pg' }, L('Com a pega na capa', 'With the magpie on the sleeve'))),
+      h('p', { class: 'acoes' }, botao(L('Trocar as tintas', 'Change the inks'), 'vazado', () => { tinta = MESA.capa.tinta = (tinta + 1) % TINTAS.length; n = MESA.capa.n = n + 1; desenhar(); }), botao(L('Baixar (PNG)', 'Download (PNG)'), 'tinta', () => tela.toBlob(x => { baixar('magpie-rec-capa.png', x); anunciar(L('Capa baixada.', 'Sleeve downloaded.')); }, 'image/png')))), tela));
 }
 
 export function telaOficina(raiz) {

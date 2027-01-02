@@ -4,6 +4,7 @@ import { guardarDiscos } from './capinha.js';
 import { t, tx, L, getLang, setLang, idiomaInicial, nomeMundo, NOME_MUNDO } from './i18n.js';
 import { h, rico, fala, anunciar, limpar, rodape, cena, bicho } from './ui.js';
 import * as E from './estado.js';
+import { soltar } from './python.js';
 import { magpieVivo } from './mascote.js';
 import { icone } from './icones.js';
 import { ligarSons, vozLigada, vozDoBicho } from './sons.js';
@@ -54,10 +55,12 @@ function abrirAjustes() {
     c.checked = chave === 'animacoes' ? !document.documentElement.classList.contains('sem-movimento') : chave === 'somBicho' ? vozLigada() : a[chave] !== false && !!a[chave];
     return h('div', { class: 'aj-linha' }, h('label', { for: id }, rot), c, desc ? h('p', { class: 'small' }, desc) : null);
   };
-  let confirmar = false;
+  // a confirmação troca o botão por dois; no lugar do primeiro fica "Cancelar", então um duplo clique nunca apaga
   const apagar = h('button', { type: 'button', class: 'btn vazado perigo', onclick: () => {
-    if (!confirmar) { confirmar = true; apagar.textContent = t('apagarQ'); return; }
-    E.limparProgresso(usuario()?.id); anunciar(t('apagado')); fechar(); rota();
+    const cancelar = h('button', { type: 'button', class: 'btn vazado', onclick: () => { caixa.replaceWith(apagar); apagar.focus(); } }, L('Cancelar', 'Cancel'));
+    const caixa = h('div', { class: 'aj-apagar', role: 'group', 'aria-labelledby': 'aj-q' }, h('p', { id: 'aj-q' }, t('apagarQ')), h('p', { class: 'acoes' }, cancelar,
+      h('button', { type: 'button', class: 'btn tinta perigo', onclick: e => { if (e.detail > 1) return; E.limparProgresso(usuario()?.id); anunciar(t('apagado')); fechar(); rota(); } }, L('Apagar tudo', 'Delete everything'))));
+    apagar.replaceWith(caixa); cancelar.focus();
   } }, usuario() ? L('Apagar meu progresso neste aparelho e na conta', 'Delete my progress on this device and in the account') : t('apagar'));
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajustes')), h('button', { type: 'button', class: 'botao-icone', 'aria-label': t('fechar'), onclick: fechar }, '✕')),
@@ -133,7 +136,7 @@ function prateleira() {
   const dev = itensDevidos(C).length, conq = calcularConquistas(C, E.estado());
   const item = (href, img, rot, sub) => h('li', {}, h('a', { href }, h('img', { src: `img/${img}.webp`, alt: '', width: 160, height: 160, loading: 'lazy' }), h('b', {}, rot), h('small', {}, sub)));
   return h('nav', { class: 'prateleira', 'aria-label': t('gavetas') }, h('ul', {},
-    item('#/oficina', 'mesa/oficina', t('oficina'), t('oficinaTx')), item('#/revisao', 'mesa/revisao', t('revisao'), dev ? t('revisaoTx', { n: dev }) : t('revisaoNada')),
+    item('#/oficina', 'mesa/oficina', t('oficina'), t('oficinaTx')), item('#/revisao', 'mesa/revisao', t('revisao'), dev ? (dev === 1 ? L('1 pergunta para hoje', '1 question for today') : t('revisaoTx', { n: dev })) : t('revisaoNada')),
     item('#/diario', 'mesa/diario', t('diario'), t('diarioTx', { n: totalFeitas(C) })), item('#/conquistas', 'mesa/conquistas', t('conquistas'), t('conquistasTx', { a: conq.filter(c => c.ganha).length, b: conq.length })),
     item('#/diagnostico', 'mesa/diagnostico', t('jaSei'), t('jaSeiTx')), item('#/certificado', 'mesa/certificado', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length }))));
 }
@@ -142,7 +145,7 @@ const CADERNO = { 5: '05-notas-com-surprise', 6: '06-als-e-bpr-com-implicit', 8:
 // ---------- um mundo: a capa e as três missões ----------
 function telaMundo(n) {
   const m = C.mundos[n - 1];
-  if (!m || !mundoLiberado(C, m)) { location.hash = '#/'; return; }
+  if (!m || !mundoLiberado(C, m)) { location.replace('#/'); return; }
   const pronto = feitasNoMundo(m) === m.missoes.length;
   limpar(raiz).append(h('div', { class: 'pagina larga' }, h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('article', { class: 'papel mundo' }, h('div', { class: 'mundo-topo' }, h('figure', { class: 'mundo-fig', 'aria-hidden': 'true' }, cena(m.numero, pronto ? 'pronto' : 'traco')),
@@ -174,12 +177,11 @@ function telaConquistas() {
 // ---------- roteador ----------
 function rota() {
   if (!C) return;
-  document.querySelectorAll('dialog[open]').forEach(d => { if (!d.classList.contains('ajustes')) return; });
   const [, tela, arg] = (location.hash || '#/').replace(/^#/, '').split('/');
   fecharFoco();
-  const nm = tela === 'mundo' ? +arg : tela === 'missao' ? C.missoes[arg]?.mundo : tela === 'projeto' ? 12 : 0; // as três cores da tela vêm da capa do mundo
+  const nm = tela === 'mundo' ? +arg : tela === 'missao' ? (Object.hasOwn(C.missoes, arg) ? C.missoes[arg].mundo : 0) : tela === 'projeto' ? 12 : 0; // as três cores da tela vêm da capa do mundo
   if (nm) document.body.dataset.mundo = nm; else delete document.body.dataset.mundo;
-  montarTopo();
+  montarTopo(); avisarArmazenamento();
   document.title = t('titulo');
   if (tela === 'missao') telaMissao(C, raiz, arg);
   else if (tela === 'mundo') telaMundo(+arg);
@@ -195,6 +197,13 @@ function rota() {
   else { telaInicio(); if (rota.vezes++) raiz.querySelector('h1')?.focus(); else scrollTo(0, 0); }
 }
 rota.vezes = 0;
+// navegador que não guarda nada (ou está cheio): a faixa fica à vista, e não só no leitor de tela
+function avisarArmazenamento() {
+  const ha = document.querySelector('.sem-guardar');
+  if (E.armazenamentoOk()) { ha?.remove(); return; }
+  if (ha) { ha.textContent = t('semArmazenamento'); return; }
+  raiz.before(h('p', { class: 'sem-guardar', role: 'status' }, t('semArmazenamento'))); anunciar(t('semArmazenamento'));
+}
 
 // baixa as missões; se a internet falhar, avisa e deixa tentar de novo sem perder nada
 async function baixar() {
@@ -220,10 +229,9 @@ async function iniciar() {
   aplicarAjustes();
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', aplicarAjustes);
   await baixar();
-  addEventListener('hashchange', rota);
+  addEventListener('hashchange', () => { soltar(); document.querySelectorAll('dialog.ajustes').forEach(d => { d.close(); d.remove(); }); rota(); });
   iniciarMetricas();
   rota();
-  if (!E.armazenamentoOk()) anunciar(t('semArmazenamento'));
   const aoMudarConta = () => { if (!document.body.classList.contains('em-foco')) rota(); else montarTopo(); };
   // Chegou progresso da conta ou de outra aba: a tela não é refeita por baixo de quem está respondendo, escrevendo ou navegando nela.
   let quem = usuario()?.id;

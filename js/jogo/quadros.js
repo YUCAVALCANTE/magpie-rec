@@ -73,7 +73,7 @@ export function codigo(ex) {
   let ult = null, rodando = false, falhas = 0;
   const painel = h('div', { class: 'cd-painel' }), estado = h('p', { class: 'cd-estado', role: 'status' });
   const ed = criarEditor({ codigo: ex.rascunho?.ler() || tx(ex.inicial), rotulo: L(`Editor de Python: ${tx(ex.arquivo)}`, `Python editor: ${tx(ex.arquivo)}`), aoMudar: x => { ex.rascunho?.guardar(x === tx(ex.inicial) ? null : x); if (ult) { painel.classList.add('velha'); ult = null; } } });
-  const bRodar = h('button', { type: 'button', class: 'btn azul cd-rodar', onclick: () => (rodando ? parar() : executa()) }, L('Rodar', 'Run'));
+  const bRodar = h('button', { type: 'button', class: 'btn azul cd-rodar', onclick: e => (rodando ? e.detail > 1 || parar() : executa()) }, L('Rodar', 'Run'));
   function espera(txt, extra) { limpar(estado).append(txt, extra || ''); }
   async function executa() {
     if (rodando) return null;

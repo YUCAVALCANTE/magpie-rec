@@ -34,7 +34,7 @@ export const CONQUISTAS = [
   { id: 'projeto', nome: { pt: 'Projeto final aprovado', en: 'Final project passed' }, desc: { pt: 'Abrir a vitrine nova.', en: 'Open the new window.' },
     medir: (C, st) => [st.missoes['projeto-final']?.concluida ? 1 : 0, 1] },
   { id: 'oficina', nome: { pt: 'Selo próprio', en: 'Own label' }, desc: { pt: 'Baixar um caderno ou uma capa da oficina livre.', en: 'Download a notebook or a sleeve from the open workshop.' },
-    medir: (C, st) => [Math.min(1, st.ajustes.oficina || 0), 1] },
+    medir: (C, st) => [st.ajustes.oficina ? 1 : 0, 1] },
 ];
 
 export function calcularConquistas(C, st) {

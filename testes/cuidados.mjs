@@ -1,0 +1,48 @@
+// Cuidados que o teste de quem só acerta não pega: duplo clique, apagar com confirmação, sair com um laço infinito rodando,
+// avisos do leitor de tela, missão fechada aberta por link, e a oficina com aspas, ANSI e troca de idioma.
+// Uso: node testes/cuidados.mjs http://localhost:8765/
+import { createRequire } from 'module';
+import { C, CHAVE, responder, botao, cdn } from './ajudante.mjs';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const BASE = (process.argv[2] || 'http://localhost:8765/').replace(/\/?$/, '/');
+let falhas = 0, oks = 0, n = 0;
+const ok = (c, m) => { if (c) oks++; else { falhas++; console.log('  FALHOU:', m); } };
+const b = await chromium.launch(), feita = passo => ({ etapas: {}, transf: null, concluida: true, concluidaEm: Date.now(), passo, previsoes: {}, erros: [] });
+async function pagina(missoes, op = {}) {
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, locale: 'pt-BR', ...op }); await cdn(ctx);
+  if (missoes) await ctx.addInitScript(([k, e]) => { if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify(e)); }, [CHAVE, { v: 1, xp: 9, missoes }]);
+  const p = await ctx.newPage(); p.setDefaultTimeout(10000); p.erros = []; p.on('pageerror', e => p.erros.push(e.message)); p.va = h => p.goto(`${BASE}?n=${n++}${h}`); return p;
+}
+const todas = passo => Object.fromEntries(C.ordem.map(i => [i, feita(passo)]));
+const casos = {
+  async duploClique() {
+    const p = await pagina(todas(1)); await p.va('#/missao/m01a'); await p.locator('.foco-corpo h1').waitFor(); await responder(p, C.missoes.m01a.etapas[0]);
+    await botao(p, 'Verificar').dblclick(); await p.waitForTimeout(300); ok(await p.locator('.retorno.ok').isVisible(), 'duplo clique em Verificar deixa a explicação na tela');
+    ok(/Isso|porque|sinal/i.test(await p.locator('#anuncio').textContent()), 'o leitor de tela ouve o retorno');
+    await p.va('#/'); await p.getByRole('button', { name: /Ajustes/ }).first().click(); await p.locator('dialog[open] .perigo').dblclick(); await p.waitForTimeout(200);
+    const tem = () => p.evaluate(k => Object.values(JSON.parse(localStorage.getItem(k)).missoes).filter(m => m.concluida).length, CHAVE);
+    ok(await tem() === C.ordem.length, 'duplo clique em Apagar não apaga'); if (!await p.locator('dialog[open] .aj-apagar').count()) await p.locator('dialog[open] .perigo').click(); await p.locator('dialog[open] .aj-apagar .perigo').click(); ok(await tem() === 0, 'confirmado, apaga');
+    ok(!p.erros.length, `sem erro ${p.erros}`);
+  },
+  async lacoInfinito() {
+    const k = C.missoes.m01b.etapas.findIndex(e => e.tipo === 'codigo'), p = await pagina(todas(k + 1)); await p.va('#/missao/m01b'); await p.locator('.cd-rodar').waitFor();
+    await p.locator('.foco-corpo textarea, .foco-corpo [contenteditable=true]').first().fill('while True: pass'); await p.locator('.cd-rodar').click(); await p.locator('.cd-estado', { hasText: 'Rodando' }).waitFor({ timeout: 60000 });
+    await p.evaluate(() => { location.hash = '#/mundo/1'; }); await p.waitForTimeout(300); await p.evaluate(() => { location.hash = '#/missao/m01b'; }); await p.locator('.cd-rodar').waitFor();
+    await responder(p, C.missoes.m01b.etapas[k]); await botao(p, 'Verificar').click(); await p.locator('.retorno.ok').waitFor({ timeout: 60000 }).catch(() => {}); ok(await p.locator('.retorno.ok').count() === 1, 'depois de sair de um laço infinito, o código novo roda');
+  },
+  async links() {
+    const p = await pagina(null); await p.va('#/missao/m05a'); ok(/fechada/.test(await p.locator('h1').first().textContent()), 'missão fechada explica por que não abre'); ok(await p.locator('a[href="#/missao/m01a"]').count() > 0, 'e leva à vez da pessoa');
+    for (const h of ['#/missao/constructor', '#/missao/xxx', '#/mundo/99']) { await p.va(h); await p.locator('.entrada h1').waitFor(); } ok(!p.erros.length, `endereço inválido vai ao início sem erro ${p.erros}`);
+    const q = await pagina({ m01a: feita('abc') }); await q.va('#/missao/m01a'); ok(!/NaN/.test(await q.locator('.foco').textContent()) && !q.erros.length, 'passo estragado recomeça a missão');
+    const s = await pagina(null); await s.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('bloqueado'); } }); }); await s.va('#/'); await s.locator('.entrada h1').waitFor(); ok(await s.locator('.sem-guardar').isVisible(), 'sem armazenamento, o aviso aparece na tela');
+  },
+  async oficina() {
+    const p = await pagina(todas(0)); await p.va('#/oficina'); await p.locator('#of-tx').fill('"pão, integral",café\n"pão, integral",café\ncafé,leite\nleite'); await p.locator('.oficina button', { hasText: 'Procurar regras' }).click();
+    ok(/4 compras, 3 itens/.test(await p.locator('.of-res').textContent()), 'vírgula dentro de aspas não parte o item');
+    await p.locator('.oficina .ms-soltar').click(); await p.locator('.oficina .bc-tab tbody tr').waitFor(); await p.locator('.topo .lang button', { hasText: 'EN' }).click();
+    ok(/integral/.test(await p.locator('#of-tx').inputValue()) && await p.locator('.oficina .bc-tab tbody tr').count() === 1, 'trocar o idioma não apaga as compras nem o caderno');
+    await p.locator('#of-arq').setInputFiles({ name: 'v.csv', mimeType: 'text/csv', buffer: Buffer.from('caf\xe9;p\xe3o\ncaf\xe9;p\xe3o\nleite;p\xe3o\n', 'latin1') }); await p.waitForFunction(() => /café;pão/.test(document.querySelector('#of-tx').value), null, { timeout: 5000 }).catch(() => {}); ok(/café;pão/.test(await p.locator('#of-tx').inputValue()), 'planilha em ANSI mantém os acentos'); ok(!p.erros.length, `sem erro ${p.erros}`);
+  },
+};
+await Promise.all(Object.entries(casos).map(([nome, f]) => f().catch(e => ok(false, `${nome}: ${e.message.slice(0, 300)}`))));
+await b.close(); console.log(`cuidados: ${oks} verificações certas, ${falhas} falhas`); process.exit(falhas ? 1 : 0);

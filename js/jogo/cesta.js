@@ -2,9 +2,12 @@
 // Aceita uma compra por linha, com os itens separados por vírgula, ponto e vírgula ou tabulação; ou uma tabela de duas colunas (número da compra, item).
 export const LIMITE = { compras: 20000, itens: 400 };
 const tira = x => x.trim().replace(/^"(.*)"$/, '$1').replaceAll('""', '"').trim();
+// separa fora das aspas: em "pão, integral",café são dois itens
+function partir(l, sep) { const r = ['']; let dentro = false; for (const c of l) { if (c === '"') dentro = !dentro; if (c === sep && !dentro) r.push(''); else r[r.length - 1] += c; } return dentro ? l.split(sep) : r; }
+const fora = l => l.replace(/"[^"]*"/g, '');
 export function lerCestas(txt) {
   const linhas = txt.replace(/^\ufeff/, '').split(/\r?\n/).map(l => l.trim()).filter(Boolean); if (!linhas.length) return { cestas: [], tabela: false };
-  const sep = [';', '\t', ','].find(s => linhas.some(l => l.includes(s))) || ',', partes = linhas.map(l => l.split(sep).map(tira).filter(Boolean));
+  const sep = [';', '\t', ','].find(s => linhas.some(l => fora(l).includes(s))) || ',', partes = linhas.map(l => partir(l, sep).map(tira).filter(Boolean));
   const ids = partes.map(p => p[0]), repete = ids.length - new Set(ids).size; // em “número, item”, a primeira coluna se repete e é quase toda de números
   const tabela = partes.length > 3 && partes.every(p => p.length === 2) && repete > 0 && ids.slice(1).filter(x => /^\D{0,3}\d+$/.test(x)).length >= (ids.length - 1) * .9;
   if (!tabela) return { cestas: partes.map(p => [...new Set(p)]).slice(0, LIMITE.compras), tabela };

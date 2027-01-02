@@ -9,7 +9,8 @@ const VELOCIDADE = 230; // px por segundo
 export function andarNoMapa(bicho, lugares, atual, { olha = 1, aoAndar } = {}) {
   const ate = lugares.findIndex(l => l.id === atual), de = lugares.findIndex(l => l.id === ler());
   if (!bicho || ate < 0) return;
-  if (de < 0 || de >= ate || document.documentElement.classList.contains('sem-movimento') || !bicho.animate || !window.IntersectionObserver) { guardar(atual); return; }
+  // no celular o bicho não aparece no mapa: não há caminho a mostrar
+  if (de < 0 || de >= ate || getComputedStyle(bicho).display === 'none' || document.documentElement.classList.contains('sem-movimento') || !bicho.animate || !window.IntersectionObserver) { guardar(atual); return; }
   let anims = [];
   const armar = () => {
     const fim = lugares[ate].el.getBoundingClientRect(), centro = r => [r.left + r.width / 2, r.top + r.height / 2], [fx, fy] = centro(fim);

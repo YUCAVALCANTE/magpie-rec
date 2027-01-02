@@ -22,7 +22,7 @@ VAZ = L("", "")
 PAGINA = {
  "campos": [
   {"id": "resultado", "rot": L("O que foi medido?", "What was measured?"),
-   "apoio": tabela([L("Vitrine", "Window"), "NDCG@10", L("Nunca mostrados", "Never shown"), "Gini"], [[L("Lista popular", "Popular list"), "0,213", "61", "0,81"], [L("Vitrine nova", "New window"), "0,307", "0", "0,26"]]),
+   "apoio": tabela([L("Vitrine", "Window"), "NDCG@10", L("Nunca mostrados", "Never shown"), "Gini"], [[L("Lista popular", "Popular list"), L("0,213", "0.213"), "61", L("0,81", "0.81")], [L("Vitrine nova", "New window"), L("0,307", "0.307"), "0", L("0,26", "0.26")]]),
    "ops": ops(
     (L("A vitrine nova vende 44% mais", "The new window sells 44% more"), VAZ, False, L("O que subiu 44% foi o NDCG, em dados antigos. Venda ninguém mediu ainda.", "What rose 44% was NDCG, on old data. Nobody has measured sales yet.")),
     (L("NDCG@10 de 0,307 contra 0,213 da lista popular, com corte no tempo", "NDCG@10 of 0.307 against the popular list's 0.213, split by time"), L("Nos dados antigos, com corte no tempo: NDCG@10 de 0,307, contra 0,213 da lista popular. Discos que nunca apareciam: de 61 para 0.", "On old data, split by time: NDCG@10 of 0.307, against the popular list's 0.213. Records that never appeared: down from 61 to 0."), True, L("Número, base e jeito de medir.", "Number, baseline and how it was measured.")),

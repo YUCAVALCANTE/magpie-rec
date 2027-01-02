@@ -103,6 +103,7 @@ lista = "\n".join(f'      <li><a href="aulas/{m["numero"]:02d}/">{e(S[m["numero"
 saida["index.html"] = cabeca("", "", "Sistemas de recomendação: curso grátis · Magpie.rec", "Aprenda a recomendar com Python: Apriori, filtragem colaborativa, SVD, ALS, BPR, duas torres e bandits. Jogo gratuito, em português e inglês.", curso(URL), jogo=True) + f'''<body>
 <a class="pular" href="#app">Pular para o conteúdo / Skip to content</a>
 <header id="topo" class="topo"></header>
+<div id="anuncio" class="visualmente-oculto" aria-live="polite"></div>
 <main id="app" tabindex="-1">
   <div class="carregando">
     <h1>Magpie.rec: curso gratuito de sistemas de recomendação</h1>
