@@ -496,7 +496,7 @@
    "ato": 3,
    "comp": {
     "pt": "Busca de candidatos e ordenação, two-tower, SASRec, vizinhos aproximados e tempo de resposta",
-    "en": "Candidate retrieval and ranking, two-tower, SASRec, approximate neighbors and response time"
+    "en": "Candidate retrieval and ranking, two-tower, SASRec, approximate neighbours and response time"
    },
    "missao": {
     "pt": "Atender a cidade inteira em um piscar.",

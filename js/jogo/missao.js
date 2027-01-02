@@ -34,7 +34,7 @@ export function telaMissao(C, raiz, id) {
   const G = guia(limpar, rico), dizer = G.dizer, reagir = G.reagir;
   const palavras = mi.termos?.length ? h('details', { class: 'palavras' }, h('summary', {}, t('termos')), h('dl', {}, mi.termos.map(x => h('div', {}, h('dt', {}, tx(x.t)), h('dd', {}, rico(x.d, 'span')))))) : null;
   F.lado.append(G.el, palavras || '');
-  const largo = () => matchMedia('(min-width: 1021px)').matches;
+  const largo = () => matchMedia('(min-width: 63.8em)').matches;
   ev('licao_inicio', { licao: id });
 
   const kicker = extra => h('p', { class: 'kicker' }, `${t('mundo', { n: nn })} · ${nomeMundo(mundo.numero)} · ${extra || tx(mi.titulo)}${mi.desafio ? ` · ${t('desafioAto')}` : ''}`);
