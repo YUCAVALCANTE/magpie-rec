@@ -1,0 +1,97 @@
+disco,titulo,banda,ano,genero,etiquetas,descricao
+0,Terreiro Molhado,Trio Goteira,1974,samba,cavaquinho pandeiro coro festa,Samba de quintal com coro de vizinhos e pandeiro na frente.
+1,Domingo sem Pressa,Nair do Cais,1981,samba,voz cavaquinho lento saudade,"Nair canta devagar, como quem espera a balsa."
+2,Ladeira Acima,Bloco da Ladeira,1993,samba,pandeiro coro festa sopro,Samba de rua para subir o morro sem perder o fôlego.
+3,Cadeira na Calçada,Nair do Cais,1985,samba,voz violão saudade noite,Histórias de rua contadas com violão e quase nenhuma percussão.
+4,Apito do Guarda,Quintal Sete,2001,samba,pandeiro sopro festa dançante,"Metais, apito e um refrão que gruda."
+5,Roda das Onze,Trio Goteira,1979,samba,cavaquinho pandeiro noite ao-vivo,"Gravado numa roda, com copo batendo ao fundo."
+6,Santo de Varanda,Mestre Bené Laje,1976,samba,voz violão lento coro,Sambas de fé cantados baixinho.
+7,Passarela,Bloco da Ladeira,1998,samba,pandeiro coro dançante festa,"Batucada pesada, para dançar em pé e sentado."
+8,Varal,Quintal Sete,2009,samba,cavaquinho violão chuva saudade,Samba miúdo sobre roupa que não seca.
+9,Compasso de Espera,Dora Miúda,2015,samba,voz violão lento chuva,"Samba lento de fila, ponto e sala de espera."
+10,Cozinha Cheia,Dora Miúda,2019,samba,voz pandeiro coro festa,"Panela, risada e um coro de tias."
+11,O Último Bonde,Mestre Bené Laje,1971,samba,voz violão saudade noite,Despedidas em tom menor.
+12,Poeira Boa,Zeca Mandacaru,1978,forró,sanfona zabumba dançante festa,Sanfona rápida para levantar poeira do salão.
+13,Rede Armada,Zeca Mandacaru,1983,forró,sanfona voz lento saudade,"Xotes lentos, bons de ouvir deitado."
+14,Arrasta Sandália,As Três Cajazeiras,1996,forró,sanfona zabumba dançante coro,"Três vozes, uma sanfona e nenhuma pausa."
+15,Lamparina,As Três Cajazeiras,1991,forró,sanfona coro noite saudade,Canções de noite sem luz elétrica.
+16,Fogueira de São João,Mané do Triângulo,1987,forró,zabumba sanfona festa coro,"Quadrilha do começo ao fim, com chamada e tudo."
+17,Chão Rachado,Mané do Triângulo,1980,forró,zabumba voz estrada saudade,Baiões secos sobre quem foi embora.
+18,Forró de Garagem,Sanfona Ligada,2006,forró,sanfona guitarra bateria dançante,Sanfona no pedal de distorção.
+19,Cheiro de Chuva,Lia do Agreste,2012,forró,voz sanfona chuva lento,Lia canta a primeira chuva do ano.
+20,Caminhão de Mudança,Lia do Agreste,2017,forró,voz sanfona estrada saudade,Forró de estrada com mala amarrada em cima.
+21,Bate-coxa Elétrico,Sanfona Ligada,2010,forró,sintetizador zabumba dançante festa,Forró de teclado para salão lotado.
+22,Milho Verde,Trio Umbuzeiro,1989,forró,zabumba sanfona festa ao-vivo,"Gravado numa feira, com sanfona e pregão."
+23,Serra Azul,Trio Umbuzeiro,1994,forró,sanfona violão lento instrumental,"Sanfona e violão sem letra, só paisagem."
+24,Motor Frio,Os Parafusos,1988,rock,guitarra bateria estrada festa,"Rock de oficina, com riff de quatro notas."
+25,Asfalto Quente,Os Parafusos,1991,rock,guitarra bateria estrada noite,Guitarras altas para dirigir com a janela aberta.
+26,Janela do Ônibus,Rita Curto-Circuito,1997,rock,voz guitarra chuva saudade,Canções de banco da janela em dia de chuva.
+27,Tomada,Rita Curto-Circuito,2003,rock,guitarra sintetizador voz noite,Rita liga tudo na mesma tomada.
+28,Dente de Leite,Os Caçulas,2005,rock,guitarra bateria festa coro,Doze músicas de dois minutos.
+29,Chinelo de Dedo,Os Caçulas,2008,rock,guitarra voz praia festa,Rock de praia feito longe do mar.
+30,Concreto,Viga Mestra,1994,rock,guitarra bateria noite instrumental,"Peso lento, quase sem voz."
+31,Andaime,Viga Mestra,1999,rock,guitarra bateria ao-vivo noite,"Ao vivo num galpão, com eco de sobra."
+32,Carta Amassada,Leo Sem Banda,2011,rock,voz violão lento saudade,"Um homem, um violão e uma carta que não foi."
+33,Pedal Quebrado,Leo Sem Banda,2014,rock,guitarra voz chuva noite,Erros de gravação deixados de propósito.
+34,Farol Alto,Marginal Nove,2002,rock,guitarra bateria estrada dançante,Rock de madrugada na pista vazia.
+35,Sapo na Chuva,Banda da Garagem,2026,rock,guitarra voz bateria chuva,"Três sapos, uma guitarra e um refrão sobre goteira."
+36,Fumaça Lenta,Quarteto Meia-Luz,1962,jazz,piano sopro lento noite,Piano e sax para depois da meia-noite.
+37,Escada de Serviço,Quarteto Meia-Luz,1966,jazz,piano sopro bateria noite,O quarteto acelera e quase tropeça.
+38,Chapéu Molhado,Tuca Trombone,1971,jazz,sopro bateria festa ao-vivo,Trombone com humor e plateia rindo.
+39,Azul de Metileno,Iolanda Prado Trio,1984,jazz,piano lento instrumental chuva,"Trio de piano, baixo e silêncio."
+40,Improviso para Elevador,Iolanda Prado Trio,1989,jazz,piano lento instrumental noite,Delicado e cheio de paradas no meio.
+41,Gato no Telhado,Big Banda do Porto,1975,jazz,sopro bateria dançante festa,Dezoito músicos e um piano de armário.
+42,Cais às Seis,Big Banda do Porto,1979,jazz,sopro piano saudade ao-vivo,A banda toca o fim do expediente.
+43,Nota de Rodapé,Caio Contrabaixo,2004,jazz,instrumental lento noite piano,"O contrabaixo na frente, para variar."
+44,Curva de Rio,Caio Contrabaixo,2013,jazz,instrumental sopro chuva lento,Temas longos que dão voltas.
+45,Curto e Grosso,Tuca Trombone,1977,jazz,sopro bateria dançante instrumental,"Metais curtos, grossos e dançantes."
+46,Jazz de Cozinha,Selma e os Talheres,2018,jazz,voz piano coro festa,Percussão feita com colheres de verdade.
+47,Sala Vazia,Selma e os Talheres,2021,jazz,voz piano lento saudade,Selma canta para cadeiras desocupadas.
+48,Luz Estroboscópica,DJ Vagalume,1999,eletrônica,sintetizador dançante noite festa,Pista cheia do primeiro ao último minuto.
+49,Zona Azul,DJ Vagalume,2004,eletrônica,sintetizador dançante estrada noite,Batida constante para cidade vazia.
+50,Modem,Linha Ocupada,1998,eletrônica,sintetizador instrumental noite voz,Ruído de conexão virou melodia.
+51,Secretária Eletrônica,Linha Ocupada,2002,eletrônica,sintetizador voz saudade lento,Recados antigos sobre teclados lentos.
+52,Neblina,Estufa,2010,eletrônica,sintetizador lento instrumental chuva,Sons que demoram a chegar e a ir embora.
+53,Musgo,Estufa,2013,eletrônica,sintetizador instrumental chuva lento,Gravações de mato com um teclado por baixo.
+54,Bailão 3000,Comadre Synth,2016,eletrônica,sintetizador dançante festa coro,Baile do futuro com refrão de antigamente.
+55,Ventilador,Comadre Synth,2019,eletrônica,sintetizador voz praia dançante,"Verão eletrônico, três velocidades."
+56,Cabo de Rede,Patch Panel,2008,eletrônica,sintetizador instrumental bateria noite,Máquinas conversando em ritmo de máquina.
+57,Dormente,Patch Panel,2012,eletrônica,sintetizador instrumental estrada lento,"Trens ao longe, teclados por perto."
+58,Pixel de Areia,Maré Digital,2014,eletrônica,sintetizador violão praia instrumental,Violão de praia cortado em pedacinhos.
+59,Maresia 2.0,Maré Digital,2020,eletrônica,sintetizador violão praia dançante,"O mesmo mar, com mais batida."
+60,Janela para Dentro,Clarice Montes,1973,MPB,voz violão lento saudade,Voz e violão numa sala com a janela aberta.
+61,Rua de Dentro,Clarice Montes,1979,MPB,voz violão piano saudade,Canções de bairro com arranjo de piano.
+62,Peixe Fora d'Água,Otávio Mar,1976,MPB,voz violão praia coro,Otávio ri de si mesmo em dez faixas.
+63,Contramão,Otávio Mar,1982,MPB,voz guitarra estrada bateria,A guitarra chega e briga com o violão.
+64,Quintal da Tia,Irmãs Jenipapo,1987,MPB,coro violão festa saudade,"Quatro irmãs, quatro vozes."
+65,Colcha de Retalhos,Irmãs Jenipapo,1992,MPB,coro violão lento chuva,Pedaços de canções costurados.
+66,Recado na Porta,Tom Serrado,2000,MPB,voz violão saudade noite,Bilhetes de geladeira que viraram música.
+67,Mapa Dobrado,Tom Serrado,2007,MPB,voz violão estrada piano,Viagens curtas com cantoria no carro.
+68,Flor no Asfalto,Marina Lua,2011,MPB,voz piano sintetizador chuva,Marina mistura piano e teclado.
+69,Noite Americana,Marina Lua,2016,MPB,voz sintetizador noite dançante,MPB com luz de boate.
+70,Cinco Minutos,Coral do Relógio,1985,MPB,coro piano lento instrumental,Um coral que quase não diz palavra.
+71,Tarde de Ensaio,Coral do Relógio,1990,MPB,coro violão ao-vivo festa,"Ensaio aberto, com erros e palmas."
+72,Coração de Plástico,Odilon Ferrari,1983,brega,voz sintetizador lento saudade,Dor de amor com teclado de churrascaria.
+73,Telefone Mudo,Odilon Ferrari,1987,brega,voz sintetizador saudade noite,Ele liga. Ninguém atende. Dez faixas.
+74,Batom na Taça,Sheila Paixão,1990,brega,voz guitarra dançante noite,Sheila não chora: cobra.
+75,Volta Logo,Sheila Paixão,1994,brega,voz guitarra saudade coro,"Pedidos de desculpa, todos dos outros."
+76,Lambada do Cais,Grupo Maré Alta,1989,brega,guitarra dançante festa praia,Guitarra que não para nem para respirar.
+77,Barco Enfeitado,Grupo Maré Alta,1995,brega,guitarra dançante praia coro,"Festa no rio, com motor ao fundo."
+78,Anel de Lata,Waldir Serenata,1977,brega,voz violão lento saudade,Serenatas debaixo da janela errada.
+79,Buquê Murcho,Waldir Serenata,1981,brega,voz violão chuva lento,Ele chegou tarde e estava chovendo.
+80,Aparelhagem,Tecno Jambu,2009,brega,sintetizador dançante festa noite,Caixa de som do tamanho de um caminhão.
+81,Jambu na Veia,Tecno Jambu,2013,brega,sintetizador guitarra dançante festa,Batida rápida que faz a língua tremer.
+82,Neon de Motel,Cintia Veludo,2018,brega,voz sintetizador noite saudade,Brega novo com luz rosa.
+83,Fila do Pão,Cintia Veludo,2022,brega,voz guitarra festa coro,Amor encontrado às seis da manhã.
+84,Catraca,MC Passagem,1996,rap,voz bateria estrada noite,Rimas de quem pega três conduções.
+85,Troco Certo,MC Passagem,2001,rap,voz bateria piano noite,Contas do mês em verso.
+86,Laje,Coletivo Laje Alta,2007,rap,voz sintetizador festa coro,Oito vozes revezando o microfone.
+87,Caixa d'Água,Coletivo Laje Alta,2012,rap,voz bateria chuva coro,"Verão sem água, disco com fome."
+88,Caderno de Dez Matérias,Preta Vírgula,2010,rap,voz piano saudade chuva,Preta rima devagar e acerta todas.
+89,Ponto Final,Preta Vírgula,2015,rap,voz piano bateria saudade,O disco em que ela discute com ela mesma.
+90,Madrugada 4x4,Beat de Feira,2014,rap,sintetizador bateria instrumental noite,Batidas sem rima para estudar.
+91,Pregão,Beat de Feira,2018,rap,sintetizador voz dançante festa,Vozes da feira picadas e coladas.
+92,Viola e Verso,Tião Rimador,2003,rap,voz violão estrada ao-vivo,Repente e rap na mesma roda.
+93,Poste Aceso,Tião Rimador,2009,rap,voz violão noite saudade,"Rima de esquina, sem batida."
+94,Sinal de Trânsito,Dupla Mão Única,2020,rap,voz sintetizador estrada bateria,Três minutos é o tempo do sinal.
+95,"Bom Dia, Vizinho",Dupla Mão Única,2023,rap,voz violão festa coro,O rap mais educado da cidade.

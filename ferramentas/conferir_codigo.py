@@ -2,7 +2,7 @@
 - exercício de Python: o código inicial não pode passar e a solução tem de passar;
 - código só de leitura: precisa ser Python válido.
 As bancadas e as peças são conferidas por ferramentas/conferir_exercicios.mjs.
-Uso: python3 ferramentas/conferir_codigo.py (pede scikit-learn e nltk)"""
+Uso: python3 ferramentas/conferir_codigo.py (pede numpy)"""
 import ast, json, runpy, sys
 from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent

@@ -7,9 +7,10 @@
    ```sh
    python3 ferramentas/gerar_conteudo.py
    python3 ferramentas/gerar_paginas.py
-   python3 ferramentas/gerar_medidas.py          # se mudou as cartas ou uma bancada
+   python3 ferramentas/gerar_medidas.py          # se mudou os discos, a loja ou uma bancada
+   python3 ferramentas/gerar_cadernos.py         # se mudou os discos ou um caderno do Colab
    python3 ferramentas/conferir_respostas.py
-   python3 ferramentas/conferir_codigo.py        # precisa de scikit-learn 1.8.0 e nltk 3.9.4
+   python3 ferramentas/conferir_codigo.py        # precisa do numpy 2.4.6
    node ferramentas/conferir_exercicios.mjs
    ```
 
@@ -20,10 +21,10 @@
 
 - Todo texto em português e inglês. Linguagem simples; termo técnico explicado na hora.
 - Código é escrito uma vez, com nomes em português; o inglês sai do glossário de `ferramentas/conteudo.py`. Palavra nova precisa entrar lá.
-- Todo exercício de Python tem um começo que falha e uma solução que passa, nos dois idiomas. Todo exercício de peças e toda bancada têm uma solução conferida pelo mesmo código que o jogo usa.
+- Todo exercício de Python tem um começo que falha e uma solução que passa, nos dois idiomas. Todo exercício da loja e toda bancada têm uma solução conferida pelo mesmo código que o jogo usa.
 - Número que aparece numa explicação sai de uma conta que dá para repetir com os dados do repositório, nunca de cabeça.
 - Certo e errado se dizem com símbolo e tipo de traço, nunca só com cor.
-- Carta nova é inventada: nunca cole texto de pessoa real. Sotaque e gíria entram com respeito, sem servir de piada.
+- Disco, banda e freguês são inventados: nunca use nome de artista, de disco ou de pessoa real. Gênero musical entra com respeito, sem servir de piada.
 - Medida feita antes aparece com esse aviso. Fonte citada vai com data em `js/jogo/paginas.js`.
 
 O currículo segue o [GDD do Magpie.rec](https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/magpie-rec.md).
