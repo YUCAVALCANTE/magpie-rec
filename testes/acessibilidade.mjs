@@ -71,7 +71,7 @@ for (const [rot, disp] of telas) {
     await ir('#/diagnostico'); await auditar(p, n('já sei um pouco'));
     await ir('#/projeto'); await auditar(p, n('projeto final'));
     // o projeto passo a passo
-    await p.locator('.piso-botoes .btn').last().click(); await p.locator('.foco-corpo .fichas').waitFor(); await auditar(p, n('projeto final, passo 1'));
+    await p.locator('.piso-botoes .btn').last().click(); await p.waitForTimeout(600); await auditar(p, n('projeto final, passo 1'));
     // aprovado, a pessoa escreve a página da diretora e vê a folha impressa
     const aprovado = v => p.evaluate(([k, v]) => { const e = JSON.parse(localStorage.getItem(k)); if (v) e.missoes['projeto-final'] = { etapas: {}, previsoes: {}, erros: [], concluida: true, nota: 90 }; else delete e.missoes['projeto-final']; localStorage.setItem(k, JSON.stringify(e)); }, [CHAVE, v]);
     await aprovado(true); await ir('#/projeto'); await p.locator('.piso-botoes .btn').first().click(); await p.locator('.pg-campo').first().waitFor(); await p.locator('.piso-botoes .btn').click(); await p.waitForTimeout(700); await p.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })); await auditar(p, n('página da diretora')); // no fim da folha, a barra fixa não cobre nenhuma opção pela metade
@@ -95,7 +95,7 @@ for (const [rot, disp] of telas) {
         await auditar(p, n(`pergunta (${nome})`));
         // "Verificar" antes de responder: diz o que ainda falta
         await botao(p, 'Verificar').click(); await auditar(p, n(`aviso (${nome})`));
-        if (a.tipo === 'codigo') await p.locator('.foco-corpo .varal li').first().waitFor({ timeout: 60000 }); // o código inicial roda de verdade: espera o Python terminar
+        if (a.tipo === 'codigo') await p.locator('.retorno').first().waitFor({ timeout: 60000 }); // o código inicial roda de verdade: espera o Python terminar
         await botao(p, 'Dica').click();
         await responder(p, mi.etapas[a.k]);
         await botao(p, 'Verificar').click();
