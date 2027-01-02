@@ -168,10 +168,10 @@ export function registrarAtividade() {
 }
 
 // Registra uma etapa resolvida. A primeira resolução vale; jogar de novo só melhora (tira a marca de exemplo ou de dica).
-export function registrarEtapa(id, indice, { pista = 0, demo = false, transf = false } = {}) {
+export function registrarEtapa(id, indice, { pista = 0, demo = false, transf = false, erro = 0 } = {}) {
   const m = missao(id);
-  const novoReg = { pista, demo, em: Date.now() };
-  const melhor = a => (!a || (a.demo && !demo) || (!!a.demo === demo && pista < (a.pista || 0)) ? novoReg : a);
+  const novoReg = { pista, demo, em: Date.now(), ...(erro ? { erro } : {}) }, conta = r => (r.demo ? 1000 : 0) + (r.pista || 0) * 50 + Math.min(r.erro || 0, 49);
+  const melhor = a => (!a || conta(novoReg) < conta(a) ? novoReg : a);
   if (transf) m.transf = melhor(m.transf); else m.etapas[indice] = melhor(m.etapas[indice]);
   registrarAtividade();
   salvar();
@@ -222,8 +222,8 @@ export function diasNaSemana(d = hoje()) {
 
 // ---------- XP, nível e sequência ----------
 export function ganharXp(n) { E.xp = (E.xp || 0) + n; salvar(); }
-// Nível: cada um pede um pouco mais de XP que o anterior (0, 60, 160, 320, 560, 900, 1360)
-export const LIMIARES = [0, 60, 160, 320, 560, 900, 1360, 1580, 1840, 2100];
+// Nível: cada um pede um pouco mais de XP que o anterior. Quem joga sem bônus chega ao último no projeto final
+export const LIMIARES = [0, 60, 160, 320, 560, 900, 1360, 1700, 2060, 2450];
 export function nivel(xp = E.xp || 0) {
   let n = 1;
   LIMIARES.forEach((l, i) => { if (xp >= l) n = i + 1; });

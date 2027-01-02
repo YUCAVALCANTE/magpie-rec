@@ -34,7 +34,8 @@ export async function responder(p, ex, certo = true) {
     const marcas = corpo.locator('.df-cacar input'), txt = ex.linhas.map(l => typeof l === 'string' ? l : l.pt), dif = txt.some(l => /^[+-]/.test(l) && !l.startsWith('--')), muda = txt.map((l, i) => [l, i]).filter(([l]) => dif ? /^[+-]/.test(l) : l.trim()).map(([, i]) => i);
     for (const i of certo ? ex.alvos : [muda.find(i => !ex.alvos.includes(i))]) await marcas.nth(muda.indexOf(i)).check();
   } else if (ex.tipo === 'vitrine') {
-    for (const i of certo ? ex.solucao : ex.cands.map((c, i) => [c.p, i]).sort((a, b) => b[0] - a[0]).slice(0, ex.lugares).map(x => x[1])) await corpo.locator('.vt-caixa button', { has: p.locator('b', { hasText: new RegExp(`^${ex.cands[i].t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) }) }).click();
+    const lg = await p.evaluate(() => document.documentElement.lang === 'en' ? 'en' : 'pt');
+    for (const i of certo ? ex.solucao : ex.cands.map((c, i) => [c.p, i]).sort((a, b) => b[0] - a[0]).slice(0, ex.lugares).map(x => x[1])) await corpo.locator('.vt-caixa button', { has: p.locator('b', { hasText: new RegExp(`^${tx(ex.cands[i].t, lg).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) }) }).click();
   } else if (ex.tipo === 'podar') {
     const raro = k => ex.conj.find(c => c.k === k).n < ex.min, poda = c => c.k.length > 1 && ex.conj.some(x => x.k.length === c.k.length - 1 && [...x.k].every(q => c.k.includes(q)) && raro(x.k));
     for (const [i, c] of ex.conj.entries()) await corpo.locator(`[data-i="${i}${certo && poda(c) ? 'poda' : 'conta'}"]`).click();

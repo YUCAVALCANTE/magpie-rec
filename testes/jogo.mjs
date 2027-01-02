@@ -133,7 +133,7 @@ const q = await ctx2.newPage(); p.setDefaultTimeout(6000);
 q.on('pageerror', e => erros.push(e.message));
 await q.goto(`${BASE}#/diagnostico/2`);
 const ato2 = C.mundos.filter(m => m.ato === 2);
-for (const id of [0, 1, 2, 3].map(k => ato2[k % ato2.length].missoes[(k + Math.floor(k / ato2.length)) % 2])) {
+for (const id of [0, 1, 2, 3].map(k => ato2[k % ato2.length].missoes[(k % ato2.length + Math.floor(k / ato2.length)) % 3])) {
   const ex = C.missoes[id].revisao[0];
   await q.locator('.foco-corpo .fichas label').nth(ex.opcoes.findIndex(o => o.certa)).click();
   await q.locator('.piso-botoes .btn').click();

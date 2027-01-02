@@ -149,13 +149,15 @@ def disco(t, b, g, p, ja=False, novo=False, fam=False):
     """Um disco da caixa no exercício da vitrine. p = aposta do método, de 0 a 1."""
     return {"t": t, "b": b, "g": GEN[g], "p": p, **({"ja": 1} if ja else {}), **({"novo": 1} if novo else {}), **({"fam": 1} if fam else {})}
 GEN = {k: (k if k == v else {"pt": k, "en": v}) for k, v in dict(samba="samba", forró="forró", rock="rock", jazz="jazz", eletrônica="electronic", MPB="MPB", brega="brega", rap="rap").items()}
+def noticia(pt, en, assunto, topic, p, capa):
+    return {"t": L(pt, en), "b": "", "g": L(assunto, topic), "p": p, "cap": capa}
 def quer(texto, m, op, x, porque=None, d=None): return {"t": texto, "m": m, "op": op, "x": x, **({"porque": porque} if porque else {}), **({"d": d} if d is not None else {})}
-def vitrine(enunciado, cands, lugares, metas, solucao, explica, pistas, ini=None, contexto=None):
-    """metas = quer(texto, acerto|generos|maxgen|novos|fam|ja|bandas|lugar, op, x); solucao = posições dos discos em cands, na ordem da vitrine."""
-    return _base("vitrine", enunciado, explica, pistas, contexto, cands=cands, lugares=lugares, metas=metas, ini=ini or [], solucao=solucao)
-def podar(enunciado, conj, minimo, explica, pistas, contexto=None):
+def vitrine(enunciado, cands, lugares, metas, solucao, explica, pistas, ini=None, contexto=None, nomes=None):
+    """nomes = palavras da tela quando o caso não é a loja de discos. metas = quer(texto, acerto|generos|maxgen|novos|fam|ja|bandas|lugar, op, x); solucao = posições dos discos em cands, na ordem da vitrine."""
+    return _base("vitrine", enunciado, explica, pistas, contexto, cands=cands, lugares=lugares, metas=metas, ini=ini or [], solucao=solucao, nomes=nomes)
+def podar(enunciado, conj, minimo, explica, pistas, contexto=None, nomes=None):
     """conj = [(letras, [nomes], compras)]"""
-    return _base("podar", enunciado, explica, pistas, contexto, conj=[{"k": k, "i": i, "n": n} for k, i, n in conj], min=minimo)
+    return _base("podar", enunciado, explica, pistas, contexto, conj=[{"k": k, "i": i, "n": n} for k, i, n in conj], min=minimo, nomes=nomes)
 def conta(r, tol=.01, un=None, porque=None): return {"r": r, "tol": tol, **({"un": un} if un else {}), **({"porque": porque} if porque else {})}
 def tabelar(enunciado, colunas, linhas, explica, pistas, legenda=None, porque=None, contexto=None):
     """linhas = [(rótulo, [valor solto ou conta(resposta)])]"""
@@ -166,12 +168,12 @@ def vizinhos(enunciado, discos, pessoas, alvo, k, explica, pistas, porque=None, 
 def fatores(enunciado, discos, media, erro, solucao, explica, pistas, contexto=None):
     """discos = [(nome, [números do disco], nota dada ou None)]; solucao = números da pessoa"""
     return _base("fatores", enunciado, explica, pistas, contexto, discos=[{"t": t, "f": f, "n": n} for t, f, n in discos], media=media, erro=erro, solucao=solucao)
-def perguntar(enunciado, perguntas, total, maximo, sobrar, solucao, explica, pistas, porque_sensivel=None, contexto=None):
+def perguntar(enunciado, perguntas, total, maximo, sobrar, solucao, explica, pistas, porque_sensivel=None, contexto=None, nomes=None):
     """perguntas = [(pergunta, resposta, [discos que continuam possíveis], sensível?)]; solucao = posições"""
-    return _base("perguntar", enunciado, explica, pistas, contexto, perguntas=[{"q": p[0], "r": p[1], "s": p[2], **({"sensivel": 1} if len(p) > 3 and p[3] else {})} for p in perguntas], total=total, max=maximo, meta=sobrar, porqueSensivel=porque_sensivel, solucao=solucao)
-def semanas(enunciado, discos, lugares, n, visitas, metas, solucao, explica, pistas, sinais=False, contexto=None):
-    """discos = [(nome, gosto verdadeiro, cliques de partida, é o da Banda?)]; metas = quer(texto, vendas|nunca, op, x); solucao = {vagas, sinal}"""
-    return _base("semanas", enunciado, explica, pistas, contexto, discos=[{"t": d[0], "a": d[1], "c": d[2], **({"meu": 1} if len(d) > 3 and d[3] else {})} for d in discos], lugares=lugares, semanas=n, visitas=visitas, sinais=1 if sinais else None, metas=metas, solucao=solucao)
+    return _base("perguntar", enunciado, explica, pistas, contexto, perguntas=[{"q": p[0], "r": p[1], "s": p[2], **({"sensivel": 1} if len(p) > 3 and p[3] else {})} for p in perguntas], total=total, max=maximo, meta=sobrar, porqueSensivel=porque_sensivel, solucao=solucao, nomes=nomes)
+def semanas(enunciado, discos, lugares, n, visitas, metas, solucao, explica, pistas, sinais=False, contexto=None, nomes=None):
+    """discos = [(nome, gosto verdadeiro, cliques de partida, é o da Banda?)]; metas = quer(texto, vendas|nunca|maior, op, x); solucao = {vagas, sinal}"""
+    return _base("semanas", enunciado, explica, pistas, contexto, discos=[{"t": d[0], "a": d[1], "c": d[2], **({"meu": 1} if len(d) > 3 and d[3] else {})} for d in discos], lugares=lugares, semanas=n, visitas=visitas, sinais=1 if sinais else None, metas=metas, solucao=solucao, nomes=nomes)
 def bandit(enunciado, taxas, visitas, bloco, semente, solucao, explica, pistas, contexto=None):
     """solucao = a ordem das vitrines em que cada bloco de visitas é gasto"""
     return _base("bandit", enunciado, explica, pistas, contexto, taxas=taxas, visitas=visitas, bloco=bloco, semente=semente, solucao=solucao)

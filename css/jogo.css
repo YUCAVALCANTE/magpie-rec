@@ -568,3 +568,18 @@ html.contraste :is(.tr-eti, .fechado .tr-eti, .fala-papel, .balao, .guia, .palav
 .ms-ops .ms-op { max-width: 100%; } .ms-ops label { white-space: normal; }
 .sem-guardar { margin: 0; background: #f2b62c; color: #17151a; font: 700 1rem/1.35 var(--sub); text-align: center; padding: .6rem 1rem; } .aj-apagar { border: 3px dashed #b3261e; padding: .8rem; } .aj-apagar p { margin: 0 0 .6rem; }
 @media (max-width: 22.5em) { html.texto-maior .topo-in { flex-wrap: wrap; justify-content: center; row-gap: 0; } }
+/* o cartão colado no vidro, ao lado da despedida */
+.fim-cena.menor { width: min(62%, 250px); }
+.vidro { display: grid; gap: 1.6rem; align-items: start; margin-top: 1.2rem; }
+.folha-final { position: relative; background: #17151a; color: #fbf1df; padding: 0 1.3rem 1.4rem; box-shadow: 0 12px 24px #17151a66; transform: rotate(-.7deg); font-size: .95rem; }
+.folha-final::before, .folha-final::after { content: ''; position: absolute; top: -11px; width: 78px; height: 24px; background: #f2b62ce0; z-index: 1; } .folha-final::before { left: -18px; transform: rotate(-24deg); } .folha-final::after { right: -18px; transform: rotate(22deg); }
+.ff-topo { margin: 0 -1.3rem; padding: 1.5rem 1.3rem 1.1rem; background: #b3261e; color: #fffaf0; font-family: var(--tit); } .ff-topo p { margin: 0; }
+.ff-tit { font-weight: 600; font-size: .92rem; } .ff-topo .ff-sub { margin-top: .2rem; font-weight: 800; font-size: 1.75rem; line-height: 1.05; }
+.folha-final h2 { color: #f2b62c; font-size: .92rem; margin: 1.1rem 0 .25rem; } .folha-final section p { margin: .3rem 0; }
+.despedida .fala:first-child { margin-top: 0; }
+@media (min-width: 56.25em) { .vidro { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 1.8rem; } .vidro .fala { grid-template-columns: 64px 1fr; gap: .8rem; } .vidro .fala-ret { width: 64px; } .vidro .fala-papel { padding-left: .8rem; } }
+html.contraste .folha-final { background: #fff; color: #000; border: 3px solid #000; } html.contraste .folha-final h2 { color: #8c0f0a; } html.contraste .ff-topo { background: #8c0f0a; color: #fff; }
+/* no celular, o caderno da bancada mostra só a última rodada */
+.bc-cel { display: none; }
+@media (max-width: 45em) { .bc-cel { display: flex; flex-wrap: wrap; gap: .6rem; } .ms-volta:not(.todas) .bc-tab tbody tr:not(.ultima) { display: none; } }
+.raciocinio .trecho, .retorno .trecho { white-space: pre; overflow-x: auto; overflow-wrap: normal; } .raciocinio .trecho code, .retorno .trecho code { white-space: pre; overflow-wrap: normal; }

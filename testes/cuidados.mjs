@@ -1,5 +1,5 @@
 // Cuidados que o teste de quem só acerta não pega: duplo clique, apagar com confirmação, sair com um laço infinito rodando,
-// avisos do leitor de tela, missão fechada aberta por link, e a oficina com aspas, ANSI e troca de idioma.
+// avisos do leitor de tela, missão fechada aberta por link, solução do Python para quem trava, marca máxima sem chute, e a oficina com aspas, ANSI e troca de idioma.
 // Uso: node testes/cuidados.mjs http://localhost:8765/
 import { createRequire } from 'module';
 import { C, CHAVE, responder, botao, cdn } from './ajudante.mjs';
@@ -31,9 +31,32 @@ const casos = {
     await p.evaluate(() => { location.hash = '#/mundo/1'; }); await p.waitForTimeout(300); await p.evaluate(() => { location.hash = '#/missao/m01b'; }); await p.locator('.cd-rodar').waitFor();
     await responder(p, C.missoes.m01b.etapas[k]); await botao(p, 'Verificar').click(); await p.locator('.retorno.ok').waitFor({ timeout: 60000 }).catch(() => {}); ok(await p.locator('.retorno.ok').count() === 1, 'depois de sair de um laço infinito, o código novo roda');
   },
+  async presoNoPython() {
+    const k = C.missoes.m11b.etapas.findIndex(e => e.tipo === 'codigo'), p = await pagina(todas(k + 1)); await p.va('#/missao/m11b'); await p.locator('.cd-rodar').waitFor();
+    for (let i = 0; i < 3; i++) { await p.locator('.piso .btn').first().click(); await p.waitForTimeout(450); }
+    await p.locator('.raciocinio .btn').click(); await botao(p, 'Verificar').click(); await p.locator('.retorno.ok').waitFor({ timeout: 60000 }).catch(() => {}); ok(await p.locator('.retorno.ok').count() === 1, 'quem trava no Python leva a solução para o editor e segue');
+  },
+  async chute() {
+    // clicar em todas as opções passa, mas não dá a marca máxima
+    const p = await pagina(null), m = C.missoes.m01a; await p.va('#/missao/m01a'); await botao(p, 'Começar').click(); const verifica = async () => { await botao(p, 'Verificar').click(); await p.waitForTimeout(450); };
+    const erradas = m.etapas[0].opcoes.map((o, i) => i).filter(i => !m.etapas[0].opcoes[i].certa); for (const i of erradas) { await p.locator('.fichas label').nth(i).click(); await verifica(); }
+    await responder(p, m.etapas[0]); await verifica(); await botao(p, 'Seguir').click(); for (const e of [m.etapas[1], m.transf]) { await responder(p, e); await verifica(); await botao(p, 'Seguir').click(); await p.waitForTimeout(450); }
+    await botao(p, 'Anotar').click(); ok(await p.locator('.marca-missao.d2').count() === 1, 'dois erros no A/B/C tiram a marca máxima');
+  },
+  async bandit() {
+    const ex = C.missoes.m10b.etapas[0], p = await pagina(todas(1)); await p.va('#/missao/m10b'); await p.locator('.bd-tres').waitFor(); await responder(p, ex, false); await botao(p, 'Verificar').click();
+    ok(await p.locator('.bandit fieldset input:not(:disabled)').count() === 0, 'errou a vitrine: só recomeçando para responder de novo'); await botao(p, 'Recomeçar').click(); await responder(p, ex); await p.waitForTimeout(450); await botao(p, 'Verificar').click(); ok(await p.locator('.retorno.ok').count() === 1, 'e recomeçando dá para acertar');
+  },
+  async jaSei() {
+    for (let a = 1; a <= C.atos.length; a++) { const p = await pagina(null), v = new Set(); await p.va(`#/diagnostico/${a}`); for (let i = 0; i < 4; i++) { v.add(await p.locator('.foco-corpo h1').textContent()); await p.locator('.fichas label').first().click(); await botao(p, 'Seguir').click(); await p.waitForTimeout(450); } ok(v.size === 4, `caixa ${a}: quatro perguntas diferentes`); }
+  },
+  async palavras() {
+    // fora da loja de discos, o exercício usa as próprias palavras, nos dois idiomas
+    for (const l of ['pt', 'en']) for (const id of ['m02b', 'm03c', 'm07a', 'm09b']) { const p = await pagina(todas(3)); await p.goto(`${BASE}?lang=${l}&n=${n++}#/missao/${id}`); await p.locator('.foco-corpo h1').waitFor(); await responder(p, C.missoes[id].transf); await p.locator('.piso .btn').last().click(); ok(await p.locator('.retorno.ok').count() === 1, `${id} ${l}: resolve`); const x = await p.locator('.foco-corpo').innerText(); ok(!/object Object|undefined|\{\w\}|(^|\s)(disco|record)s?\b(?! sets)/i.test(x.replace(/erro custa discos|mistake costs records|\d+ records|in 30 records|every record|more records/gi, '')), `${id} ${l}: sem palavra solta da loja`); await p.context().close(); }
+  },
   async links() {
-    const p = await pagina(null); await p.va('#/missao/m05a'); ok(/fechada/.test(await p.locator('h1').first().textContent()), 'missão fechada explica por que não abre'); ok(await p.locator('a[href="#/missao/m01a"]').count() > 0, 'e leva à vez da pessoa');
-    await p.va('#/mundo/5'); ok(/lacrado/.test(await p.locator('h1').first().textContent()), 'mundo fechado também explica');
+    const p = await pagina(null); await p.va('#/missao/m05a'); ok(await p.locator('h1', { hasText: /fechada/ }).first().waitFor({ timeout: 8000 }).then(() => true, () => false), 'missão fechada explica por que não abre'); ok(await p.locator('a[href="#/missao/m01a"]').count() > 0, 'e leva à vez da pessoa');
+    await p.va('#/mundo/5'); ok(await p.locator('h1', { hasText: /lacrado/ }).first().waitFor({ timeout: 8000 }).then(() => true, () => false), 'mundo fechado também explica');
     for (const h of ['#/missao/constructor', '#/missao/xxx', '#/mundo/99']) { await p.va(h); await p.locator('.entrada h1').waitFor(); } ok(!p.erros.length, `endereço inválido vai ao início sem erro ${p.erros}`);
     const q = await pagina({ m01a: feita('abc') }); await q.va('#/missao/m01a'); ok(!/NaN/.test(await q.locator('.foco').textContent()) && !q.erros.length, 'passo estragado recomeça a missão');
     const s = await pagina(null); await s.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('bloqueado'); } }); }); await s.va('#/'); await s.locator('.entrada h1').waitFor(); ok(await s.locator('.sem-guardar').isVisible(), 'sem armazenamento, o aviso aparece na tela');

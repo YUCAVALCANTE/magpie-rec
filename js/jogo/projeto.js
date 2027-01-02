@@ -14,6 +14,7 @@ import { totalFeitas, proximaMissao } from './progresso.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
 
 const DIM = () => ({ metodos: L('Sinais, dados e métodos', 'Signals, data and methods'), avaliacao: L('Avaliação', 'Evaluation'), impacto: L('Impacto nas pessoas e nos artistas', 'Impact on people and artists'), decisao: L('Explicação e decisão', 'Explanation and decision') });
+const XP_PROJETO = 200;
 const BANCADA = () => L('na mesa', 'hands-on');
 
 export function telaProjeto(C, raiz) {
@@ -56,13 +57,14 @@ export function telaProjeto(C, raiz) {
     const max = d => d.pontos || Math.max(...d.opcoes.map(o => o.pontos)), pts = (d, k) => (d.lab ? (escolhas[k].ok ? d.pontos : 0) : d.opcoes[escolhas[k]].pontos);
     const nota = P.decisoes.reduce((s, d, k) => s + pts(d, k), 0), essenciais = P.decisoes.every((d, k) => !d.essencial || pts(d, k) === max(d)), ok = nota >= P.minimo && essenciais;
     ev('resposta', { licao: 'projeto-final', acertou: ok, detalhe: `nota ${nota}` });
+    const estreia = ok && !E.estado().missoes['projeto-final']?.concluida, nivelAntes = E.nivel().n; if (estreia) E.ganharXp(XP_PROJETO);
     if (ok) { const m = E.missao('projeto-final'); m.nota = Math.max(m.nota || 0, nota); E.concluirMissao('projeto-final'); E.registrarAtividade(); E.salvar(); som.fim(); }
     const voltam = P.decisoes.map((d, k) => k).filter(k => pts(P.decisoes[k], k) < max(P.decisoes[k]));
     if (!ok) guardarRascunho('projeto', { e: escolhas, fila: voltam }); // quem sai daqui também pode voltar só ao que faltou
     G.reagir(ok ? 'feliz' : 'preocupa');
     const novas = novasDesde(C, E.estado(), antes), D = DIM(); antes = idsGanhas(C, E.estado());
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('projeto')), h('h1', { tabindex: '-1' }, ok ? L('A vitrine está aberta!', 'The window is open!') : L('Quase: a vitrine volta para a bancada', 'Almost: the window goes back to the bench')),
-      h('p', { class: 'fim-xp' }, L(`Nota: ${nota} de 100 (mínimo ${P.minimo})`, `Score: ${nota} out of 100 (minimum ${P.minimo})`)),
+      h('p', { class: 'fim-xp' }, L(`Nota: ${nota} de 100 (mínimo ${P.minimo})`, `Score: ${nota} out of 100 (minimum ${P.minimo})`), estreia ? h('small', {}, ` +${XP_PROJETO} XP`) : null, E.nivel().n > nivelAntes ? h('small', {}, L(` Nível ${E.nivel().n}: ${t(`nivelNome${E.nivel().n}`)}!`, ` Level ${E.nivel().n}: ${t(`nivelNome${E.nivel().n}`)}!`)) : null),
       essenciais ? null : h('p', { class: 'retorno aviso' }, L('Um dos passos essenciais ficou com problema. Eles não se compensam com outros acertos: uma medida inflada ou um motivo inventado chega a pessoas de verdade.', 'One of the essential steps has a problem. Other right answers don\'t offset it: an inflated score or a made-up reason reaches real people.')), avisoNovas(novas),
       h('ul', { class: 'rubrica' }, Object.keys(D).map(dim => { const ds = P.decisoes.map((d, k) => [d, k]).filter(([d]) => d.dimensao === dim); return h('li', {}, h('span', {}, D[dim]), h('b', {}, `${ds.reduce((s, [d, k]) => s + pts(d, k), 0)}/${ds.reduce((s, [d]) => s + max(d), 0)}`)); })),
       h('ol', { class: 'parecer' }, P.decisoes.map((d, k) => { const p = pts(d, k), m = max(d); return h('li', { class: p === m ? 'cheio' : 'parcial' }, h('p', { class: 'par-tit' }, h('b', {}, tx(d.tema)), h('span', {}, `${p === m ? '✓ ' : ''}${p}/${m}`)), rico(d.lab ? (p === m ? d.porque_ok : d.porque_nao) : d.opcoes[escolhas[k]].porque)); })));
@@ -91,9 +93,9 @@ export function telaProjeto(C, raiz) {
   function impressa(linhas) {
     const Q = P.pagina, folha = tx(Q.folha).replace(/\{(\w+)\}/g, (_, k) => linhas[k]), [tit, sub, ...resto] = folha.split('\n');
     som.fim(); G.reagir('feliz');
-    limpar(F.corpo).append(h('div', { class: 'fim-cena' }, cena(12, 'pronto')), h('p', { class: 'kicker' }, t('projeto')), h('h1', { tabindex: '-1' }, L('Está no vidro', 'It\'s on the glass')),
-      h('article', { class: 'folha-final' }, h('p', { class: 'ff-tit' }, tit), h('p', { class: 'ff-sub' }, sub), resto.join('\n').trim().split('\n\n').map(b => { const [c, ...ls] = b.split('\n'); return h('section', {}, h('h2', {}, c), ls.map(l => h('p', {}, l))); })),
-      h('section', { class: 'despedida', 'aria-label': L('A despedida', 'The farewell') }, Q.cena.map(([q, x]) => fala(q, rico(x)))));
+    limpar(F.corpo).append(h('div', { class: 'fim-cena menor' }, cena(12, 'pronto')), h('p', { class: 'kicker' }, t('projeto')), h('h1', { tabindex: '-1' }, L('Está no vidro', 'It\'s on the glass')),
+      h('div', { class: 'vidro' }, h('section', { class: 'despedida', 'aria-label': L('A despedida', 'The farewell') }, Q.cena.map(([q, x]) => fala(q, rico(x)))),
+      h('article', { class: 'folha-final' }, h('header', { class: 'ff-topo' }, h('p', { class: 'ff-tit' }, tit), h('p', { class: 'ff-sub' }, sub)), resto.join('\n').trim().split('\n\n').map(b => { const [c, ...ls] = b.split('\n'); return h('section', {}, h('h2', {}, c), ls.map(l => h('p', {}, l))); }))));
     dizer(L('A loja é sua quando quiser. A oficina livre não fecha.', 'The store is yours whenever you like. The open workshop never closes.'));
     limpar(F.botoes).append(h('a', { class: 'btn vazado', href: '#/oficina' }, t('oficina')), h('a', { class: 'btn tinta', href: '#/certificado' }, t('certificado'))); foco(); anunciar(L('Cartão pendurado.', 'Card hung.'));
   }

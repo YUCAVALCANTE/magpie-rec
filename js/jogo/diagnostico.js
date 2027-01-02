@@ -26,8 +26,8 @@ export function telaDiagnostico(C, raiz, ato) {
   }
   const mundos = C.mundos.filter(m => m.ato === ato);
   const ids = mundos.flatMap(m => m.missoes);
-  // quatro perguntas espalhadas pelo ato: uma de cada mundo, alternando a missão, e a quarta volta ao primeiro mundo
-  const fila = [0, 1, 2, 3].map(k => mundos[k % mundos.length].missoes[(k + Math.floor(k / mundos.length)) % 2]).map(id => ({ id, ex: C.missoes[id].revisao[0] }));
+  // quatro perguntas espalhadas pelo ato: uma de cada mundo; quando os mundos acabam, volta ao primeiro com outra missão, para nenhuma se repetir
+  const fila = [0, 1, 2, 3].map(k => mundos[k % mundos.length].missoes[(k % mundos.length + Math.floor(k / mundos.length)) % 3]).map(id => ({ id, ex: C.missoes[id].revisao[0] }));
   let i = 0, certas = 0;
   function mostrar() {
     F.progresso(i / fila.length);

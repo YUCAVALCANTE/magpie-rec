@@ -99,6 +99,7 @@ export function codigo(ex) {
   return {
     el: h('div', { class: 'cd' }, ex.cola ? h('details', { class: 'cd-cola', open: true }, h('summary', {}, L('Ferramentas deste exercício', 'Tools for this exercise')), h('dl', {}, ex.cola.map(([c, d]) => h('div', {}, h('dt', {}, h('code', {}, tx(c))), h('dd', {}, tx(d)))))) : null, ex.fixo ? quadroCodigo({ arquivo: ex.fixo.arquivo, codigo: ex.fixo.codigo }) : null, h('div', { class: 'quadro q-editor' }, h('p', { class: 'q-tit' }, h('code', {}, tx(ex.arquivo)), h('small', {}, L('você escreve aqui', 'you write here'))), ed.el, h('div', { class: 'cd-pe' }, bRodar, estado)), painel),
     focar: () => ed.area, valores: () => ed.valor,
+    escrever(v) { if (ed.area.readOnly) return; ed.valor = v; ex.rascunho?.guardar(v); ult = null; limpar(painel); espera(''); },
     recomecar: h('button', { type: 'button', class: 'btn vazado', onclick: () => { if (!ed.area.readOnly) { ed.valor = tx(ex.inicial); ex.rascunho?.guardar(null); limpar(painel); espera(''); } } }, L('Recomeçar', 'Start over')),
     async conferir() {
       let r = ult?.casos ? ult : await executa();

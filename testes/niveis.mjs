@@ -7,7 +7,7 @@ const le = c => fs.readFileSync(new URL(`../${c}`, import.meta.url), 'utf8');
 const C = JSON.parse(le('conteudo/jogo.json')), estado = le('js/jogo/estado.js'), regras = fs.readdirSync(new URL('../js/jogo/', import.meta.url)).map(a => le(`js/jogo/${a}`)).join('\n'), textos = le('js/jogo/i18n.js');
 const LIMIARES = JSON.parse(estado.match(/export const LIMIARES = (\[[^\]]+\])/)[1]);
 const xp = (n, chave) => +regras.match(new RegExp(`\\b${n} = (\\d+)|const XP = \\{[^}]*\\b${chave}: (\\d+)`)).slice(1).find(Boolean);
-const total = C.ordem.reduce((s, id) => s + C.missoes[id].etapas.length * xp('XP_ETAPA', 'etapa') + (C.missoes[id].transf ? xp('XP_TRANSF', 'transf') : 0) + xp('XP_MISSAO', 'missao'), 0);
+const total = C.ordem.reduce((s, id) => s + C.missoes[id].etapas.length * xp('XP_ETAPA', 'etapa') + (C.missoes[id].transf ? xp('XP_TRANSF', 'transf') : 0) + xp('XP_MISSAO', 'missao') + (C.missoes[id].desafio ? +regras.match(/desafio: (\d+)/)[1] : 0), 0) + xp('XP_PROJETO', 'projeto');
 let falhas = 0;
 const ok = (c, m) => { if (!c) falhas++; console.log(c ? '  ok ' : '  FALHOU', m); };
 const parte = LIMIARES.at(-1) / total;
