@@ -542,7 +542,7 @@ html.contraste :is(.tr-eti, .fechado .tr-eti, .fala-papel, .balao, .guia, .palav
 @media (max-width: 25em) { .tr-eti { padding-inline: .6rem; } .tr-eti b { font-size: .94rem; } .meta .seg { display: flex; } .meta .seg button { padding-inline: .6rem; } }
 /* escolha da caixa: no celular, o nome em cima e as capas embaixo */
 @media (max-width: 53.75em) { .ato-placa { grid-template: "tx seta" auto "capas capas" auto / minmax(0, 1fr) auto; row-gap: .6rem; } .ato-tx { grid-area: tx; min-width: 0; } .ato-seta { grid-area: seta; } .ato-vinhetas { grid-area: capas; width: auto; } .ato-vinhetas img { flex: 0 1 84px; } }
-.ms-ops { column-gap: 1rem; } .ms-ops label { min-width: 0; } .ms-ops .ms-op { min-width: 3.1rem; }
+.ms-ops { column-gap: .6rem; } .ms-ops .ms-op { min-width: 3.1rem; }
 .ft-eixo output { font-family: var(--sub); font-variant-numeric: tabular-nums; }
 /* letra a 200%: as quebras são em em, e nada tem largura mínima maior do que a tela */
 @media (max-width: 17em) {
