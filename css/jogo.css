@@ -583,3 +583,4 @@ html.contraste .folha-final { background: #fff; color: #000; border: 3px solid #
 .bc-cel { display: none; }
 @media (max-width: 45em) { .bc-cel { display: flex; flex-wrap: wrap; gap: .6rem; } .ms-volta:not(.todas) .bc-tab tbody tr:not(.ultima) { display: none; } }
 .raciocinio .trecho, .retorno .trecho { white-space: pre; overflow-x: auto; overflow-wrap: normal; } .raciocinio .trecho code, .retorno .trecho code { white-space: pre; overflow-wrap: normal; }
+@media (max-width: 25em) { .folha-final::before { left: -8px; } .folha-final::after { right: -8px; } }
