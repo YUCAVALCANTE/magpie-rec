@@ -542,7 +542,7 @@ html.contraste :is(.tr-eti, .fechado .tr-eti, .fala-papel, .balao, .guia, .palav
 @media (max-width: 25em) { .tr-eti { padding-inline: .6rem; } .tr-eti b { font-size: .94rem; } .meta .seg { display: flex; } .meta .seg button { padding-inline: .6rem; } }
 /* escolha da caixa: no celular, o nome em cima e as capas embaixo */
 @media (max-width: 53.75em) { .ato-placa { grid-template: "tx seta" auto "capas capas" auto / minmax(0, 1fr) auto; row-gap: .6rem; } .ato-tx { grid-area: tx; min-width: 0; } .ato-seta { grid-area: seta; } .ato-vinhetas { grid-area: capas; width: auto; } .ato-vinhetas img { flex: 0 1 84px; } }
-.ms-ops { column-gap: .6rem; } .ms-ops .ms-op { min-width: 3.1rem; }
+.ms-ops { column-gap: 1.1rem; } .ms-ops .ms-op { min-width: 3.1rem; }
 .ft-eixo output { font-family: var(--sub); font-variant-numeric: tabular-nums; }
 /* letra a 200%: as quebras são em em, e nada tem largura mínima maior do que a tela */
 @media (max-width: 17em) {
@@ -563,4 +563,6 @@ html.contraste :is(.tr-eti, .fechado .tr-eti, .fala-papel, .balao, .guia, .palav
   .cert-pe { display: flex; } .cert-pe img { width: 110px; height: auto; }
 }
 @media (max-width: 45em) { .ct-tab caption { display: block; text-align: left; margin-bottom: .5rem; }
-  :is(.foco-corpo, .oficina) .so-leitura tbody tr { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .15rem .9rem; } :is(.foco-corpo, .oficina) .so-leitura tbody :is(th, td:nth-child(2)) { grid-column: 1 / -1; padding: 0; border: 0; } :is(.foco-corpo, .oficina) .so-leitura tbody td:nth-child(2) { justify-content: start; gap: .4rem; } :is(.foco-corpo, .oficina) .so-leitura tbody td.num { display: block; text-align: left; padding: .25rem 0 0; } .so-leitura tbody td.num::before { display: block; font-size: .88rem; } }
+  :is(.foco-corpo, .oficina) .so-leitura tbody tr { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; } :is(.foco-corpo, .oficina) .so-leitura tbody :is(th, td:nth-child(2)) { grid-column: 1 / -1; padding: 0; border: 0; } :is(.foco-corpo, .oficina) .so-leitura tbody td:nth-child(2) { padding-bottom: .4rem; border-bottom: 1px solid var(--fio); } :is(.foco-corpo, .oficina) .so-leitura tbody td:nth-child(2) { justify-content: start; gap: .4rem; } :is(.foco-corpo, .oficina) .so-leitura tbody td.num { display: block; text-align: left; border: 0; padding: .4rem .5rem 0 0; } .so-leitura tbody td.num::before { display: block; font-size: .88rem; } }
+@media (max-width: 17em) { .btn { hyphens: none; padding-inline: .5rem; font-size: .9rem; } .btn::after { display: none; } .meta .seg { flex-wrap: wrap; max-width: 100%; } .meta .seg button { flex: 1 1 100%; border-left: 0; } .vt-caixa button { flex-wrap: wrap; } .vt-caixa button > :nth-child(2) { flex: 1 1 60%; } .vt-caixa button > :last-child { flex: 1 1 100%; text-align: left; } .vt-caixa button > :nth-child(2) { hyphens: none; overflow-wrap: break-word; } .tr-aqui { position: static !important; transform: none; } .trecho-mapa:has(.tr-aqui) a { padding-top: 8px; } }
+.ms-ops .ms-op { max-width: 100%; } .ms-ops label { white-space: normal; }
