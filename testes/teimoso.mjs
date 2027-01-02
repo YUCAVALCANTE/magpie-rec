@@ -42,7 +42,7 @@ const escrever = async v => { for (const [i, k] of v.entries()) await p.locator(
 const certas = P.pagina.campos.map(c => c.ops.findIndex(o => o.ok));
 await botao(p, 'Escrever o cartão').click(); await botao(p, 'Pendurar').click(); ok(await p.locator('.retorno.aviso li').count() === 3, 'pendurar sem escolher diz o que falta');
 await escrever([0, 0, certas[2]]); ok(await p.locator('.retorno.nao').count() === 1 && await p.locator('.folha-final').count() === 0, 'a Vera devolve o cartão com problema');
-await escrever(certas); ok(/de 61 para 0/.test(await p.locator('.folha-final').textContent()) && !/[{}[\]]/.test(await p.locator('.folha-final').textContent()), 'a folha sai com as três escolhas'); ok(await p.locator('.despedida .fala').count() === 4, 'os quatro se despedem');
+await escrever(certas); ok(/de 61 para\s0/.test(await p.locator('.folha-final').textContent()) && !/[{}[\]]/.test(await p.locator('.folha-final').textContent()), 'a folha sai com as três escolhas'); ok(await p.locator('.despedida .fala').count() === 4, 'os quatro se despedem');
 await p.goto(`${BASE}?n=${n++}#/projeto`); await p.locator('.piso-botoes .btn').first().waitFor(); ok(await botao(p, 'Escrever o cartão').count() === 1, 'aprovado, dá para voltar ao cartão'); ok(await botao(p, 'Continuar').count() === 0, 'refazer começa do zero'); await botao(p, 'Começar').click();
 for (let k = 0; k < P.decisoes.length; k++) await registrar(k, true);
 await p.locator('.parecer').waitFor(); ok(await p.locator('.foco-corpo', { hasText: 'Selo novo' }).count() === 0, 'refazer mal não anuncia selo de novo');
