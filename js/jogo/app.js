@@ -138,7 +138,7 @@ function prateleira() {
     item('#/diagnostico', 'mesa/diagnostico', t('jaSei'), t('jaSeiTx')), item('#/certificado', 'mesa/certificado', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length }))));
 }
 
-const CADERNO = { 5: '05-svd-surprise', 6: '06-als-bpr-implicit', 8: '08-duas-torres-pytorch' };
+const CADERNO = { 5: '05-notas-com-surprise', 6: '06-als-e-bpr-com-implicit', 8: '08-duas-torres-pytorch' };
 // ---------- um mundo: a capa e as três missões ----------
 function telaMundo(n) {
   const m = C.mundos[n - 1];

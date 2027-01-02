@@ -59,7 +59,7 @@ export function bancada(ex) {
       const u = rodadas[rodadas.length - 1], fm = (ex.metas || []).filter(m => !cumpre(u, m)), fc = cobre();
       if (!fm.length && !fc.length) return { ok: true, detalhe: `rodadas ${rodadas.length}` };
       return { ok: false, quase: fm.length + fc.length === 1 && rodadas.length > 1, detalhe: `metas ${fm.length}`, porque: fm[0]?.porque,
-        msg: fm.length ? L('A última rodada ainda não cumpre tudo o que se pede. Veja a lista com ○.', 'The last run doesn\'t meet everything yet. See the list with ○.') : L(`Falta rodar também: ${fc.flatMap(([id, vs]) => vs.map(x => rot(id, x))).join(', ')}.`, `Still to run: ${fc.flatMap(([id, vs]) => vs.map(x => rot(id, x))).join(', ')}.`) };
+        msg: fm.length ? L('A última rodada ainda não cumpre tudo o que se pede. Veja a lista com\u00a0○.', 'The last run doesn\'t meet everything yet. See the list with\u00a0○.') : L(`Falta rodar também: ${fc.flatMap(([id, vs]) => vs.map(x => rot(id, x))).join(', ')}.`, `Still to run: ${fc.flatMap(([id, vs]) => vs.map(x => rot(id, x))).join(', ')}.`) };
     },
     travar() { travado = true; bt.disabled = true; entradas.forEach(([, f]) => f.querySelectorAll('input').forEach(i => { i.disabled = true; })); },
   };

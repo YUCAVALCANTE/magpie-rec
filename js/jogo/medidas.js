@@ -32,7 +32,7 @@ export const MEDIDAS = {
   linhas: [() => L('Registros por pessoa', 'Records per person'), d1],
 };
 // barras deitadas: nome, faixa de cor e valor escrito
-export function barras(bs, { legenda = null, fmt = d2 } = {}) {
+export function barras(bs, { legenda = null, fmt = bs.every(b => Number.isInteger(b[1])) ? int : d2 } = {}) {
   const m = Math.max(...bs.map(b => b[1])) || 1;
   return h('figure', { class: 'barras' }, h('ol', {}, bs.map(([w, v]) => { const i = h('i'); i.style.width = `${Math.max(1, v / m * 100)}%`; return h('li', {}, h('span', { class: 'bar-w' }, w), h('span', { class: 'bar-t', 'aria-hidden': 'true' }, i), h('span', { class: 'bar-v' }, fmt(v))); })), legenda ? h('figcaption', { class: 'small' }, tx(legenda)) : null);
 }

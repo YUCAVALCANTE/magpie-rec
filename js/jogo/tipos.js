@@ -15,12 +15,12 @@ import { capinha } from './capinha.js';
 let serie = 0;
 const novo = p => `${p}-${++serie}`;
 const oculto = s => h('span', { class: 'visualmente-oculto' }, s);
-const br = (x, c = 2) => String(+x.toFixed(c)).replace('.', L(',', '.'));
+const br = (x, c = 2) => String(+x.toFixed(c)).replace('.', L(',', '.')).replace('-', '−');
 const metasLista = (el, itens) => limpar(el).append(itens.map(([ok, x]) => h('li', { class: ok ? 'passou' : '' }, h('span', { 'aria-hidden': 'true' }, ok ? '✓ ' : '○ '), oculto(ok ? L('Cumprido: ', 'Met: ') : L('Falta: ', 'To do: ')), rico(x, 'span'))));
 const caixaMetas = (...k) => h('div', { class: 'ms-pedido' }, h('p', { class: 'q-tit' }, L('O que se pede', 'The goal')), ...k);
 const botao = (rot, cls, fn, extra = {}) => h('button', { type: 'button', class: `btn ${cls}`, onclick: fn, ...extra }, rot);
-const faltaMeta = ms => { const f = ms.filter(m => !m[0]); return { ok: !f.length, quase: f.length === 1, msg: f.length ? L(`${f.length === 1 ? 'Falta uma meta' : `Faltam ${f.length} metas`}. Veja a lista com ○.`, `${f.length === 1 ? 'One goal' : `${f.length} goals`} still to meet. See the list with ○.`) : null, porque: f[0]?.[2], detalhe: `metas ${f.length}` }; };
-const numeroDe = s => { const b = s.replace(/\s|%/g, ''); return /^[-+]?(\d+([.,]\d*)?|[.,]\d+)$/.test(b) ? parseFloat(b.replace(',', '.')) : NaN; };
+const faltaMeta = ms => { const f = ms.filter(m => !m[0]); return { ok: !f.length, quase: f.length === 1, msg: f.length ? L(`${f.length === 1 ? 'Falta uma meta' : `Faltam ${f.length} metas`}. Veja a lista com\u00a0○.`, `${f.length === 1 ? 'One goal' : `${f.length} goals`} still to meet. See the list with\u00a0○.`) : null, porque: f[0]?.[2], detalhe: `metas ${f.length}` }; };
+const numeroDe = s => { const b = s.replace(/\s|%/g, '').replace('−', '-'); return /^[-+]?(\d+([.,]\d*)?|[.,]\d+)$/.test(b) ? parseFloat(b.replace(',', '.')) : NaN; };
 
 // ---------- vitrine ----------
 const ganho = pos => 1 / Math.log2(pos + 2);
@@ -82,8 +82,8 @@ export function podar(ex) {
 // linhas = [{rot, v:[…]}]; número solto é para ler, {r: resposta, tol, c: casas, un} é para preencher
 export function tabelar(ex) {
   const campos = [];
-  const cel = (v, rl, rc) => { if (v === null) return h('td', {}, ''); if (typeof v !== 'object' || v.pt) return h('td', { class: typeof v === 'number' ? 'num' : null }, typeof v === 'number' ? br(v, 3) : tx(v));
-    const i = h('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': `${tx(rl)}, ${tx(rc)}`, oninput: () => i.classList.remove('certa', 'errada') }); campos.push([i, v]); return h('td', {}, h('span', { class: 'ct-c' }, i, v.un ? h('span', { class: 'num-un' }, tx(v.un)) : null)); };
+  const cel = (v, rl, rc) => { const rot = { 'data-rot': tx(rc) }; if (v === null || v === '') return h('td', { class: 'oca' }, ''); if (typeof v !== 'object' || v.pt) return h('td', { ...rot, class: typeof v === 'number' ? 'num' : null }, typeof v === 'number' ? br(v, 3) : tx(v));
+    const i = h('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': `${tx(rl)}, ${tx(rc)}`, oninput: () => i.classList.remove('certa', 'errada') }); campos.push([i, v]); return h('td', rot, h('span', { class: 'ct-c' }, i, v.un ? h('span', { class: 'num-un' }, tx(v.un)) : null)); };
   return {
     el: h('div', { class: 'tab-rolagem', tabindex: '0', role: 'region', 'aria-label': tx(ex.legenda) || L('Tabela', 'Table') }, h('table', { class: 'tab-papel ct-tab' }, ex.legenda ? h('caption', {}, tx(ex.legenda)) : null, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, oculto(L('Linha', 'Row'))), ex.colunas.map(c => h('th', { scope: 'col' }, tx(c))))), h('tbody', {}, ex.linhas.map(l => h('tr', {}, h('th', { scope: 'row' }, tx(l.rot)), l.v.map((v, j) => cel(v, l.rot, ex.colunas[j]))))))),
     focar: () => campos[0][0],
@@ -128,12 +128,12 @@ export const erroFator = (ex, p) => { const v = ex.discos.filter(d => d.n != nul
 export function fatores(ex) {
   const k = ex.discos[0].f.length, p = Array(k).fill(0); let travado = false, mexeu = false;
   const tab = h('div', {}), erro = h('p', { class: 'vt-placar', role: 'status' }), metas = h('ul', { class: 'bc-metas' });
-  const ms = () => [[erroFator(ex, p) <= ex.erro + 1e-9, L(`Erro médio (RMSE) de ${br(ex.erro)} ou menos nas notas conhecidas`, `Average error (RMSE) of ${br(ex.erro)} or less on the known ratings`)]];
+  const ms = () => [[erroFator(ex, p) <= ex.erro + 1e-9, L(`Erro típico (RMSE) de ${br(ex.erro)} ou menos nas notas conhecidas`, `Typical error (RMSE) of ${br(ex.erro)} or less on the known ratings`)]];
   const regs = p.map((_, i) => { const id = novo('ft'), v = h('output', { for: id }, '0'), s = h('input', { type: 'range', id, min: '-2', max: '2', step: '0.1', value: '0', oninput: () => { mexeu = true; p[i] = +s.value; v.textContent = br(p[i], 1); pintar(); } }); s.setAttribute('aria-valuetext', '0'); return { s, v, el: h('div', { class: 'ft-reg' }, h('label', { for: id }, L(`Número escondido ${i + 1}`, `Hidden number ${i + 1}`)), h('div', { class: 'ft-eixo' }, s, v)) }; });
   function pintar() {
     limpar(tab).append(h('div', { class: 'tab-rolagem', tabindex: '0', role: 'region', 'aria-label': L('Notas e previsões', 'Ratings and predictions') }, h('table', { class: 'tab-papel' }, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, L('Disco', 'Record')), ex.discos[0].f.map((_, i) => h('th', { scope: 'col', class: 'num' }, L(`Nº ${i + 1} do disco`, `Record no. ${i + 1}`))), h('th', { scope: 'col', class: 'num' }, L('Nota dada', 'Given')), h('th', { scope: 'col', class: 'num' }, L('Previsão', 'Predicted')))),
       h('tbody', {}, ex.discos.map(d => h('tr', { class: d.n == null ? 'sua' : null }, h('th', { scope: 'row' }, tx(d.t)), d.f.map(x => h('td', { class: 'num' }, br(x, 1))), h('td', { class: 'num' }, d.n == null ? '?' : String(d.n)), h('td', { class: 'num' }, br(notaFator(ex, p, d), 1))))))));
-    erro.textContent = L(`Erro médio agora: ${br(erroFator(ex, p))}`, `Average error now: ${br(erroFator(ex, p))}`); metasLista(metas, ms()); regs.forEach((r, i) => r.s.setAttribute('aria-valuetext', `${br(p[i], 1)}; ${erro.textContent}`));
+    erro.textContent = L(`Erro típico agora: ${br(erroFator(ex, p))}`, `Typical error now: ${br(erroFator(ex, p))}`); metasLista(metas, ms()); regs.forEach((r, i) => r.s.setAttribute('aria-valuetext', `${br(p[i], 1)}; ${erro.textContent}`));
   }
   const por = vs => { vs.forEach((v, i) => { p[i] = v; regs[i].s.value = String(v); regs[i].v.textContent = br(v, 1); }); pintar(); };
   pintar();
@@ -189,12 +189,13 @@ export function semanas(ex) {
 export const sorteio = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 function beta(r, a, b) { const g = k => { let s = 0; for (let i = 0; i < k; i++) s -= Math.log(1 - r()); return s; }; const x = g(a), y = g(b); return x / (x + y); } // soma de exponenciais: serve para a e b inteiros
 export function thompson(ex, r = sorteio(ex.semente + 99)) { const ok = ex.taxas.map(() => 0), n = ex.taxas.map(() => 0); for (let t = 0; t < ex.visitas; t++) { const am = ex.taxas.map((_, i) => beta(r, 1 + ok[i], 1 + n[i] - ok[i])), a = am.indexOf(Math.max(...am)); n[a]++; if (r() < ex.taxas[a]) ok[a]++; } return { ok, n }; }
+const NA_VITRINE = [[['Motor Frio', 'rock'], ['Maresia 2.0', 'eletrônica'], ['Improviso para Elevador', 'jazz']], [['Terreiro Molhado', 'samba'], ['Serra Azul', 'forró'], ['Batom na Taça', 'brega']], [['Viola e Verso', 'MPB'], ['Aparelhagem', 'brega'], ['Peixe Fora d\'Água', 'MPB']]]; // só enfeite: o que cada janela mostra não muda a conta
 export function bandit(ex) {
   const nomes = 'ABC', k = ex.taxas.length; let rs, ok, n, final = null, travado = false; const zera = () => { rs = ex.taxas.map((_, i) => sorteio(ex.semente + i * 7)); ok = Array(k).fill(0); n = Array(k).fill(0); final = null; }; zera();
   const corpo = h('div', {}), id = novo('bd'), total = () => n.reduce((a, b) => a + b, 0), melhor = ex.taxas.indexOf(Math.max(...ex.taxas)), esperado = v => v.reduce((s, q, i) => s + q * (ex.taxas[melhor] - ex.taxas[i]), 0);
   function pintar(foco) {
     const resta = ex.visitas - total();
-    limpar(corpo).append(h('p', { class: 'vt-placar', role: 'status' }, L(`Visitas que ainda faltam repartir: ${resta}`, `Visits still to hand out: ${resta}`)), h('div', { class: 'bd-tres' }, ex.taxas.map((_, i) => h('section', { class: 'bd-v' }, h('p', { class: 'bd-n' }, L(`Vitrine ${nomes[i]}`, `Window ${nomes[i]}`)), h('dl', {}, h('div', {}, h('dt', {}, L('Visitas', 'Visits')), h('dd', {}, String(n[i]))), h('div', {}, h('dt', {}, L('Vendas', 'Sales')), h('dd', {}, String(ok[i]))), h('div', {}, h('dt', {}, L('Taxa vista', 'Rate seen')), h('dd', {}, n[i] ? `${br(ok[i] / n[i] * 100, 1)}%` : '—'))),
+    limpar(corpo).append(h('p', { class: 'vt-placar', role: 'status' }, L(`Visitas que ainda faltam repartir: ${resta}`, `Visits still to hand out: ${resta}`)), h('div', { class: 'bd-tres' }, ex.taxas.map((_, i) => h('section', { class: 'bd-v' }, h('div', { class: 'bd-jan', 'aria-hidden': 'true' }, NA_VITRINE[i].map(([d, g]) => capinha(d, g))), h('p', { class: 'bd-n' }, L(`Vitrine ${nomes[i]}`, `Window ${nomes[i]}`)), h('dl', {}, h('div', {}, h('dt', {}, L('Visitas', 'Visits')), h('dd', {}, String(n[i]))), h('div', {}, h('dt', {}, L('Vendas', 'Sales')), h('dd', {}, String(ok[i]))), h('div', {}, h('dt', {}, L('Taxa vista', 'Rate seen')), h('dd', {}, n[i] ? `${br(ok[i] / n[i] * 100, 1)}%` : '—'))),
       h('button', { type: 'button', class: 'btn vazado mini', 'data-i': i, disabled: travado || resta < ex.bloco, onclick: () => { for (let q = 0; q < ex.bloco; q++) if (rs[i]() < ex.taxas[i]) ok[i]++; n[i] += ex.bloco; pintar(i); anunciar(L(`Vitrine ${nomes[i]}: ${ok[i]} vendas em ${n[i]} visitas`, `Window ${nomes[i]}: ${ok[i]} sales in ${n[i]} visits`)); } }, L(`Mandar ${ex.bloco} visitas`, `Send ${ex.bloco} visits`))))),
       resta === 0 ? h('fieldset', { class: 'ms-campo' }, h('legend', {}, L('Qual vitrine fica na loja?', 'Which window stays in the store?')), h('div', { class: 'ms-ops' }, ex.taxas.map((_, i) => { const r = h('input', { type: 'radio', name: id, id: `${id}-${i}`, disabled: travado, onchange: () => { final = i; } }); r.checked = final === i; return h('div', { class: 'ms-op' }, r, h('label', { for: `${id}-${i}` }, L(`Vitrine ${nomes[i]}`, `Window ${nomes[i]}`))); }))) : null);
     if (foco != null) (corpo.querySelector(`[data-i="${foco}"]:not(:disabled)`) || corpo.querySelector('input'))?.focus();

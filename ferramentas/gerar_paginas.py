@@ -61,7 +61,7 @@ def cabeca(r, cam, titulo, desc, ld, tipo="website", jogo=False):
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<link rel="preload" href="{r}fontes/unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{r}fontes/unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}fontes/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{r}img/encarte.webp" as="image">
 <link rel="stylesheet" href="{r}css/base.css?v={V}">
 <link rel="stylesheet" href="{r}css/{"jogo" if jogo else "paginas"}.css?v={V}">
 {"".join(f'<link rel="preload" href="img/{i}.webp" as="image">' for i in ("logo", "magpie")) if jogo else ""}{f'<link rel="modulepreload" href="{r}js/jogo/app.js">' if jogo else f'<script src="{r}js/pagina.js" type="module"></script>'}
@@ -81,8 +81,8 @@ def topo(r):
 def pe(r):
     return f'''</main>
 <footer class="rodape">
-  <p>{vai("Magpie.rec faz parte da Code Fauna: jogos educacionais gratuitos e de código aberto, por Yury Cavalcante.", "Magpie.rec is part of Code Fauna: free, open source educational games by Yury Cavalcante.")}</p>
-  <p class="links"><a href="{r}">{vai("Jogar", "Play")}</a><a href="{r}ementa/">{vai("Ementa", "Syllabus")}</a><a href="{r}aulas/">{vai("Aulas para ler", "Lessons to read")}</a><a href="/code-fauna/">{vai("Todos os jogos", "All games")}</a><a href="https://github.com/YUCAVALCANTE/magpie-rec">GitHub</a><a href="/code-fauna/privacidade/">{vai("Privacidade", "Privacy")}</a><a href="/code-fauna/termos/">{vai("Termos", "Terms")}</a></p>
+  <p>{vai("Magpie.rec faz parte da Code Fauna. Gratuito e de código aberto. Artistas, discos e fregueses são inventados; os métodos e as contas são de verdade.", "Magpie.rec is part of Code Fauna. Free and open source. Artists, records and customers are made up; the methods and the sums are real.")}</p>
+  <p class="links"><a href="{r}">{vai("Jogar", "Play")}</a><a href="{r}ementa/">{vai("Ementa", "Syllabus")}</a><a href="{r}aulas/">{vai("Aulas para ler", "Lessons to read")}</a><a href="/code-fauna/">{vai("Todos os jogos da Code Fauna", "All Code Fauna games")}</a><a href="https://github.com/YUCAVALCANTE/magpie-rec">{vai("Código no GitHub", "Code on GitHub")}</a><a href="/code-fauna/privacidade/">{vai("Privacidade", "Privacy")}</a><a href="/code-fauna/termos/">{vai("Termos de uso", "Terms of use")}</a></p>
 </footer>
 </body>
 </html>
@@ -134,7 +134,7 @@ def trecho(m):
 partes = ""
 for a in range(1, len(ATO) + 1):
     ms = [m for m in C["mundos"] if m["ato"] == a]; x = ATO[a - 1]
-    partes += f'<section class="parte" aria-labelledby="parte-{a}"><h2 id="parte-{a}">{vai(f"{a}ª caixa · {x[0]}", f"Crate {a} · {x[1]}")}</h2>{duas("p", x[2], x[3], "parte-frase")}<ol start="{ms[0]["numero"]}">{"".join(trecho(m) for m in ms)}</ol></section>'
+    partes += f'<section class="parte" aria-labelledby="parte-{a}"><h2 id="parte-{a}">{vai(f"{a}ª\u00a0caixa\u00a0· {x[0].replace(" ", chr(160))}", f"Crate\u00a0{a}\u00a0· {x[1].replace(" ", chr(160))}")}</h2>{duas("p", x[2], x[3], "parte-frase")}<ol start="{ms[0]["numero"]}">{"".join(trecho(m) for m in ms)}</ol></section>'
 gente = [("magpie", 840, 456, "Magpie", "Magpie", "A pega da loja. Desconfia de tudo o que é novo e de todo número bonito. Pergunta sempre: “ela gostou, ou só estava na vitrine?”", "The store's magpie. Suspicious of everything new and of every pretty number. Always asks: “did they like it, or was it just in the window?”"),
  ("vera", 420, 470, "Vera Vinil", "Vera Vinyl", "A texugo dona da Lado B. Recomenda de memória há trinta anos e acerta muito com quem conhece.", "The badger who owns Side B. She has been recommending from memory for thirty years, and gets it right with people she knows."),
  ("juca", 400, 400, "Juca", "Juca", "O camundongo que só ouvia brega, até ouvir outra coisa. Um gosto que muda é o teste de todo método.", "The mouse who only listened to brega, until he heard something else. A taste that changes is the test for every method."),
@@ -221,7 +221,7 @@ saida["aulas/index.html"] = cabeca("../", "aulas/", "Aulas para ler: recomendaç
 <ol class="indice">{indice}</ol></div>''' + pe("../")
 # ---------- 404 (caminhos absolutos: ela aparece em qualquer endereço)
 B = "/magpie-rec/"
-saida["404.html"] = cabeca(B, "404.html", "Página não encontrada · Magpie.rec", "Esta página não existe.", {"@context": "https://schema.org", "@type": "WebPage", "name": "404"}).replace('<link rel="canonical" href="' + URL + '404.html">', '<meta name="robots" content="noindex">') + topo(B) + f'''<div class="pagina"><section class="papel perdida">{img(B, "magpie-preocupa.webp", 840, 456, "", "")}<div><p class="kicker">404</p><h1>{vai("Este disco não está na caixa", "This record isn't in the crate")}</h1>{duas("p", "O endereço pode ter um erro de digitação. Procuramos em todas as caixas.", "There may be a typo in the address. We looked in every crate.")}<p class="acoes"><a class="btn tinta" href="{B}">{vai("Voltar à loja", "Back to the store")}</a><a class="btn vazado" href="{B}aulas/">{vai("Ver as aulas", "See the lessons")}</a></p></div></section></div>''' + pe(B)
+saida["404.html"] = cabeca(B, "404.html", "Página não encontrada · Magpie.rec", "Esta página não existe.", {"@context": "https://schema.org", "@type": "WebPage", "name": "404"}).replace('<link rel="canonical" href="' + URL + '404.html">', '<meta name="robots" content="noindex">') + topo(B) + f'''<div class="pagina"><section class="papel perdida">{img(B, "cena-06-tracejado.webp", 931, 806, "", "")}<div><p class="kicker">404</p><h1>{vai("Este disco não está na caixa", "This record isn't in the crate")}</h1>{duas("p", "O endereço pode ter um erro de digitação. Procuramos em todas as caixas.", "There may be a typo in the address. We looked in every crate.")}<p class="acoes"><a class="btn tinta" href="{B}">{vai("Voltar à loja", "Back to the store")}</a><a class="btn vazado" href="{B}aulas/">{vai("Ver as aulas", "See the lessons")}</a></p></div></section></div>''' + pe(B)
 
 errado = []
 for cam, txt in saida.items():

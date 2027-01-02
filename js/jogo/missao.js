@@ -79,7 +79,7 @@ export function telaMissao(C, raiz, id) {
       : ex.tipo === 'vitrine' ? L('Troque os discos de lugar e veja as metas mudarem.', 'Move the records around and watch the goals change.')
       : ex.tipo === 'podar' ? L('Contar custa uma passada pela pilha de recibos. Só conte o que não der para saber antes.', 'Counting costs a trip through the pile of receipts. Only count what you can\'t know beforehand.')
       : ex.tipo === 'vizinhos' ? L('Olhe as linhas com calma: quem dá nota alta nos mesmos discos?', 'Look at the rows calmly: who rates the same records highly?')
-      : ex.tipo === 'fatores' ? L('Mexa num número por vez e siga o erro médio.', 'Move one number at a time and follow the average error.')
+      : ex.tipo === 'fatores' ? L('Mexa num número por vez e siga o erro típico.', 'Move one number at a time and follow the typical error.')
       : ex.tipo === 'perguntar' ? L('Quem acabou de entrar tem pressa. Cada pergunta precisa valer a pena.', 'Someone who just walked in is in a hurry. Every question must earn its place.')
       : ex.tipo === 'semanas' ? L('Escolha a regra e passe as semanas. O que você mostra hoje vira o dado de amanhã.', 'Choose the rule and let the weeks go by. What you show today becomes tomorrow\'s data.')
       : ex.tipo === 'bandit' ? L('Ninguém sabe qual vitrine vende mais. Só dá para descobrir abrindo a porta.', 'Nobody knows which window sells more. The only way to find out is to open the door.')
@@ -159,7 +159,7 @@ export function telaMissao(C, raiz, id) {
       kicker(), h('h1', { tabindex: '-1' }, pronto ? L(`${nomeMundo(mundo.numero)}: disco à mostra!`, `${nomeMundo(mundo.numero)}: record out!`) : t('fimTitulo')),
       h('p', { class: 'fim-xp' }, xpGanho ? t('fimXp', { n: xpGanho }) : L('Sem XP novo: esta você já tinha feito.', 'No new XP: you had done this one before.'), bonus.map(([v, r]) => h('small', {}, L(` ${r}: +${v}`, ` ${r}: +${v}`)))), avisoNovas(novas),
       h('p', {}, pronto ? L('As três missões estão feitas. O disco saiu da capa e está pronto para tocar.', 'All three missions are done. The record is out of its sleeve and ready to play.') : L(`${falta === 1 ? 'Falta uma missão' : `Faltam ${falta} missões`} para o disco sair desta capa.`, `${falta} more mission${falta > 1 ? 's' : ''} until the record slides out of this sleeve.`)),
-      h('div', { class: `marca-missao d${d}` }, h('b', {}, t('fimNivel', { n: t(`nivel${d}`) })), h('p', {}, t(`nivelExp${d}`)))));
+      h('div', { class: `marca-missao d${d}` }, h('span', { class: 'mm-disco', 'aria-hidden': 'true' }, `${d}/3`), h('b', {}, t('fimNivel', { n: t(`nivel${d}`) })), h('p', {}, t(`nivelExp${d}`)))));
     if (palavras) palavras.open = false;
     dizer(prox ? L(`A próxima: “${tx(C.missoes[prox].titulo)}”`, `Up next: “${tx(C.missoes[prox].titulo)}”`) : L('Os doze discos estão à mostra. Falta a vitrine nova!', 'All twelve records are out. Only the new window is left!')); reagir('feliz');
     limpar(F.botoes).append(botao(t('paraEstante'), 'vazado', () => { location.hash = '#/'; }),

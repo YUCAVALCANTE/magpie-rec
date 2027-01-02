@@ -39,7 +39,7 @@ export function telaRevisao(C, raiz) {
   const vivo = guia(limpar, rico), dizer = vivo.dizer;
   F.lado.append(vivo.el);
   if (!fila.length) {
-    limpar(F.corpo).append(h('p', { class: 'kicker' }, t('revisao')), h('h1', { tabindex: '-1' }, L('Ainda não há perguntas de revisão', 'No review questions yet')),
+    limpar(F.corpo).append(h('div', { class: 'vazio-cena' }, cena(6, 'tracejado')), h('p', { class: 'kicker' }, t('revisao')), h('h1', { tabindex: '-1' }, L('Ainda não há perguntas de revisão', 'No review questions yet')),
       h('p', { class: 'sub' }, L('As perguntas de revisão aparecem no dia seguinte ao fim de cada missão.', 'Review questions show up the day after you finish each mission.')));
     dizer(L('Conclua uma missão e volte amanhã.', 'Finish a mission and come back tomorrow.'));
     limpar(F.botoes).append(h('a', { class: 'btn tinta', href: '#/' }, t('paraEstante')));

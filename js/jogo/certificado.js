@@ -26,22 +26,22 @@ export function telaCertificado(C, raiz) {
   const titulo = L('Certificado', 'Certificate');
 
   const projetoFalta = C.projeto && !st.missoes[C.projeto.id]?.concluida;
-  const bloqueado = falta => h('section', { class: 'papel cert-falta' }, h('img', { src: 'img/selos/projeto.webp', alt: '', width: 160, height: 160 }), h('p', { class: 'fim-xp' }, falta));
+  const bloqueado = falta => h('div', { class: 'cert-falta' }, h('img', { src: 'img/selos/projeto.webp', alt: '', width: 160, height: 160 }), h('p', { class: 'fim-xp' }, falta));
   if (feitas === total && projetoFalta) {
-    limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
+    limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar, h('div', { class: 'papel' },
       h('h1', { tabindex: '-1' }, titulo),
       bloqueado(L('Falta o projeto final', 'Only the final project left')),
       h('p', { class: 'lead' }, L(`Você concluiu as ${total} missões. Falta o projeto final, aprovado com ${C.projeto.minimo} de 100 pontos. No fim, o Magpie confere e assina.`, `You've completed all ${total} missions. The final project is left, passed with ${C.projeto.minimo} out of 100 points. At the end, Magpie checks it and signs it.`)),
-      h('div', { class: 'acoes esq' }, h('a', { class: 'btn tinta', href: '#/projeto' }, L('Fazer o projeto final', 'Do the final project')))));
+      h('div', { class: 'acoes esq' }, h('a', { class: 'btn tinta', href: '#/projeto' }, L('Fazer o projeto final', 'Do the final project'))))), rodape());
     return;
   }
   if (feitas < total) {
-    limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
+    limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar, h('div', { class: 'papel' },
       h('h1', { tabindex: '-1' }, titulo),
       bloqueado(L(`falta${total - feitas > 1 ? 'm' : ''} ${total - feitas} ${total - feitas > 1 ? 'missões' : 'missão'}`, `${total - feitas} mission${total - feitas > 1 ? 's' : ''} left`)),
       h('p', { class: 'lead' }, L(`Você concluiu ${feitas} de ${total} missões. O certificado sai quando as ${total} estiverem concluídas${C.projeto ? ' e o projeto final for aprovado' : ''}.`, `You have completed ${feitas} of ${total} missions. The certificate is available once all ${total} are complete${C.projeto ? ' and the final project is passed' : ''}.`)),
       h('p', { class: 'small' }, L('Com a conta Code Fauna, ele vem com um código e um QR code que qualquer pessoa pode conferir.', 'With a Code Fauna account, it comes with a code and a QR code anyone can verify.')),
-      h('div', { class: 'acoes esq' }, h('a', { class: 'btn tinta', href: '#/' }, L('Seguir a jornada', 'Continue the journey')))));
+      h('div', { class: 'acoes esq' }, h('a', { class: 'btn tinta', href: '#/' }, L('Seguir a jornada', 'Continue the journey'))))), rodape());
     return;
   }
 
@@ -122,11 +122,11 @@ export function telaCertificado(C, raiz) {
     if (hrs) { carga.textContent = L(`Carga horária: ${hrs} h`, `Workload: ${hrs} h`); carga.hidden = false; }
   }).catch(() => {});
 
-  limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
+  limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar, h('div', { class: 'papel' },
     h('h1', { tabindex: '-1' }, titulo),
     blocoNome, certificado,
     h('p', { class: 'cert-nota' }, L('Magpie.rec é um jogo gratuito e de código aberto da Code Fauna. Este certificado registra a conclusão das atividades; não é um diploma nem acreditação profissional.', 'Magpie.rec is a free, open-source Code Fauna game. This certificate records completion of the activities; it is not a diploma or professional accreditation.')),
     blocoEmitir,
     conquistas.length ? h('div', { class: 'cert-selos' }, h('p', { class: 'kicker' }, L('Selos ganhos', 'Badges earned')), conquistas.map(c => h('span', { class: 'cert-selo' }, selo(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
-    h('div', { class: 'acoes esq' }, h('button', { class: 'btn vazado', type: 'button', onclick: () => print() }, L('Imprimir ou salvar em PDF', 'Print or save as PDF')))), rodape());
+    h('div', { class: 'acoes esq' }, h('button', { class: 'btn vazado', type: 'button', onclick: () => print() }, L('Imprimir ou salvar em PDF', 'Print or save as PDF'))))), rodape());
 }

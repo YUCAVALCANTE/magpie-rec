@@ -48,6 +48,12 @@ const CONF = {
 const passar = (o, ex) => { if (CONF[ex.tipo]) { n[ex.tipo] = (n[ex.tipo] || 0) + 1; CONF[ex.tipo](o, ex); } };
 for (const m of Object.values(C.missoes)) [...m.etapas, m.transf, ...m.revisao].forEach((e, i) => passar(`${m.id}.${i + 1}`, e));
 (C.projeto?.decisoes || []).forEach((d, i) => d.lab && passar(`projeto.${i + 1}`, d.lab));
+{ // oficina livre: toda combinação oferecida precisa existir nas medidas
+  const { BANCADAS } = await import('../js/jogo/oficina.js');
+  for (const b of BANCADAS) for (const v of b.campos.reduce((a, c) => a.flatMap(x => c.ops.map(o => ({ ...x, [c.id]: o.v }))), [{}])) {
+    const L = M[b.id], k = Object.keys(L)[0].split('|').map(p => p.split('=')[0]).map(c => `${c}=${v[c]}`).join('|'); if (!L[k]) falhas.push(`oficina ${b.id}: sem medida para ${k}`);
+  }
+}
 console.log(Object.entries(n).map(([k, v]) => `${v} ${k}`).join(', '));
 if (falhas.length) { console.log('FALHOU:\n  ' + falhas.join('\n  ')); process.exit(1); }
 console.log('ok: todos têm solução e nenhum começa resolvido');
