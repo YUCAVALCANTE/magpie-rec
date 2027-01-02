@@ -1,0 +1,98 @@
+# id|título|banda|ano|gênero|calma(-)/agito(+)|acústico(-)/elétrico(+)|fama 0-10|etiquetas|descrição pt|descrição en
+# Tudo inventado para o jogo. Nenhum disco, banda ou capa existe.
+1|Terreiro Molhado|Trio Goteira|1974|samba|0.6|-0.8|9.5|cavaquinho pandeiro coro festa|Samba de quintal com coro de vizinhos e pandeiro na frente.|Backyard samba with a choir of neighbours and the tambourine up front.
+2|Domingo sem Pressa|Nair do Cais|1981|samba|-0.7|-0.9|7|voz cavaquinho lento saudade|Nair canta devagar, como quem espera a balsa.|Nair sings slowly, like someone waiting for the ferry.
+3|Ladeira Acima|Bloco da Ladeira|1993|samba|0.9|-0.4|8|pandeiro coro festa sopro|Samba de rua para subir o morro sem perder o fôlego.|Street samba for climbing the hill without losing your breath.
+4|Cadeira na Calçada|Nair do Cais|1985|samba|-0.5|-0.8|4|voz violão saudade noite|Histórias de rua contadas com violão e quase nenhuma percussão.|Street stories told with guitar and almost no percussion.
+5|Apito do Guarda|Quintal Sete|2001|samba|0.7|-0.2|3|pandeiro sopro festa dançante|Metais, apito e um refrão que gruda.|Brass, a whistle and a chorus that sticks.
+6|Roda das Onze|Trio Goteira|1979|samba|0.3|-0.9|5|cavaquinho pandeiro noite ao-vivo|Gravado numa roda, com copo batendo ao fundo.|Recorded at a samba circle, with glasses clinking behind.
+7|Santo de Varanda|Mestre Bené Laje|1976|samba|-0.3|-1|2|voz violão lento coro|Sambas de fé cantados baixinho.|Sambas of faith, sung under the breath.
+8|Passarela|Bloco da Ladeira|1998|samba|1|-0.1|4|pandeiro coro dançante festa|Batucada pesada, para dançar em pé e sentado.|Heavy drumming, for dancing standing up or sitting down.
+9|Varal|Quintal Sete|2009|samba|0.1|-0.6|1.5|cavaquinho violão chuva saudade|Samba miúdo sobre roupa que não seca.|Small-scale samba about clothes that won't dry.
+10|Compasso de Espera|Dora Miúda|2015|samba|-0.6|-0.7|1|voz violão lento chuva|Samba lento de fila, ponto e sala de espera.|Slow samba about queues, bus stops and waiting rooms.
+11|Cozinha Cheia|Dora Miúda|2019|samba|0.5|-0.5|1.2|voz pandeiro coro festa|Panela, risada e um coro de tias.|Pots, laughter and a choir of aunts.
+12|O Último Bonde|Mestre Bené Laje|1971|samba|-0.2|-0.9|2.5|voz violão saudade noite|Despedidas em tom menor.|Goodbyes in a minor key.
+13|Poeira Boa|Zeca Mandacaru|1978|forró|0.8|-0.7|8.5|sanfona zabumba dançante festa|Sanfona rápida para levantar poeira do salão.|Fast accordion to raise dust off the dance floor.
+14|Rede Armada|Zeca Mandacaru|1983|forró|-0.5|-0.9|4|sanfona voz lento saudade|Xotes lentos, bons de ouvir deitado.|Slow xotes, good for listening lying down.
+15|Arrasta Sandália|As Três Cajazeiras|1996|forró|0.9|-0.2|7|sanfona zabumba dançante coro|Três vozes, uma sanfona e nenhuma pausa.|Three voices, one accordion and no breaks.
+16|Lamparina|As Três Cajazeiras|1991|forró|-0.2|-0.8|3|sanfona coro noite saudade|Canções de noite sem luz elétrica.|Songs for a night without electricity.
+17|Fogueira de São João|Mané do Triângulo|1987|forró|1|-0.6|6|zabumba sanfona festa coro|Quadrilha do começo ao fim, com chamada e tudo.|A June-festival square dance from start to end, calls included.
+18|Chão Rachado|Mané do Triângulo|1980|forró|-0.4|-1|2|zabumba voz estrada saudade|Baiões secos sobre quem foi embora.|Dry baiões about those who left.
+19|Forró de Garagem|Sanfona Ligada|2006|forró|0.8|0.7|3.5|sanfona guitarra bateria dançante|Sanfona no pedal de distorção.|Accordion through a distortion pedal.
+20|Cheiro de Chuva|Lia do Agreste|2012|forró|-0.3|-0.6|2|voz sanfona chuva lento|Lia canta a primeira chuva do ano.|Lia sings the first rain of the year.
+21|Caminhão de Mudança|Lia do Agreste|2017|forró|0.2|-0.3|1.2|voz sanfona estrada saudade|Forró de estrada com mala amarrada em cima.|Road forró with the suitcase tied on top.
+22|Bate-coxa Elétrico|Sanfona Ligada|2010|forró|1|0.9|4|sintetizador zabumba dançante festa|Forró de teclado para salão lotado.|Keyboard forró for a packed hall.
+23|Milho Verde|Trio Umbuzeiro|1989|forró|0.6|-0.8|1.5|zabumba sanfona festa ao-vivo|Gravado numa feira, com sanfona e pregão.|Recorded at a street market, accordion and hawkers included.
+24|Serra Azul|Trio Umbuzeiro|1994|forró|-0.6|-0.9|1|sanfona violão lento instrumental|Sanfona e violão sem letra, só paisagem.|Accordion and guitar with no words, just landscape.
+25|Motor Frio|Os Parafusos|1988|rock|0.8|0.9|9|guitarra bateria estrada festa|Rock de oficina, com riff de quatro notas.|Garage-shop rock with a four-note riff.
+26|Asfalto Quente|Os Parafusos|1991|rock|0.9|0.9|7.5|guitarra bateria estrada noite|Guitarras altas para dirigir com a janela aberta.|Loud guitars for driving with the window down.
+27|Janela do Ônibus|Rita Curto-Circuito|1997|rock|-0.3|0.5|5|voz guitarra chuva saudade|Canções de banco da janela em dia de chuva.|Window-seat songs for a rainy day.
+28|Tomada|Rita Curto-Circuito|2003|rock|0.7|1|4|guitarra sintetizador voz noite|Rita liga tudo na mesma tomada.|Rita plugs everything into the same socket.
+29|Dente de Leite|Os Caçulas|2005|rock|1|0.8|3|guitarra bateria festa coro|Doze músicas de dois minutos.|Twelve two-minute songs.
+30|Chinelo de Dedo|Os Caçulas|2008|rock|0.6|0.4|2.5|guitarra voz praia festa|Rock de praia feito longe do mar.|Beach rock made far from the sea.
+31|Concreto|Viga Mestra|1994|rock|0.9|1|4.5|guitarra bateria noite instrumental|Peso lento, quase sem voz.|Slow heaviness, hardly any vocals.
+32|Andaime|Viga Mestra|1999|rock|0.5|0.9|1.5|guitarra bateria ao-vivo noite|Ao vivo num galpão, com eco de sobra.|Live in a warehouse, with echo to spare.
+33|Carta Amassada|Leo Sem Banda|2011|rock|-0.8|-0.3|2|voz violão lento saudade|Um homem, um violão e uma carta que não foi.|A man, a guitar and a letter never sent.
+34|Pedal Quebrado|Leo Sem Banda|2014|rock|-0.2|0.6|1|guitarra voz chuva noite|Erros de gravação deixados de propósito.|Recording mistakes left in on purpose.
+35|Farol Alto|Marginal Nove|2002|rock|0.9|0.8|2|guitarra bateria estrada dançante|Rock de madrugada na pista vazia.|Late-night rock on an empty road.
+36|Sapo na Chuva|Banda da Garagem|2026|rock|0.4|0.6|0|guitarra voz bateria chuva|Três sapos, uma guitarra e um refrão sobre goteira.|Three frogs, one guitar and a chorus about a leaky roof.
+37|Fumaça Lenta|Quarteto Meia-Luz|1962|jazz|-0.9|-0.7|7|piano sopro lento noite|Piano e sax para depois da meia-noite.|Piano and sax for after midnight.
+38|Escada de Serviço|Quarteto Meia-Luz|1966|jazz|0.3|-0.5|4|piano sopro bateria noite|O quarteto acelera e quase tropeça.|The quartet speeds up and nearly trips.
+39|Chapéu Molhado|Tuca Trombone|1971|jazz|0.6|-0.4|5|sopro bateria festa ao-vivo|Trombone com humor e plateia rindo.|Trombone with a sense of humour and a laughing crowd.
+40|Azul de Metileno|Iolanda Prado Trio|1984|jazz|-0.6|-0.8|3|piano lento instrumental chuva|Trio de piano, baixo e silêncio.|A trio of piano, bass and silence.
+41|Improviso para Elevador|Iolanda Prado Trio|1989|jazz|-0.7|-0.6|2|piano lento instrumental noite|Delicado e cheio de paradas no meio.|Delicate and full of stops in between.
+42|Gato no Telhado|Big Banda do Porto|1975|jazz|0.8|-0.3|6|sopro bateria dançante festa|Dezoito músicos e um piano de armário.|Eighteen musicians and an upright piano.
+43|Cais às Seis|Big Banda do Porto|1979|jazz|0.2|-0.5|1.5|sopro piano saudade ao-vivo|A banda toca o fim do expediente.|The band plays the end of the shift.
+44|Nota de Rodapé|Caio Contrabaixo|2004|jazz|-0.4|-0.7|1|instrumental lento noite piano|O contrabaixo na frente, para variar.|The double bass in front, for a change.
+45|Curva de Rio|Caio Contrabaixo|2013|jazz|-0.5|-0.2|1|instrumental sopro chuva lento|Temas longos que dão voltas.|Long themes that wind around.
+46|Curto e Grosso|Tuca Trombone|1977|jazz|0.9|0.1|2|sopro bateria dançante instrumental|Metais curtos, grossos e dançantes.|Short, fat, danceable brass.
+47|Jazz de Cozinha|Selma e os Talheres|2018|jazz|0.4|-0.6|1.2|voz piano coro festa|Percussão feita com colheres de verdade.|Percussion played on real spoons.
+48|Sala Vazia|Selma e os Talheres|2021|jazz|-0.8|-0.9|0.8|voz piano lento saudade|Selma canta para cadeiras desocupadas.|Selma sings to empty chairs.
+49|Luz Estroboscópica|DJ Vagalume|1999|eletrônica|1|1|8|sintetizador dançante noite festa|Pista cheia do primeiro ao último minuto.|A full dance floor from first minute to last.
+50|Zona Azul|DJ Vagalume|2004|eletrônica|0.8|1|5|sintetizador dançante estrada noite|Batida constante para cidade vazia.|A steady beat for an empty city.
+51|Modem|Linha Ocupada|1998|eletrônica|0.3|1|4|sintetizador instrumental noite voz|Ruído de conexão virou melodia.|Dial-up noise turned into melody.
+52|Secretária Eletrônica|Linha Ocupada|2002|eletrônica|-0.5|0.9|3|sintetizador voz saudade lento|Recados antigos sobre teclados lentos.|Old voicemail messages over slow keyboards.
+53|Neblina|Estufa|2010|eletrônica|-0.9|0.7|4.5|sintetizador lento instrumental chuva|Sons que demoram a chegar e a ir embora.|Sounds slow to arrive and slow to leave.
+54|Musgo|Estufa|2013|eletrônica|-0.8|0.5|2|sintetizador instrumental chuva lento|Gravações de mato com um teclado por baixo.|Woodland recordings with a keyboard underneath.
+55|Bailão 3000|Comadre Synth|2016|eletrônica|1|0.9|6|sintetizador dançante festa coro|Baile do futuro com refrão de antigamente.|A dance from the future with an old-time chorus.
+56|Ventilador|Comadre Synth|2019|eletrônica|0.6|0.9|2|sintetizador voz praia dançante|Verão eletrônico, três velocidades.|Electronic summer, three speeds.
+57|Cabo de Rede|Patch Panel|2008|eletrônica|0.7|1|1.5|sintetizador instrumental bateria noite|Máquinas conversando em ritmo de máquina.|Machines talking at machine pace.
+58|Dormente|Patch Panel|2012|eletrônica|-0.6|0.8|1|sintetizador instrumental estrada lento|Trens ao longe, teclados por perto.|Trains far away, keyboards close by.
+59|Pixel de Areia|Maré Digital|2014|eletrônica|0.2|0.7|1.2|sintetizador violão praia instrumental|Violão de praia cortado em pedacinhos.|Beach guitar chopped into little pieces.
+60|Maresia 2.0|Maré Digital|2020|eletrônica|0.5|0.8|1.5|sintetizador violão praia dançante|O mesmo mar, com mais batida.|The same sea, with more of a beat.
+61|Janela para Dentro|Clarice Montes|1973|MPB|-0.7|-0.8|9|voz violão lento saudade|Voz e violão numa sala com a janela aberta.|Voice and guitar in a room with the window open.
+62|Rua de Dentro|Clarice Montes|1979|MPB|-0.3|-0.5|6|voz violão piano saudade|Canções de bairro com arranjo de piano.|Neighbourhood songs with piano arrangements.
+63|Peixe Fora d'Água|Otávio Mar|1976|MPB|0.3|-0.3|7|voz violão praia coro|Otávio ri de si mesmo em dez faixas.|Otávio laughs at himself over ten tracks.
+64|Contramão|Otávio Mar|1982|MPB|0.6|0.4|4|voz guitarra estrada bateria|A guitarra chega e briga com o violão.|The electric guitar arrives and fights the acoustic.
+65|Quintal da Tia|Irmãs Jenipapo|1987|MPB|0.2|-0.7|5|coro violão festa saudade|Quatro irmãs, quatro vozes.|Four sisters, four voices.
+66|Colcha de Retalhos|Irmãs Jenipapo|1992|MPB|-0.4|-0.8|2.5|coro violão lento chuva|Pedaços de canções costurados.|Scraps of songs stitched together.
+67|Recado na Porta|Tom Serrado|2000|MPB|-0.5|-0.6|3|voz violão saudade noite|Bilhetes de geladeira que viraram música.|Fridge notes turned into songs.
+68|Mapa Dobrado|Tom Serrado|2007|MPB|0.1|-0.2|2|voz violão estrada piano|Viagens curtas com cantoria no carro.|Short trips, singing in the car.
+69|Flor no Asfalto|Marina Lua|2011|MPB|-0.2|0.3|4|voz piano sintetizador chuva|Marina mistura piano e teclado.|Marina blends piano and synths.
+70|Noite Americana|Marina Lua|2016|MPB|0.4|0.6|2|voz sintetizador noite dançante|MPB com luz de boate.|Brazilian songwriting under club lights.
+71|Cinco Minutos|Coral do Relógio|1985|MPB|-0.6|-0.9|1|coro piano lento instrumental|Um coral que quase não diz palavra.|A choir that hardly says a word.
+72|Tarde de Ensaio|Coral do Relógio|1990|MPB|0|-0.8|0.8|coro violão ao-vivo festa|Ensaio aberto, com erros e palmas.|An open rehearsal, mistakes and applause included.
+73|Coração de Plástico|Odilon Ferrari|1983|brega|-0.4|0.5|8|voz sintetizador lento saudade|Dor de amor com teclado de churrascaria.|Heartbreak with a steakhouse keyboard.
+74|Telefone Mudo|Odilon Ferrari|1987|brega|-0.6|0.4|6|voz sintetizador saudade noite|Ele liga. Ninguém atende. Dez faixas.|He calls. Nobody answers. Ten tracks.
+75|Batom na Taça|Sheila Paixão|1990|brega|0.3|0.5|5|voz guitarra dançante noite|Sheila não chora: cobra.|Sheila doesn't cry: she sends the bill.
+76|Volta Logo|Sheila Paixão|1994|brega|-0.3|0.3|3|voz guitarra saudade coro|Pedidos de desculpa, todos dos outros.|Apologies, all of them other people's.
+77|Lambada do Cais|Grupo Maré Alta|1989|brega|1|0.6|7|guitarra dançante festa praia|Guitarra que não para nem para respirar.|A guitar that doesn't stop even to breathe.
+78|Barco Enfeitado|Grupo Maré Alta|1995|brega|0.8|0.5|3|guitarra dançante praia coro|Festa no rio, com motor ao fundo.|A party on the river, engine in the background.
+79|Anel de Lata|Waldir Serenata|1977|brega|-0.8|-0.4|2|voz violão lento saudade|Serenatas debaixo da janela errada.|Serenades under the wrong window.
+80|Buquê Murcho|Waldir Serenata|1981|brega|-0.7|-0.2|1.2|voz violão chuva lento|Ele chegou tarde e estava chovendo.|He arrived late and it was raining.
+81|Aparelhagem|Tecno Jambu|2009|brega|1|1|5|sintetizador dançante festa noite|Caixa de som do tamanho de um caminhão.|Speakers the size of a truck.
+82|Jambu na Veia|Tecno Jambu|2013|brega|0.9|0.9|2.5|sintetizador guitarra dançante festa|Batida rápida que faz a língua tremer.|A fast beat that makes your tongue tingle.
+83|Neon de Motel|Cintia Veludo|2018|brega|0.1|0.7|1.5|voz sintetizador noite saudade|Brega novo com luz rosa.|New-school brega under a pink light.
+84|Fila do Pão|Cintia Veludo|2022|brega|0.2|0.5|0.8|voz guitarra festa coro|Amor encontrado às seis da manhã.|Love found at six in the morning.
+85|Catraca|MC Passagem|1996|rap|0.5|0.6|6|voz bateria estrada noite|Rimas de quem pega três conduções.|Rhymes from someone who takes three buses.
+86|Troco Certo|MC Passagem|2001|rap|0.4|0.5|4|voz bateria piano noite|Contas do mês em verso.|Monthly bills in verse.
+87|Laje|Coletivo Laje Alta|2007|rap|0.7|0.7|5|voz sintetizador festa coro|Oito vozes revezando o microfone.|Eight voices sharing the microphone.
+88|Caixa d'Água|Coletivo Laje Alta|2012|rap|0.3|0.5|2|voz bateria chuva coro|Verão sem água, disco com fome.|A summer without water, a hungry record.
+89|Caderno de Dez Matérias|Preta Vírgula|2010|rap|-0.2|0.3|4.5|voz piano saudade chuva|Preta rima devagar e acerta todas.|Preta rhymes slowly and lands every one.
+90|Ponto Final|Preta Vírgula|2015|rap|0.1|0.4|3|voz piano bateria saudade|O disco em que ela discute com ela mesma.|The record where she argues with herself.
+91|Madrugada 4x4|Beat de Feira|2014|rap|0.6|0.8|3|sintetizador bateria instrumental noite|Batidas sem rima para estudar.|Beats without rhymes, for studying.
+92|Pregão|Beat de Feira|2018|rap|0.8|0.6|1.5|sintetizador voz dançante festa|Vozes da feira picadas e coladas.|Market voices, chopped and pasted.
+93|Viola e Verso|Tião Rimador|2003|rap|0|-0.7|2|voz violão estrada ao-vivo|Repente e rap na mesma roda.|Improvised verse and rap in the same circle.
+94|Poste Aceso|Tião Rimador|2009|rap|-0.3|-0.4|1|voz violão noite saudade|Rima de esquina, sem batida.|Street-corner rhymes, no beat.
+95|Sinal de Trânsito|Dupla Mão Única|2020|rap|0.6|0.7|1.2|voz sintetizador estrada bateria|Três minutos é o tempo do sinal.|Three minutes: as long as the lights last.
+96|Bom Dia, Vizinho|Dupla Mão Única|2023|rap|0.5|0.2|0.8|voz violão festa coro|O rap mais educado da cidade.|The politest rap in town.
